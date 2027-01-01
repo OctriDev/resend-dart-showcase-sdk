@@ -9,78 +9,102 @@ class UpdateContactPropertyOptions implements SdkJsonModel {
 
   const UpdateContactPropertyOptions({this.fallbackValue});
 
-  UpdateContactPropertyOptions Function({
-    UpdateContactPropertyOptionsFallbackValue? fallbackValue
-  }) get copyWith => _copyWith;
+  UpdateContactPropertyOptions Function(
+          {UpdateContactPropertyOptionsFallbackValue? fallbackValue})
+      get copyWith => _copyWith;
 
-  UpdateContactPropertyOptions _copyWith({Object? fallbackValue = sdkOmittedValue}) => UpdateContactPropertyOptions(
-    fallbackValue: identical(
-      fallbackValue,
-      sdkOmittedValue,
-    ) ? this.fallbackValue : fallbackValue as UpdateContactPropertyOptionsFallbackValue?,
-  );
+  UpdateContactPropertyOptions _copyWith(
+          {Object? fallbackValue = sdkOmittedValue}) =>
+      UpdateContactPropertyOptions(
+        fallbackValue: identical(
+          fallbackValue,
+          sdkOmittedValue,
+        )
+            ? this.fallbackValue
+            : fallbackValue as UpdateContactPropertyOptionsFallbackValue?,
+      );
 
   factory UpdateContactPropertyOptions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateContactPropertyOptions(
-    fallbackValue: json['fallback_value'] != null
-      ? UpdateContactPropertyOptionsFallbackValue.fromJson(json['fallback_value'])
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          UpdateContactPropertyOptions(
+            fallbackValue: json['fallback_value'] != null
+                ? UpdateContactPropertyOptionsFallbackValue.fromJson(
+                    json['fallback_value'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fallbackValue case final value?) 'fallback_value': value.toJson(),
-  };
+        if (fallbackValue case final value?) 'fallback_value': value.toJson(),
+      };
 }
 
 sealed class UpdateContactPropertyOptionsFallbackValue extends SdkUnion {
   const UpdateContactPropertyOptionsFallbackValue();
   factory UpdateContactPropertyOptionsFallbackValue.fromJson(Object? json) {
-    if (json is String) { return UpdateContactPropertyOptionsFallbackValueString(json); }
-    if (json is num) { return UpdateContactPropertyOptionsFallbackValueDouble(json.toDouble()); }
-    throw FormatException("No variant matched for UpdateContactPropertyOptionsFallbackValue");
+    if (json is String) {
+      return UpdateContactPropertyOptionsFallbackValueString(json);
+    }
+    if (json is num) {
+      return UpdateContactPropertyOptionsFallbackValueDouble(json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for UpdateContactPropertyOptionsFallbackValue");
   }
 }
 
-final class UpdateContactPropertyOptionsFallbackValueString extends UpdateContactPropertyOptionsFallbackValue {
+final class UpdateContactPropertyOptionsFallbackValueString
+    extends UpdateContactPropertyOptionsFallbackValue {
   final String value;
   const UpdateContactPropertyOptionsFallbackValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class UpdateContactPropertyOptionsFallbackValueDouble extends UpdateContactPropertyOptionsFallbackValue {
+final class UpdateContactPropertyOptionsFallbackValueDouble
+    extends UpdateContactPropertyOptionsFallbackValue {
   final double value;
   const UpdateContactPropertyOptionsFallbackValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class UpdateContactPropertyResponseSuccess implements SdkJsonModel {
   /// The ID of the contact property.
   final String? id;
+
   /// The object type.
   final String? object;
 
   const UpdateContactPropertyResponseSuccess({this.id, this.object});
 
-  UpdateContactPropertyResponseSuccess Function({String? id, String? object}) get copyWith => _copyWith;
+  UpdateContactPropertyResponseSuccess Function({String? id, String? object})
+      get copyWith => _copyWith;
 
   UpdateContactPropertyResponseSuccess _copyWith({
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
-  }) => UpdateContactPropertyResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-  );
+  }) =>
+      UpdateContactPropertyResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+      );
 
-  factory UpdateContactPropertyResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateContactPropertyResponseSuccess(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-  ), json);
+  factory UpdateContactPropertyResponseSuccess.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateContactPropertyResponseSuccess(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+      };
 }

@@ -6,32 +6,40 @@ part of 'usage.dart';
 class GetUsageResponseSuccessRateLimit implements SdkJsonModel {
   /// The number of requests allowed per `duration`.
   final int? limit;
+
   /// The rate-limit window, e.g. `'1000ms'`.
   final String? duration;
 
   const GetUsageResponseSuccessRateLimit({this.limit, this.duration});
 
-  GetUsageResponseSuccessRateLimit Function({int? limit, String? duration}) get copyWith => _copyWith;
+  GetUsageResponseSuccessRateLimit Function({int? limit, String? duration})
+      get copyWith => _copyWith;
 
   GetUsageResponseSuccessRateLimit _copyWith({
     Object? limit = sdkOmittedValue,
     Object? duration = sdkOmittedValue,
-  }) => GetUsageResponseSuccessRateLimit(
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
-    duration: identical(duration, sdkOmittedValue) ? this.duration : duration as String?,
-  );
+  }) =>
+      GetUsageResponseSuccessRateLimit(
+        limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
+        duration: identical(duration, sdkOmittedValue)
+            ? this.duration
+            : duration as String?,
+      );
 
-  factory GetUsageResponseSuccessRateLimit.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetUsageResponseSuccessRateLimit(
-    limit: (json['limit'] as num?)?.toInt(),
-    duration: json['duration'] as String?,
-  ), json);
+  factory GetUsageResponseSuccessRateLimit.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetUsageResponseSuccessRateLimit(
+            limit: (json['limit'] as num?)?.toInt(),
+            duration: json['duration'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (limit case final value?) 'limit': value,
-    if (duration case final value?) 'duration': value,
-  };
+        if (limit case final value?) 'limit': value,
+        if (duration case final value?) 'duration': value,
+      };
 }
 
 class GetUsageResponseSuccess implements SdkJsonModel {
@@ -80,62 +88,92 @@ class GetUsageResponseSuccess implements SdkJsonModel {
     Object? automationRuns = sdkOmittedValue,
     Object? domains = sdkOmittedValue,
     Object? rateLimit = sdkOmittedValue,
-  }) => GetUsageResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    emails: identical(emails, sdkOmittedValue) ? this.emails : emails as GetUsageResponseSuccessEmails?,
-    contacts: identical(contacts, sdkOmittedValue) ? this.contacts : contacts as GetUsageResponseSuccessContacts?,
-    segments: identical(segments, sdkOmittedValue) ? this.segments : segments as GetUsageResponseSuccessSegments?,
-    broadcasts: identical(
-      broadcasts,
-      sdkOmittedValue,
-    ) ? this.broadcasts : broadcasts as GetUsageResponseSuccessBroadcasts?,
-    aiCredits: identical(aiCredits, sdkOmittedValue) ? this.aiCredits : aiCredits as GetUsageResponseSuccessAiCredits?,
-    automationRuns: identical(
-      automationRuns,
-      sdkOmittedValue,
-    ) ? this.automationRuns : automationRuns as GetUsageResponseSuccessAutomationRuns?,
-    domains: identical(domains, sdkOmittedValue) ? this.domains : domains as GetUsageResponseSuccessDomains?,
-    rateLimit: identical(rateLimit, sdkOmittedValue) ? this.rateLimit : rateLimit as GetUsageResponseSuccessRateLimit?,
-  );
+  }) =>
+      GetUsageResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        emails: identical(emails, sdkOmittedValue)
+            ? this.emails
+            : emails as GetUsageResponseSuccessEmails?,
+        contacts: identical(contacts, sdkOmittedValue)
+            ? this.contacts
+            : contacts as GetUsageResponseSuccessContacts?,
+        segments: identical(segments, sdkOmittedValue)
+            ? this.segments
+            : segments as GetUsageResponseSuccessSegments?,
+        broadcasts: identical(
+          broadcasts,
+          sdkOmittedValue,
+        )
+            ? this.broadcasts
+            : broadcasts as GetUsageResponseSuccessBroadcasts?,
+        aiCredits: identical(aiCredits, sdkOmittedValue)
+            ? this.aiCredits
+            : aiCredits as GetUsageResponseSuccessAiCredits?,
+        automationRuns: identical(
+          automationRuns,
+          sdkOmittedValue,
+        )
+            ? this.automationRuns
+            : automationRuns as GetUsageResponseSuccessAutomationRuns?,
+        domains: identical(domains, sdkOmittedValue)
+            ? this.domains
+            : domains as GetUsageResponseSuccessDomains?,
+        rateLimit: identical(rateLimit, sdkOmittedValue)
+            ? this.rateLimit
+            : rateLimit as GetUsageResponseSuccessRateLimit?,
+      );
 
-  factory GetUsageResponseSuccess.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetUsageResponseSuccess(
-    object: json['object'] as String?,
-    emails: json['emails'] != null
-      ? GetUsageResponseSuccessEmails.fromJson(json['emails'] as Map<String, dynamic>)
-      : null,
-    contacts: json['contacts'] != null ? GetUsageResponseSuccessContacts.fromJson(
-      json['contacts'] as Map<String, dynamic>
-    ) : null,
-    segments: json['segments'] != null ? GetUsageResponseSuccessSegments.fromJson(
-      json['segments'] as Map<String, dynamic>
-    ) : null,
-    broadcasts: json['broadcasts'] != null ? GetUsageResponseSuccessBroadcasts.fromJson(
-      json['broadcasts'] as Map<String, dynamic>
-    ) : null,
-    aiCredits: json['ai_credits'] != null ? GetUsageResponseSuccessAiCredits.fromJson(
-      json['ai_credits'] as Map<String, dynamic>
-    ) : null,
-    automationRuns: json['automation_runs'] != null ? GetUsageResponseSuccessAutomationRuns.fromJson(
-      json['automation_runs'] as Map<String, dynamic>
-    ) : null,
-    domains: json['domains'] != null
-      ? GetUsageResponseSuccessDomains.fromJson(json['domains'] as Map<String, dynamic>)
-      : null,
-    rateLimit: json['rate_limit'] != null ? GetUsageResponseSuccessRateLimit.fromJson(
-      json['rate_limit'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory GetUsageResponseSuccess.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetUsageResponseSuccess(
+            object: json['object'] as String?,
+            emails: json['emails'] != null
+                ? GetUsageResponseSuccessEmails.fromJson(
+                    json['emails'] as Map<String, dynamic>)
+                : null,
+            contacts: json['contacts'] != null
+                ? GetUsageResponseSuccessContacts.fromJson(
+                    json['contacts'] as Map<String, dynamic>)
+                : null,
+            segments: json['segments'] != null
+                ? GetUsageResponseSuccessSegments.fromJson(
+                    json['segments'] as Map<String, dynamic>)
+                : null,
+            broadcasts: json['broadcasts'] != null
+                ? GetUsageResponseSuccessBroadcasts.fromJson(
+                    json['broadcasts'] as Map<String, dynamic>)
+                : null,
+            aiCredits: json['ai_credits'] != null
+                ? GetUsageResponseSuccessAiCredits.fromJson(
+                    json['ai_credits'] as Map<String, dynamic>)
+                : null,
+            automationRuns: json['automation_runs'] != null
+                ? GetUsageResponseSuccessAutomationRuns.fromJson(
+                    json['automation_runs'] as Map<String, dynamic>)
+                : null,
+            domains: json['domains'] != null
+                ? GetUsageResponseSuccessDomains.fromJson(
+                    json['domains'] as Map<String, dynamic>)
+                : null,
+            rateLimit: json['rate_limit'] != null
+                ? GetUsageResponseSuccessRateLimit.fromJson(
+                    json['rate_limit'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (emails case final value?) 'emails': value.toJson(),
-    if (contacts case final value?) 'contacts': value.toJson(),
-    if (segments case final value?) 'segments': value.toJson(),
-    if (broadcasts case final value?) 'broadcasts': value.toJson(),
-    if (aiCredits case final value?) 'ai_credits': value.toJson(),
-    if (automationRuns case final value?) 'automation_runs': value.toJson(),
-    if (domains case final value?) 'domains': value.toJson(),
-    if (rateLimit case final value?) 'rate_limit': value.toJson(),
-  };
+        if (object case final value?) 'object': value,
+        if (emails case final value?) 'emails': value.toJson(),
+        if (contacts case final value?) 'contacts': value.toJson(),
+        if (segments case final value?) 'segments': value.toJson(),
+        if (broadcasts case final value?) 'broadcasts': value.toJson(),
+        if (aiCredits case final value?) 'ai_credits': value.toJson(),
+        if (automationRuns case final value?) 'automation_runs': value.toJson(),
+        if (domains case final value?) 'domains': value.toJson(),
+        if (rateLimit case final value?) 'rate_limit': value.toJson(),
+      };
 }

@@ -6,15 +6,20 @@ part of 'domains.dart';
 class CreateDomainClaimRequest implements SdkJsonModel {
   /// The name of the domain you want to claim.
   final String name;
+
   /// The region where emails will be sent from. Possible values are us-east-1 | eu-west-1 | sa-east-1 | ap-northeast-1
   final CreateDomainClaimRequestRegion? region;
+
   /// For advanced use cases, choose a subdomain for the Return-Path address. Defaults to 'send' (i.e.,
   /// send.yourdomain.tld).
   final String? customReturnPath;
+
   /// Track the open rate of each email.
   final bool? openTracking;
+
   /// Track clicks within the body of each HTML email.
   final bool? clickTracking;
+
   /// The subdomain to use for click and open tracking.
   final String? trackingSubdomain;
 
@@ -43,37 +48,54 @@ class CreateDomainClaimRequest implements SdkJsonModel {
     Object? openTracking = sdkOmittedValue,
     Object? clickTracking = sdkOmittedValue,
     Object? trackingSubdomain = sdkOmittedValue,
-  }) => CreateDomainClaimRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    region: identical(region, sdkOmittedValue) ? this.region : region as CreateDomainClaimRequestRegion?,
-    customReturnPath: identical(
-      customReturnPath,
-      sdkOmittedValue,
-    ) ? this.customReturnPath : customReturnPath as String?,
-    openTracking: identical(openTracking, sdkOmittedValue) ? this.openTracking : openTracking as bool?,
-    clickTracking: identical(clickTracking, sdkOmittedValue) ? this.clickTracking : clickTracking as bool?,
-    trackingSubdomain: identical(
-      trackingSubdomain,
-      sdkOmittedValue,
-    ) ? this.trackingSubdomain : trackingSubdomain as String?,
-  );
+  }) =>
+      CreateDomainClaimRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as CreateDomainClaimRequestRegion?,
+        customReturnPath: identical(
+          customReturnPath,
+          sdkOmittedValue,
+        )
+            ? this.customReturnPath
+            : customReturnPath as String?,
+        openTracking: identical(openTracking, sdkOmittedValue)
+            ? this.openTracking
+            : openTracking as bool?,
+        clickTracking: identical(clickTracking, sdkOmittedValue)
+            ? this.clickTracking
+            : clickTracking as bool?,
+        trackingSubdomain: identical(
+          trackingSubdomain,
+          sdkOmittedValue,
+        )
+            ? this.trackingSubdomain
+            : trackingSubdomain as String?,
+      );
 
-  factory CreateDomainClaimRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateDomainClaimRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    region: json['region'] != null ? CreateDomainClaimRequestRegion.fromJson(json['region'] as String) : null,
-    customReturnPath: json['custom_return_path'] as String?,
-    openTracking: json['open_tracking'] as bool?,
-    clickTracking: json['click_tracking'] as bool?,
-    trackingSubdomain: json['tracking_subdomain'] as String?,
-  ), json);
+  factory CreateDomainClaimRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateDomainClaimRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            region: json['region'] != null
+                ? CreateDomainClaimRequestRegion.fromJson(
+                    json['region'] as String)
+                : null,
+            customReturnPath: json['custom_return_path'] as String?,
+            openTracking: json['open_tracking'] as bool?,
+            clickTracking: json['click_tracking'] as bool?,
+            trackingSubdomain: json['tracking_subdomain'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (region case final value?) 'region': value.toJson(),
-    if (customReturnPath case final value?) 'custom_return_path': value,
-    if (openTracking case final value?) 'open_tracking': value,
-    if (clickTracking case final value?) 'click_tracking': value,
-    if (trackingSubdomain case final value?) 'tracking_subdomain': value,
-  };
+        'name': name,
+        if (region case final value?) 'region': value.toJson(),
+        if (customReturnPath case final value?) 'custom_return_path': value,
+        if (openTracking case final value?) 'open_tracking': value,
+        if (clickTracking case final value?) 'click_tracking': value,
+        if (trackingSubdomain case final value?) 'tracking_subdomain': value,
+      };
 }

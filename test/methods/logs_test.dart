@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_resend/methods/logs.dart' as logs_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -10,13 +11,15 @@ void main() {
   groupMethodTests('logs', (config) {
     test('logsGet', () async {
       final example = MethodExample('logsGet');
-      final actual = await logs_methods.logsGet(config, logId: '00000000-0000-4000-8000-000000000000');
+      final actual = await logs_methods.logsGet(config,
+          logId: '00000000-0000-4000-8000-000000000000');
       example.expectAnswer(actual);
     });
 
     test('logsList', () async {
       final example = MethodExample('logsList');
-      final actual = await logs_methods.logsList(config, limit: 1, after: 'after', before: 'before');
+      final actual = await logs_methods.logsList(config,
+          limit: 1, after: 'after', before: 'before');
       example.expectAnswer(actual);
     });
   });

@@ -6,18 +6,25 @@ part of 'domains.dart';
 class ListDomainsItem implements SdkJsonModel {
   /// The ID of the domain.
   final String? id;
+
   /// The name of the domain.
   final String? name;
+
   /// The status of the domain.
   final ListDomainsItemStatus? status;
+
   /// The date and time the domain was created.
   final String? createdAt;
+
   /// The region where the domain is hosted.
   final String? region;
+
   /// Whether open tracking is enabled for this domain.
   final bool? openTracking;
+
   /// Whether click tracking is enabled for this domain.
   final bool? clickTracking;
+
   /// Configure the domain capabilities for sending and receiving emails. At least one capability must be enabled.
   final DomainCapabilities? capabilities;
 
@@ -52,74 +59,110 @@ class ListDomainsItem implements SdkJsonModel {
     Object? openTracking = sdkOmittedValue,
     Object? clickTracking = sdkOmittedValue,
     Object? capabilities = sdkOmittedValue,
-  }) => ListDomainsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ListDomainsItemStatus?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    openTracking: identical(openTracking, sdkOmittedValue) ? this.openTracking : openTracking as bool?,
-    clickTracking: identical(clickTracking, sdkOmittedValue) ? this.clickTracking : clickTracking as bool?,
-    capabilities: identical(capabilities, sdkOmittedValue) ? this.capabilities : capabilities as DomainCapabilities?,
-  );
+  }) =>
+      ListDomainsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ListDomainsItemStatus?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        openTracking: identical(openTracking, sdkOmittedValue)
+            ? this.openTracking
+            : openTracking as bool?,
+        clickTracking: identical(clickTracking, sdkOmittedValue)
+            ? this.clickTracking
+            : clickTracking as bool?,
+        capabilities: identical(capabilities, sdkOmittedValue)
+            ? this.capabilities
+            : capabilities as DomainCapabilities?,
+      );
 
-  factory ListDomainsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListDomainsItem(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    status: json['status'] != null ? ListDomainsItemStatus.fromJson(json['status'] as String) : null,
-    createdAt: json['created_at'] as String?,
-    region: json['region'] as String?,
-    openTracking: json['open_tracking'] as bool?,
-    clickTracking: json['click_tracking'] as bool?,
-    capabilities: json['capabilities'] != null ? DomainCapabilities.fromJson(
-      json['capabilities'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ListDomainsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ListDomainsItem(
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+        status: json['status'] != null
+            ? ListDomainsItemStatus.fromJson(json['status'] as String)
+            : null,
+        createdAt: json['created_at'] as String?,
+        region: json['region'] as String?,
+        openTracking: json['open_tracking'] as bool?,
+        clickTracking: json['click_tracking'] as bool?,
+        capabilities: json['capabilities'] != null
+            ? DomainCapabilities.fromJson(
+                json['capabilities'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (region case final value?) 'region': value,
-    if (openTracking case final value?) 'open_tracking': value,
-    if (clickTracking case final value?) 'click_tracking': value,
-    if (capabilities case final value?) 'capabilities': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (region case final value?) 'region': value,
+        if (openTracking case final value?) 'open_tracking': value,
+        if (clickTracking case final value?) 'click_tracking': value,
+        if (capabilities case final value?) 'capabilities': value.toJson(),
+      };
 }
 
 class ListDomainsResponse implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
   final List<ListDomainsItem>? data;
 
   const ListDomainsResponse({this.object, this.hasMore, this.data});
 
-  ListDomainsResponse Function({String? object, bool? hasMore, List<ListDomainsItem>? data}) get copyWith => _copyWith;
+  ListDomainsResponse Function(
+      {String? object,
+      bool? hasMore,
+      List<ListDomainsItem>? data}) get copyWith => _copyWith;
 
   ListDomainsResponse _copyWith({
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListDomainsResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ListDomainsItem>?,
-  );
+  }) =>
+      ListDomainsResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ListDomainsItem>?,
+      );
 
-  factory ListDomainsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListDomainsResponse(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map((e) => ListDomainsItem.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ListDomainsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListDomainsResponse(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map(
+                    (e) => ListDomainsItem.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

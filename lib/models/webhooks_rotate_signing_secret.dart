@@ -6,12 +6,15 @@ part of 'webhooks.dart';
 class RotateWebhookSigningSecretResponse implements SdkJsonModel {
   /// The type of object.
   final String? object;
+
   /// The ID of the webhook.
   final String? id;
+
   /// The new secret key used to verify webhook payloads.
   final String? signingSecret;
 
-  const RotateWebhookSigningSecretResponse({this.object, this.id, this.signingSecret});
+  const RotateWebhookSigningSecretResponse(
+      {this.object, this.id, this.signingSecret});
 
   RotateWebhookSigningSecretResponse Function({
     String? object,
@@ -23,23 +26,31 @@ class RotateWebhookSigningSecretResponse implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? signingSecret = sdkOmittedValue,
-  }) => RotateWebhookSigningSecretResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    signingSecret: identical(signingSecret, sdkOmittedValue) ? this.signingSecret : signingSecret as String?,
-  );
+  }) =>
+      RotateWebhookSigningSecretResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        signingSecret: identical(signingSecret, sdkOmittedValue)
+            ? this.signingSecret
+            : signingSecret as String?,
+      );
 
-  factory RotateWebhookSigningSecretResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RotateWebhookSigningSecretResponse(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-    signingSecret: json['signing_secret'] as String?,
-  ), json);
+  factory RotateWebhookSigningSecretResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RotateWebhookSigningSecretResponse(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+            signingSecret: json['signing_secret'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-    if (signingSecret case final value?) 'signing_secret': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+        if (signingSecret case final value?) 'signing_secret': value,
+      };
 }

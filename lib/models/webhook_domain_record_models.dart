@@ -7,16 +7,22 @@ class WebhookDomainRecord implements SdkJsonModel {
   /// The purpose of the DNS record (SPF and DKIM for sending; Receiving MX for inbound emails; Tracking and TrackingCAA
   /// for click and open tracking).
   final WebhookDomainRecordRecord record;
+
   /// DNS record name or subdomain.
   final String name;
+
   /// DNS record value to be set.
   final String value;
+
   /// DNS record type.
   final WebhookDomainRecordType type;
+
   /// Time to live for the DNS record (e.g., `Auto`, `60`).
   final String ttl;
+
   /// Verification status of this specific record.
   final WebhookDomainRecordStatus status;
+
   /// Priority value (only applicable for MX records).
   final int? priority;
 
@@ -48,43 +54,61 @@ class WebhookDomainRecord implements SdkJsonModel {
     Object? ttl = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? priority = sdkOmittedValue,
-  }) => WebhookDomainRecord(
-    record: identical(record, sdkOmittedValue) ? this.record : record as WebhookDomainRecordRecord,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookDomainRecordType,
-    ttl: identical(ttl, sdkOmittedValue) ? this.ttl : ttl as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as WebhookDomainRecordStatus,
-    priority: identical(priority, sdkOmittedValue) ? this.priority : priority as int?,
-  );
+  }) =>
+      WebhookDomainRecord(
+        record: identical(record, sdkOmittedValue)
+            ? this.record
+            : record as WebhookDomainRecordRecord,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookDomainRecordType,
+        ttl: identical(ttl, sdkOmittedValue) ? this.ttl : ttl as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as WebhookDomainRecordStatus,
+        priority: identical(priority, sdkOmittedValue)
+            ? this.priority
+            : priority as int?,
+      );
 
-  factory WebhookDomainRecord.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookDomainRecord(
-    record: sdkRequired<WebhookDomainRecordRecord>(
-      json['record'] != null ? WebhookDomainRecordRecord.fromJson(json['record'] as String) : null,
-      'record',
-    ),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-    type: sdkRequired<WebhookDomainRecordType>(
-      json['type'] != null ? WebhookDomainRecordType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    ttl: sdkRequired<String>(json['ttl'] as String?, 'ttl'),
-    status: sdkRequired<WebhookDomainRecordStatus>(
-      json['status'] != null ? WebhookDomainRecordStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    priority: (json['priority'] as num?)?.toInt(),
-  ), json);
+  factory WebhookDomainRecord.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookDomainRecord(
+            record: sdkRequired<WebhookDomainRecordRecord>(
+              json['record'] != null
+                  ? WebhookDomainRecordRecord.fromJson(json['record'] as String)
+                  : null,
+              'record',
+            ),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+            type: sdkRequired<WebhookDomainRecordType>(
+              json['type'] != null
+                  ? WebhookDomainRecordType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            ttl: sdkRequired<String>(json['ttl'] as String?, 'ttl'),
+            status: sdkRequired<WebhookDomainRecordStatus>(
+              json['status'] != null
+                  ? WebhookDomainRecordStatus.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            priority: (json['priority'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'record': record.toJson(),
-    'name': name,
-    'value': value,
-    'type': type.toJson(),
-    'ttl': ttl,
-    'status': status.toJson(),
-    if (priority case final value?) 'priority': value,
-  };
+        'record': record.toJson(),
+        'name': name,
+        'value': value,
+        'type': type.toJson(),
+        'ttl': ttl,
+        'status': status.toJson(),
+        if (priority case final value?) 'priority': value,
+      };
 }

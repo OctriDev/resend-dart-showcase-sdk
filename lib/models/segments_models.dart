@@ -6,12 +6,15 @@ part of 'segments.dart';
 class CreateSegmentOptions implements SdkJsonModel {
   /// The name of the segment.
   final String name;
+
   /// The ID of the audience this segment belongs to.
   final String? audienceId;
+
   /// Filter conditions for the segment.
   final Map<String, dynamic>? filter;
 
-  const CreateSegmentOptions({required this.name, this.audienceId, this.filter});
+  const CreateSegmentOptions(
+      {required this.name, this.audienceId, this.filter});
 
   CreateSegmentOptions Function({
     String name,
@@ -23,72 +26,100 @@ class CreateSegmentOptions implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? audienceId = sdkOmittedValue,
     Object? filter = sdkOmittedValue,
-  }) => CreateSegmentOptions(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    audienceId: identical(audienceId, sdkOmittedValue) ? this.audienceId : audienceId as String?,
-    filter: identical(filter, sdkOmittedValue) ? this.filter : filter as Map<String, dynamic>?,
-  );
+  }) =>
+      CreateSegmentOptions(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        audienceId: identical(audienceId, sdkOmittedValue)
+            ? this.audienceId
+            : audienceId as String?,
+        filter: identical(filter, sdkOmittedValue)
+            ? this.filter
+            : filter as Map<String, dynamic>?,
+      );
 
-  factory CreateSegmentOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateSegmentOptions(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    audienceId: json['audience_id'] as String?,
-    filter: json['filter'] == null ? null : json['filter'] as Map<String, dynamic>,
-  ), json);
+  factory CreateSegmentOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateSegmentOptions(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            audienceId: json['audience_id'] as String?,
+            filter: json['filter'] == null
+                ? null
+                : json['filter'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (audienceId case final value?) 'audience_id': value,
-    if (filter case final value?) 'filter': value,
-  };
+        'name': name,
+        if (audienceId case final value?) 'audience_id': value,
+        if (filter case final value?) 'filter': value,
+      };
 }
 
 class CreateSegmentResponseSuccess implements SdkJsonModel {
   /// The ID of the segment.
   final String? id;
+
   /// The object type of the response.
   final String? object;
 
   const CreateSegmentResponseSuccess({this.id, this.object});
 
-  CreateSegmentResponseSuccess Function({String? id, String? object}) get copyWith => _copyWith;
+  CreateSegmentResponseSuccess Function({String? id, String? object})
+      get copyWith => _copyWith;
 
   CreateSegmentResponseSuccess _copyWith({
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
-  }) => CreateSegmentResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-  );
+  }) =>
+      CreateSegmentResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+      );
 
   factory CreateSegmentResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateSegmentResponseSuccess(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          CreateSegmentResponseSuccess(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+      };
 }
 
 class GetSegmentResponseSuccess implements SdkJsonModel {
   /// The ID of the segment.
   final String? id;
+
   /// The object type.
   final String? object;
+
   /// The name of the segment.
   final String? name;
+
   /// The ID of the audience this segment belongs to.
   final String? audienceId;
+
   /// Filter conditions for the segment.
   final Map<String, dynamic>? filter;
+
   /// Timestamp indicating when the segment was created.
   final String? createdAt;
 
-  const GetSegmentResponseSuccess({this.id, this.object, this.name, this.audienceId, this.filter, this.createdAt});
+  const GetSegmentResponseSuccess(
+      {this.id,
+      this.object,
+      this.name,
+      this.audienceId,
+      this.filter,
+      this.createdAt});
 
   GetSegmentResponseSuccess Function({
     String? id,
@@ -106,46 +137,64 @@ class GetSegmentResponseSuccess implements SdkJsonModel {
     Object? audienceId = sdkOmittedValue,
     Object? filter = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => GetSegmentResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    audienceId: identical(audienceId, sdkOmittedValue) ? this.audienceId : audienceId as String?,
-    filter: identical(filter, sdkOmittedValue) ? this.filter : filter as Map<String, dynamic>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      GetSegmentResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        audienceId: identical(audienceId, sdkOmittedValue)
+            ? this.audienceId
+            : audienceId as String?,
+        filter: identical(filter, sdkOmittedValue)
+            ? this.filter
+            : filter as Map<String, dynamic>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory GetSegmentResponseSuccess.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetSegmentResponseSuccess(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-    name: json['name'] as String?,
-    audienceId: json['audience_id'] as String?,
-    filter: json['filter'] == null ? null : json['filter'] as Map<String, dynamic>,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory GetSegmentResponseSuccess.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetSegmentResponseSuccess(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+            name: json['name'] as String?,
+            audienceId: json['audience_id'] as String?,
+            filter: json['filter'] == null
+                ? null
+                : json['filter'] as Map<String, dynamic>,
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-    if (name case final value?) 'name': value,
-    if (audienceId case final value?) 'audience_id': value,
-    if (filter case final value?) 'filter': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+        if (name case final value?) 'name': value,
+        if (audienceId case final value?) 'audience_id': value,
+        if (filter case final value?) 'filter': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 class ListSegmentsResponseSuccessDataItem implements SdkJsonModel {
   /// Unique identifier for the segment.
   final String? id;
+
   /// Name of the segment.
   final String? name;
+
   /// The ID of the audience this segment belongs to.
   final String? audienceId;
+
   /// Timestamp indicating when the segment was created.
   final String? createdAt;
 
-  const ListSegmentsResponseSuccessDataItem({this.id, this.name, this.audienceId, this.createdAt});
+  const ListSegmentsResponseSuccessDataItem(
+      {this.id, this.name, this.audienceId, this.createdAt});
 
   ListSegmentsResponseSuccessDataItem Function({
     String? id,
@@ -159,35 +208,45 @@ class ListSegmentsResponseSuccessDataItem implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? audienceId = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => ListSegmentsResponseSuccessDataItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    audienceId: identical(audienceId, sdkOmittedValue) ? this.audienceId : audienceId as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      ListSegmentsResponseSuccessDataItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        audienceId: identical(audienceId, sdkOmittedValue)
+            ? this.audienceId
+            : audienceId as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory ListSegmentsResponseSuccessDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListSegmentsResponseSuccessDataItem(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    audienceId: json['audience_id'] as String?,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory ListSegmentsResponseSuccessDataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListSegmentsResponseSuccessDataItem(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            audienceId: json['audience_id'] as String?,
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (audienceId case final value?) 'audience_id': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (audienceId case final value?) 'audience_id': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 class ListSegmentsResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
+
   /// Array containing segment information.
   final List<ListSegmentsResponseSuccessDataItem>? data;
 
@@ -203,63 +262,85 @@ class ListSegmentsResponseSuccess implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListSegmentsResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ListSegmentsResponseSuccessDataItem>?,
-  );
+  }) =>
+      ListSegmentsResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ListSegmentsResponseSuccessDataItem>?,
+      );
 
-  factory ListSegmentsResponseSuccess.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListSegmentsResponseSuccess(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map(
-      (e) => ListSegmentsResponseSuccessDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListSegmentsResponseSuccess.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListSegmentsResponseSuccess(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map((e) => ListSegmentsResponseSuccessDataItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class RemoveSegmentResponseSuccess implements SdkJsonModel {
   /// The ID of the segment.
   final String? id;
+
   /// The object type.
   final String? object;
+
   /// Indicates whether the segment was successfully deleted.
   final bool? deleted;
 
   const RemoveSegmentResponseSuccess({this.id, this.object, this.deleted});
 
-  RemoveSegmentResponseSuccess Function({String? id, String? object, bool? deleted}) get copyWith => _copyWith;
+  RemoveSegmentResponseSuccess Function(
+      {String? id, String? object, bool? deleted}) get copyWith => _copyWith;
 
   RemoveSegmentResponseSuccess _copyWith({
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => RemoveSegmentResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-  );
+  }) =>
+      RemoveSegmentResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+      );
 
   factory RemoveSegmentResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RemoveSegmentResponseSuccess(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-    deleted: json['deleted'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          RemoveSegmentResponseSuccess(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+            deleted: json['deleted'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-    if (deleted case final value?) 'deleted': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+        if (deleted case final value?) 'deleted': value,
+      };
 }
 
 class UpdateSegmentOptions implements SdkJsonModel {
@@ -270,47 +351,58 @@ class UpdateSegmentOptions implements SdkJsonModel {
 
   UpdateSegmentOptions Function({String name}) get copyWith => _copyWith;
 
-  UpdateSegmentOptions _copyWith({Object? name = sdkOmittedValue}) => UpdateSegmentOptions(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  UpdateSegmentOptions _copyWith({Object? name = sdkOmittedValue}) =>
+      UpdateSegmentOptions(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory UpdateSegmentOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateSegmentOptions(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory UpdateSegmentOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateSegmentOptions(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 class UpdateSegmentResponseSuccess implements SdkJsonModel {
   /// The ID of the segment.
   final String? id;
+
   /// The object type.
   final String? object;
 
   const UpdateSegmentResponseSuccess({this.id, this.object});
 
-  UpdateSegmentResponseSuccess Function({String? id, String? object}) get copyWith => _copyWith;
+  UpdateSegmentResponseSuccess Function({String? id, String? object})
+      get copyWith => _copyWith;
 
   UpdateSegmentResponseSuccess _copyWith({
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
-  }) => UpdateSegmentResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-  );
+  }) =>
+      UpdateSegmentResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+      );
 
   factory UpdateSegmentResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateSegmentResponseSuccess(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          UpdateSegmentResponseSuccess(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+      };
 }

@@ -6,11 +6,13 @@ part of 'email_failed_event.dart';
 class EmailFailedEvent implements SdkJsonModel {
   /// The event type.
   final EmailFailedEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
   final EmailFailedEventData data;
 
-  const EmailFailedEvent({required this.type, required this.createdAt, required this.data});
+  const EmailFailedEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   EmailFailedEvent Function({
     EmailFailedEventType type,
@@ -22,49 +24,73 @@ class EmailFailedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => EmailFailedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as EmailFailedEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as EmailFailedEventData,
-  );
+  }) =>
+      EmailFailedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as EmailFailedEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as EmailFailedEventData,
+      );
 
-  factory EmailFailedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmailFailedEvent(
-    type: sdkRequired<EmailFailedEventType>(
-      json['type'] != null ? EmailFailedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<EmailFailedEventData>(
-      json['data'] != null ? EmailFailedEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory EmailFailedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EmailFailedEvent(
+            type: sdkRequired<EmailFailedEventType>(
+              json['type'] != null
+                  ? EmailFailedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<EmailFailedEventData>(
+              json['data'] != null
+                  ? EmailFailedEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }
 
 class EmailFailedEventData implements SdkJsonModel {
   /// Unique identifier for the email.
   final String emailId;
+
   /// Timestamp when the email was created.
   final String createdAt;
+
   /// Sender email address and name in the format `Name &lt;email@domain.com&gt;`.
   final String from;
+
   /// Array of impacted recipient email addresses.
   final List<String> to;
+
   /// Email subject line.
   final String subject;
+
   /// Unique identifier for the broadcast campaign, if applicable.
   final String? broadcastId;
+
   /// Unique identifier for the template used, if applicable.
   final String? templateId;
+
   /// Tag key-value pairs associated with the email.
   final Map<String, String>? tags;
+
   /// Custom headers included with the email (omitted when no custom headers are set).
   final List<OutboundEmailEventDataHeadersItem>? headers;
   final WebhookEventFailed failed;
@@ -106,50 +132,79 @@ class EmailFailedEventData implements SdkJsonModel {
     Object? tags = sdkOmittedValue,
     Object? headers = sdkOmittedValue,
     Object? failed = sdkOmittedValue,
-  }) => EmailFailedEventData(
-    emailId: identical(emailId, sdkOmittedValue) ? this.emailId : emailId as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-    to: identical(to, sdkOmittedValue) ? this.to : to as List<String>,
-    subject: identical(subject, sdkOmittedValue) ? this.subject : subject as String,
-    broadcastId: identical(broadcastId, sdkOmittedValue) ? this.broadcastId : broadcastId as String?,
-    templateId: identical(templateId, sdkOmittedValue) ? this.templateId : templateId as String?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as Map<String, String>?,
-    headers: identical(headers, sdkOmittedValue) ? this.headers : headers as List<OutboundEmailEventDataHeadersItem>?,
-    failed: identical(failed, sdkOmittedValue) ? this.failed : failed as WebhookEventFailed,
-  );
+  }) =>
+      EmailFailedEventData(
+        emailId: identical(emailId, sdkOmittedValue)
+            ? this.emailId
+            : emailId as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+        to: identical(to, sdkOmittedValue) ? this.to : to as List<String>,
+        subject: identical(subject, sdkOmittedValue)
+            ? this.subject
+            : subject as String,
+        broadcastId: identical(broadcastId, sdkOmittedValue)
+            ? this.broadcastId
+            : broadcastId as String?,
+        templateId: identical(templateId, sdkOmittedValue)
+            ? this.templateId
+            : templateId as String?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as Map<String, String>?,
+        headers: identical(headers, sdkOmittedValue)
+            ? this.headers
+            : headers as List<OutboundEmailEventDataHeadersItem>?,
+        failed: identical(failed, sdkOmittedValue)
+            ? this.failed
+            : failed as WebhookEventFailed,
+      );
 
-  factory EmailFailedEventData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmailFailedEventData(
-    emailId: sdkRequired<String>(json['email_id'] as String?, 'email_id'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-    to: sdkRequired<List<String>>((json['to'] as List?)?.map((e) => e as String).toList(), 'to'),
-    subject: sdkRequired<String>(json['subject'] as String?, 'subject'),
-    broadcastId: json['broadcast_id'] as String?,
-    templateId: json['template_id'] as String?,
-    tags: json['tags'] == null ? null : Map<String, dynamic>.from(json['tags'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    headers: (json['headers'] as List?)?.map(
-      (e) => OutboundEmailEventDataHeadersItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    failed: sdkRequired<WebhookEventFailed>(
-      json['failed'] != null ? WebhookEventFailed.fromJson(json['failed'] as Map<String, dynamic>) : null,
-      'failed',
-    ),
-  ), json);
+  factory EmailFailedEventData.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EmailFailedEventData(
+            emailId:
+                sdkRequired<String>(json['email_id'] as String?, 'email_id'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+            to: sdkRequired<List<String>>(
+                (json['to'] as List?)?.map((e) => e as String).toList(), 'to'),
+            subject: sdkRequired<String>(json['subject'] as String?, 'subject'),
+            broadcastId: json['broadcast_id'] as String?,
+            templateId: json['template_id'] as String?,
+            tags: json['tags'] == null
+                ? null
+                : Map<String, dynamic>.from(json['tags'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            headers: (json['headers'] as List?)
+                ?.map((e) => OutboundEmailEventDataHeadersItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            failed: sdkRequired<WebhookEventFailed>(
+              json['failed'] != null
+                  ? WebhookEventFailed.fromJson(
+                      json['failed'] as Map<String, dynamic>)
+                  : null,
+              'failed',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'email_id': emailId,
-    'created_at': createdAt,
-    'from': from,
-    'to': to,
-    'subject': subject,
-    if (broadcastId case final value?) 'broadcast_id': value,
-    if (templateId case final value?) 'template_id': value,
-    if (tags case final value?) 'tags': value,
-    if (headers case final value?) 'headers': value.map((item) => item.toJson()).toList(),
-    'failed': failed.toJson(),
-  };
+        'email_id': emailId,
+        'created_at': createdAt,
+        'from': from,
+        'to': to,
+        'subject': subject,
+        if (broadcastId case final value?) 'broadcast_id': value,
+        if (templateId case final value?) 'template_id': value,
+        if (tags case final value?) 'tags': value,
+        if (headers case final value?)
+          'headers': value.map((item) => item.toJson()).toList(),
+        'failed': failed.toJson(),
+      };
 }

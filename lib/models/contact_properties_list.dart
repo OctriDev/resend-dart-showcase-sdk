@@ -6,12 +6,17 @@ part of 'contact_properties.dart';
 class ListContactPropertiesResponseSuccessDataItem implements SdkJsonModel {
   /// Unique identifier for the contact property.
   final String? id;
+
   /// The property key.
   final String? key;
+
   /// The property type.
   final String? type;
+
   /// The default value when the property is not set for a contact.
-  final ListContactPropertiesResponseSuccessDataItemFallbackValue? fallbackValue;
+  final ListContactPropertiesResponseSuccessDataItemFallbackValue?
+      fallbackValue;
+
   /// Timestamp indicating when the contact property was created.
   final String? createdAt;
 
@@ -37,47 +42,60 @@ class ListContactPropertiesResponseSuccessDataItem implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? fallbackValue = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => ListContactPropertiesResponseSuccessDataItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    key: identical(key, sdkOmittedValue) ? this.key : key as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    fallbackValue: identical(
-      fallbackValue,
-      sdkOmittedValue,
-    ) ? this.fallbackValue : fallbackValue as ListContactPropertiesResponseSuccessDataItemFallbackValue?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      ListContactPropertiesResponseSuccessDataItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        key: identical(key, sdkOmittedValue) ? this.key : key as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        fallbackValue: identical(
+          fallbackValue,
+          sdkOmittedValue,
+        )
+            ? this.fallbackValue
+            : fallbackValue
+                as ListContactPropertiesResponseSuccessDataItemFallbackValue?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory ListContactPropertiesResponseSuccessDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListContactPropertiesResponseSuccessDataItem(
-    id: json['id'] as String?,
-    key: json['key'] as String?,
-    type: json['type'] as String?,
-    fallbackValue: json['fallback_value'] != null
-      ? ListContactPropertiesResponseSuccessDataItemFallbackValue.fromJson(json['fallback_value'])
-      : null,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory ListContactPropertiesResponseSuccessDataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListContactPropertiesResponseSuccessDataItem(
+            id: json['id'] as String?,
+            key: json['key'] as String?,
+            type: json['type'] as String?,
+            fallbackValue: json['fallback_value'] != null
+                ? ListContactPropertiesResponseSuccessDataItemFallbackValue
+                    .fromJson(json['fallback_value'])
+                : null,
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (key case final value?) 'key': value,
-    if (type case final value?) 'type': value,
-    if (fallbackValue case final value?) 'fallback_value': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (key case final value?) 'key': value,
+        if (type case final value?) 'type': value,
+        if (fallbackValue case final value?) 'fallback_value': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 class ListContactPropertiesResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
+
   /// Array containing contact property information.
   final List<ListContactPropertiesResponseSuccessDataItem>? data;
 
-  const ListContactPropertiesResponseSuccess({this.object, this.hasMore, this.data});
+  const ListContactPropertiesResponseSuccess(
+      {this.object, this.hasMore, this.data});
 
   ListContactPropertiesResponseSuccess Function({
     String? object,
@@ -89,48 +107,74 @@ class ListContactPropertiesResponseSuccess implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListContactPropertiesResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ListContactPropertiesResponseSuccessDataItem>?,
-  );
+  }) =>
+      ListContactPropertiesResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ListContactPropertiesResponseSuccessDataItem>?,
+      );
 
-  factory ListContactPropertiesResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListContactPropertiesResponseSuccess(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map(
-      (e) => ListContactPropertiesResponseSuccessDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListContactPropertiesResponseSuccess.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListContactPropertiesResponseSuccess(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map((e) =>
+                    ListContactPropertiesResponseSuccessDataItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
-sealed class ListContactPropertiesResponseSuccessDataItemFallbackValue extends SdkUnion {
+sealed class ListContactPropertiesResponseSuccessDataItemFallbackValue
+    extends SdkUnion {
   const ListContactPropertiesResponseSuccessDataItemFallbackValue();
-  factory ListContactPropertiesResponseSuccessDataItemFallbackValue.fromJson(Object? json) {
-    if (json is String) { return ListContactPropertiesResponseSuccessDataItemFallbackValueString(json); }
-    if (json is num) { return ListContactPropertiesResponseSuccessDataItemFallbackValueDouble(json.toDouble()); }
-    throw FormatException("No variant matched for ListContactPropertiesResponseSuccessDataItemFallbackValue");
+  factory ListContactPropertiesResponseSuccessDataItemFallbackValue.fromJson(
+      Object? json) {
+    if (json is String) {
+      return ListContactPropertiesResponseSuccessDataItemFallbackValueString(
+          json);
+    }
+    if (json is num) {
+      return ListContactPropertiesResponseSuccessDataItemFallbackValueDouble(
+          json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for ListContactPropertiesResponseSuccessDataItemFallbackValue");
   }
 }
 
 final class ListContactPropertiesResponseSuccessDataItemFallbackValueString
-  extends ListContactPropertiesResponseSuccessDataItemFallbackValue {
+    extends ListContactPropertiesResponseSuccessDataItemFallbackValue {
   final String value;
-  const ListContactPropertiesResponseSuccessDataItemFallbackValueString(this.value);
-  @override Object? toJson() => value;
+  const ListContactPropertiesResponseSuccessDataItemFallbackValueString(
+      this.value);
+  @override
+  Object? toJson() => value;
 }
 
 final class ListContactPropertiesResponseSuccessDataItemFallbackValueDouble
-  extends ListContactPropertiesResponseSuccessDataItemFallbackValue {
+    extends ListContactPropertiesResponseSuccessDataItemFallbackValue {
   final double value;
-  const ListContactPropertiesResponseSuccessDataItemFallbackValueDouble(this.value);
-  @override Object? toJson() => value;
+  const ListContactPropertiesResponseSuccessDataItemFallbackValueDouble(
+      this.value);
+  @override
+  Object? toJson() => value;
 }

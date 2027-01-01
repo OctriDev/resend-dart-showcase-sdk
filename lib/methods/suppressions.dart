@@ -18,7 +18,8 @@ Future<CreateSuppressionResponseSuccess> suppressionsAdd(ClientConfig config,
           config: config,
           body: {'email': email},
           operationId: 'suppressionsAdd',
-          fromJsonRaw: (value) => CreateSuppressionResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CreateSuppressionResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -50,7 +51,8 @@ Future<ListSuppressionsResponseSuccess> suppressionsList(ClientConfig config,
             'before': before
           },
           operationId: 'suppressionsList',
-          fromJsonRaw: (value) => ListSuppressionsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListSuppressionsResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -59,8 +61,10 @@ Future<ListSuppressionsResponseSuccess> suppressionsList(ClientConfig config,
 /// and 100 addresses.
 ///
 /// [emails] Email addresses to suppress.
-Future<BatchAddSuppressionsResponseSuccess> suppressionsBatchAdd(ClientConfig config,
-    {required List<String> emails, RequestOptions? requestOptions}) async {
+Future<BatchAddSuppressionsResponseSuccess> suppressionsBatchAdd(
+    ClientConfig config,
+    {required List<String> emails,
+    RequestOptions? requestOptions}) async {
   validateItems('emails', emails, min: 1, max: 100);
 
   return (await sdkRequest<BatchAddSuppressionsResponseSuccess>(
@@ -68,7 +72,8 @@ Future<BatchAddSuppressionsResponseSuccess> suppressionsBatchAdd(ClientConfig co
           config: config,
           body: {'emails': emails},
           operationId: 'suppressionsBatchAdd',
-          fromJsonRaw: (value) => BatchAddSuppressionsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => BatchAddSuppressionsResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -78,11 +83,11 @@ Future<BatchAddSuppressionsResponseSuccess> suppressionsBatchAdd(ClientConfig co
 ///
 /// [emails] Email addresses to remove from the suppression list.
 /// [ids] Suppression IDs to remove from the suppression list.
-Future<BatchRemoveSuppressionsResponseSuccess>
-    suppressionsBatchRemove(ClientConfig config,
-        {List<String>? emails,
-        List<String>? ids,
-        RequestOptions? requestOptions}) async {
+Future<BatchRemoveSuppressionsResponseSuccess> suppressionsBatchRemove(
+    ClientConfig config,
+    {List<String>? emails,
+    List<String>? ids,
+    RequestOptions? requestOptions}) async {
   if (emails != null) {
     validateItems('emails', emails, min: 1, max: 100);
   }
@@ -98,7 +103,9 @@ Future<BatchRemoveSuppressionsResponseSuccess>
             'ids': SdkUtils.optional(ids)
           },
           operationId: 'suppressionsBatchRemove',
-          fromJsonRaw: (value) => BatchRemoveSuppressionsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BatchRemoveSuppressionsResponseSuccess.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -113,7 +120,8 @@ Future<GetSuppressionResponseSuccess> suppressionsGet(ClientConfig config,
           '/suppressions/${SdkUtils.pathSegment('suppression', suppression)}',
           config: config,
           operationId: 'suppressionsGet',
-          fromJsonRaw: (value) => GetSuppressionResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => GetSuppressionResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -128,7 +136,8 @@ Future<RemoveSuppressionResponseSuccess> suppressionsRemove(ClientConfig config,
           '/suppressions/${SdkUtils.pathSegment('suppression', suppression)}',
           config: config,
           operationId: 'suppressionsRemove',
-          fromJsonRaw: (value) => RemoveSuppressionResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RemoveSuppressionResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

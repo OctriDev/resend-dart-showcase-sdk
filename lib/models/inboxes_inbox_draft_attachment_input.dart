@@ -8,35 +8,55 @@ part of 'inboxes_inbox.dart';
 class InboxDraftAttachmentInput implements SdkJsonModel {
   /// The content of the file, encoded in base64. It cannot be empty.
   final String content;
+
   /// The filename of the attachment. A blocked file type returns a 422.
   final String filename;
+
   /// The MIME type of the attachment. It must be a valid MIME type, such as `application/pdf`, or the request returns a 422.
   final String contentType;
 
-  const InboxDraftAttachmentInput({required this.content, required this.filename, required this.contentType});
+  const InboxDraftAttachmentInput(
+      {required this.content,
+      required this.filename,
+      required this.contentType});
 
-  InboxDraftAttachmentInput Function({String content, String filename, String contentType}) get copyWith => _copyWith;
+  InboxDraftAttachmentInput Function(
+      {String content,
+      String filename,
+      String contentType}) get copyWith => _copyWith;
 
   InboxDraftAttachmentInput _copyWith({
     Object? content = sdkOmittedValue,
     Object? filename = sdkOmittedValue,
     Object? contentType = sdkOmittedValue,
-  }) => InboxDraftAttachmentInput(
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String,
-  );
+  }) =>
+      InboxDraftAttachmentInput(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String,
+      );
 
-  factory InboxDraftAttachmentInput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InboxDraftAttachmentInput(
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-    filename: sdkRequired<String>(json['filename'] as String?, 'filename'),
-    contentType: sdkRequired<String>(json['content_type'] as String?, 'content_type'),
-  ), json);
+  factory InboxDraftAttachmentInput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InboxDraftAttachmentInput(
+            content: sdkRequired<String>(json['content'] as String?, 'content'),
+            filename:
+                sdkRequired<String>(json['filename'] as String?, 'filename'),
+            contentType: sdkRequired<String>(
+                json['content_type'] as String?, 'content_type'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content,
-    'filename': filename,
-    'content_type': contentType,
-  };
+        'content': content,
+        'filename': filename,
+        'content_type': contentType,
+      };
 }

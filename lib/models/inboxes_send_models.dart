@@ -9,29 +9,38 @@ class SendInboxDraftOptions implements SdkJsonModel {
   /// names and values cannot contain line breaks or null characters, or the request returns a 422. `null` means no
   /// custom headers.
   final Map<String, String>? headers;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
   const SendInboxDraftOptions({this.headers, this.clear = const {}});
 
-  SendInboxDraftOptions Function({Map<String, String>? headers}) get copyWith => _copyWith;
+  SendInboxDraftOptions Function({Map<String, String>? headers}) get copyWith =>
+      _copyWith;
 
-  SendInboxDraftOptions _copyWith({Object? headers = sdkOmittedValue}) => SendInboxDraftOptions(
-    headers: identical(headers, sdkOmittedValue) ? this.headers : headers as Map<String, String>?,
-    clear: clear,
-  );
+  SendInboxDraftOptions _copyWith({Object? headers = sdkOmittedValue}) =>
+      SendInboxDraftOptions(
+        headers: identical(headers, sdkOmittedValue)
+            ? this.headers
+            : headers as Map<String, String>?,
+        clear: clear,
+      );
 
-  factory SendInboxDraftOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SendInboxDraftOptions(
-    headers: json['headers'] == null ? null : Map<String, dynamic>.from(json['headers'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory SendInboxDraftOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SendInboxDraftOptions(
+            headers: json['headers'] == null
+                ? null
+                : Map<String, dynamic>.from(json['headers'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'headers'}),
-    if (headers case final value?) 'headers': value,
-  };
+        ...sdkClearedFields(clear, const {'headers'}),
+        if (headers case final value?) 'headers': value,
+      };
 }
 
 class SendInboxDraftResponseSuccess implements SdkJsonModel {
@@ -42,17 +51,20 @@ class SendInboxDraftResponseSuccess implements SdkJsonModel {
 
   SendInboxDraftResponseSuccess Function({String id}) get copyWith => _copyWith;
 
-  SendInboxDraftResponseSuccess _copyWith({Object? id = sdkOmittedValue}) => SendInboxDraftResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-  );
+  SendInboxDraftResponseSuccess _copyWith({Object? id = sdkOmittedValue}) =>
+      SendInboxDraftResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+      );
 
   factory SendInboxDraftResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SendInboxDraftResponseSuccess(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-  ), json);
+      sdkKeepRawJson(
+          SendInboxDraftResponseSuccess(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-  };
+        'id': id,
+      };
 }

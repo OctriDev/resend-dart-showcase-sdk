@@ -32,7 +32,8 @@ Future<ListReceivedEmailsResponse> list(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'list',
-          fromJsonRaw: (value) => ListReceivedEmailsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListReceivedEmailsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -49,7 +50,8 @@ Future<GetReceivedEmailResponse> get(ClientConfig config,
           '/emails/receiving/${SdkUtils.pathSegment('email_id', emailId)}',
           config: config,
           operationId: 'get',
-          fromJsonRaw: (value) => GetReceivedEmailResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetReceivedEmailResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -77,13 +79,15 @@ Future<ListAttachmentsResponse> listAttachments(ClientConfig config,
     sdkValidateUuid('before', before);
   }
 
-  return (await sdkRequest<ListAttachmentsResponse>('GET',
+  return (await sdkRequest<ListAttachmentsResponse>(
+          'GET',
           '/emails/receiving/${SdkUtils.pathSegment('email_id', emailId)}'
               '/attachments',
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'listAttachments',
-          fromJsonRaw: (value) => ListAttachmentsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAttachmentsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -100,12 +104,14 @@ Future<RetrievedAttachment> getAttachment(ClientConfig config,
   sdkValidateUuid('email_id', emailId);
   sdkValidateUuid('attachment_id', attachmentId);
 
-  return (await sdkRequest<RetrievedAttachment>('GET',
+  return (await sdkRequest<RetrievedAttachment>(
+          'GET',
           '/emails/receiving/${SdkUtils.pathSegment('email_id', emailId)}'
               '/attachments/${SdkUtils.pathSegment('attachment_id', attachmentId)}',
           config: config,
           operationId: 'getAttachment',
-          fromJsonRaw: (value) => RetrievedAttachment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RetrievedAttachment.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

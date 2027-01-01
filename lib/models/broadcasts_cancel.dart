@@ -6,30 +6,37 @@ part of 'broadcasts.dart';
 class CancelBroadcastResponseSuccess implements SdkJsonModel {
   /// The ID of the broadcast.
   final String? id;
+
   /// The object type of the response.
   final String? object;
 
   const CancelBroadcastResponseSuccess({this.id, this.object});
 
-  CancelBroadcastResponseSuccess Function({String? id, String? object}) get copyWith => _copyWith;
+  CancelBroadcastResponseSuccess Function({String? id, String? object})
+      get copyWith => _copyWith;
 
   CancelBroadcastResponseSuccess _copyWith({
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
-  }) => CancelBroadcastResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-  );
+  }) =>
+      CancelBroadcastResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+      );
 
   factory CancelBroadcastResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CancelBroadcastResponseSuccess(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          CancelBroadcastResponseSuccess(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+      };
 }

@@ -7,29 +7,41 @@ part of 'inboxes_inbox.dart';
 class InboxThread implements SdkJsonModel {
   /// The ID of the thread.
   final String id;
+
   /// The subject of the thread.
   final String? subject;
+
   /// The sender email address. Can include the display name.
   final String? from;
+
   /// The recipients of the most recent email. For a received email, these are the addresses it was delivered to, not
   /// the full `To` header.
   final List<String> to;
+
   /// The CC recipients of the most recent email.
   final List<String> cc;
+
   /// The BCC recipients of the most recent email. Always empty for a received email.
   final List<String> bcc;
+
   /// The labels attached to the thread.
   final List<InboxThreadLabel> labels;
+
   /// The number of emails in the thread.
   final int emailCount;
+
   /// Whether the most recent email in the thread has an attachment.
   final bool hasAttachment;
+
   /// Whether the thread has an unsent draft.
   final bool hasDraft;
+
   /// True only when every email in the thread is read.
   final bool read;
+
   /// Timestamp when the thread was last active.
   final String receivedAt;
+
   /// The folder the thread is in. Every thread is in exactly one folder. `inbox` holds threads with at least one
   /// received email. `archive` and `spam` hold threads moved there. `trash` holds threads scheduled for deletion in 30
   /// days. `sent` holds threads whose emails are all outbound, and is assigned automatically.
@@ -81,58 +93,85 @@ class InboxThread implements SdkJsonModel {
     Object? read = sdkOmittedValue,
     Object? receivedAt = sdkOmittedValue,
     Object? folder = sdkOmittedValue,
-  }) => InboxThread(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    subject: identical(subject, sdkOmittedValue) ? this.subject : subject as String?,
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-    to: identical(to, sdkOmittedValue) ? this.to : to as List<String>,
-    cc: identical(cc, sdkOmittedValue) ? this.cc : cc as List<String>,
-    bcc: identical(bcc, sdkOmittedValue) ? this.bcc : bcc as List<String>,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as List<InboxThreadLabel>,
-    emailCount: identical(emailCount, sdkOmittedValue) ? this.emailCount : emailCount as int,
-    hasAttachment: identical(hasAttachment, sdkOmittedValue) ? this.hasAttachment : hasAttachment as bool,
-    hasDraft: identical(hasDraft, sdkOmittedValue) ? this.hasDraft : hasDraft as bool,
-    read: identical(read, sdkOmittedValue) ? this.read : read as bool,
-    receivedAt: identical(receivedAt, sdkOmittedValue) ? this.receivedAt : receivedAt as String,
-    folder: identical(folder, sdkOmittedValue) ? this.folder : folder as InboxThreadFolder,
-  );
+  }) =>
+      InboxThread(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        subject: identical(subject, sdkOmittedValue)
+            ? this.subject
+            : subject as String?,
+        from: identical(from, sdkOmittedValue) ? this.from : from as String?,
+        to: identical(to, sdkOmittedValue) ? this.to : to as List<String>,
+        cc: identical(cc, sdkOmittedValue) ? this.cc : cc as List<String>,
+        bcc: identical(bcc, sdkOmittedValue) ? this.bcc : bcc as List<String>,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as List<InboxThreadLabel>,
+        emailCount: identical(emailCount, sdkOmittedValue)
+            ? this.emailCount
+            : emailCount as int,
+        hasAttachment: identical(hasAttachment, sdkOmittedValue)
+            ? this.hasAttachment
+            : hasAttachment as bool,
+        hasDraft: identical(hasDraft, sdkOmittedValue)
+            ? this.hasDraft
+            : hasDraft as bool,
+        read: identical(read, sdkOmittedValue) ? this.read : read as bool,
+        receivedAt: identical(receivedAt, sdkOmittedValue)
+            ? this.receivedAt
+            : receivedAt as String,
+        folder: identical(folder, sdkOmittedValue)
+            ? this.folder
+            : folder as InboxThreadFolder,
+      );
 
-  factory InboxThread.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InboxThread(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    subject: json['subject'] as String?,
-    from: json['from'] as String?,
-    to: sdkRequired<List<String>>((json['to'] as List?)?.map((e) => e as String).toList(), 'to'),
-    cc: sdkRequired<List<String>>((json['cc'] as List?)?.map((e) => e as String).toList(), 'cc'),
-    bcc: sdkRequired<List<String>>((json['bcc'] as List?)?.map((e) => e as String).toList(), 'bcc'),
-    labels: sdkRequired<List<InboxThreadLabel>>(
-      (json['labels'] as List?)?.map((e) => InboxThreadLabel.fromJson(e as Map<String, dynamic>)).toList(),
-      'labels',
-    ),
-    emailCount: sdkRequired<int>((json['email_count'] as num?)?.toInt(), 'email_count'),
-    hasAttachment: sdkRequired<bool>(json['has_attachment'] as bool?, 'has_attachment'),
-    hasDraft: sdkRequired<bool>(json['has_draft'] as bool?, 'has_draft'),
-    read: sdkRequired<bool>(json['read'] as bool?, 'read'),
-    receivedAt: sdkRequired<String>(json['received_at'] as String?, 'received_at'),
-    folder: sdkRequired<InboxThreadFolder>(
-      json['folder'] != null ? InboxThreadFolder.fromJson(json['folder'] as String) : null,
-      'folder',
-    ),
-  ), json);
+  factory InboxThread.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      InboxThread(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        subject: json['subject'] as String?,
+        from: json['from'] as String?,
+        to: sdkRequired<List<String>>(
+            (json['to'] as List?)?.map((e) => e as String).toList(), 'to'),
+        cc: sdkRequired<List<String>>(
+            (json['cc'] as List?)?.map((e) => e as String).toList(), 'cc'),
+        bcc: sdkRequired<List<String>>(
+            (json['bcc'] as List?)?.map((e) => e as String).toList(), 'bcc'),
+        labels: sdkRequired<List<InboxThreadLabel>>(
+          (json['labels'] as List?)
+              ?.map((e) => InboxThreadLabel.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'labels',
+        ),
+        emailCount: sdkRequired<int>(
+            (json['email_count'] as num?)?.toInt(), 'email_count'),
+        hasAttachment: sdkRequired<bool>(
+            json['has_attachment'] as bool?, 'has_attachment'),
+        hasDraft: sdkRequired<bool>(json['has_draft'] as bool?, 'has_draft'),
+        read: sdkRequired<bool>(json['read'] as bool?, 'read'),
+        receivedAt:
+            sdkRequired<String>(json['received_at'] as String?, 'received_at'),
+        folder: sdkRequired<InboxThreadFolder>(
+          json['folder'] != null
+              ? InboxThreadFolder.fromJson(json['folder'] as String)
+              : null,
+          'folder',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'subject': subject,
-    'from': from,
-    'to': to,
-    'cc': cc,
-    'bcc': bcc,
-    'labels': labels.map((item) => item.toJson()).toList(),
-    'email_count': emailCount,
-    'has_attachment': hasAttachment,
-    'has_draft': hasDraft,
-    'read': read,
-    'received_at': receivedAt,
-    'folder': folder.toJson(),
-  };
+        'id': id,
+        'subject': subject,
+        'from': from,
+        'to': to,
+        'cc': cc,
+        'bcc': bcc,
+        'labels': labels.map((item) => item.toJson()).toList(),
+        'email_count': emailCount,
+        'has_attachment': hasAttachment,
+        'has_draft': hasDraft,
+        'read': read,
+        'received_at': receivedAt,
+        'folder': folder.toJson(),
+      };
 }

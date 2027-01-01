@@ -56,7 +56,8 @@ Future<CreateBroadcastResponseSuccess> broadcastsCreate(ClientConfig config,
             'scheduled_at': SdkUtils.optional(scheduledAt)
           },
           operationId: 'broadcastsCreate',
-          fromJsonRaw: (value) => CreateBroadcastResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CreateBroadcastResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -80,7 +81,8 @@ Future<ListBroadcastsResponseSuccess> broadcastsList(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'broadcastsList',
-          fromJsonRaw: (value) => ListBroadcastsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListBroadcastsResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -95,7 +97,8 @@ Future<RemoveBroadcastResponseSuccess> broadcastsRemove(ClientConfig config,
           'DELETE', '/broadcasts/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'broadcastsRemove',
-          fromJsonRaw: (value) => RemoveBroadcastResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RemoveBroadcastResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -110,7 +113,8 @@ Future<GetBroadcastResponseSuccess> broadcastsGet(ClientConfig config,
           'GET', '/broadcasts/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'broadcastsGet',
-          fromJsonRaw: (value) => GetBroadcastResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => GetBroadcastResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -159,7 +163,8 @@ Future<UpdateBroadcastResponseSuccess> broadcastsUpdate(ClientConfig config,
             'topic_id': SdkUtils.optional(topicId)
           },
           operationId: 'broadcastsUpdate',
-          fromJsonRaw: (value) => UpdateBroadcastResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => UpdateBroadcastResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -179,7 +184,8 @@ Future<SendBroadcastResponseSuccess> broadcastsSend(ClientConfig config,
           config: config,
           body: {'scheduled_at': SdkUtils.optional(scheduledAt)},
           operationId: 'broadcastsSend',
-          fromJsonRaw: (value) => SendBroadcastResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => SendBroadcastResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -199,7 +205,8 @@ Future<CancelBroadcastResponseSuccess> broadcastsCancel(ClientConfig config,
           'POST', '/broadcasts/${SdkUtils.pathSegment('id', id)}/cancel',
           config: config,
           operationId: 'broadcastsCancel',
-          fromJsonRaw: (value) => CancelBroadcastResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CancelBroadcastResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -208,15 +215,18 @@ Future<CancelBroadcastResponseSuccess> broadcastsCancel(ClientConfig config,
 /// the source. The copy is named after the source with " (copy)" appended, truncated to 70 characters.
 ///
 /// [id] The Broadcast ID.
-Future<DuplicateBroadcastResponseSuccess> broadcastsDuplicate(ClientConfig config,
-    {required String id, RequestOptions? requestOptions}) async {
+Future<DuplicateBroadcastResponseSuccess> broadcastsDuplicate(
+    ClientConfig config,
+    {required String id,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('id', id);
 
   return (await sdkRequest<DuplicateBroadcastResponseSuccess>(
           'POST', '/broadcasts/${SdkUtils.pathSegment('id', id)}/duplicate',
           config: config,
           operationId: 'broadcastsDuplicate',
-          fromJsonRaw: (value) => DuplicateBroadcastResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DuplicateBroadcastResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -234,16 +244,16 @@ Future<DuplicateBroadcastResponseSuccess> broadcastsDuplicate(ClientConfig confi
 /// [limit] Number of items to return.
 /// [after] Return items after this cursor.
 /// [before] Return items before this cursor.
-Future<ListBroadcastRecipientsResponseSuccess>
-    listRecipients(ClientConfig config,
-        {required String id,
-        required ListRecipientsType type,
-        String? email,
-        ListRecipientsBounceType? bounceType,
-        int? limit,
-        String? after,
-        String? before,
-        RequestOptions? requestOptions}) async {
+Future<ListBroadcastRecipientsResponseSuccess> listRecipients(
+    ClientConfig config,
+    {required String id,
+    required ListRecipientsType type,
+    String? email,
+    ListRecipientsBounceType? bounceType,
+    int? limit,
+    String? after,
+    String? before,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('id', id);
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 100);
@@ -261,7 +271,9 @@ Future<ListBroadcastRecipientsResponseSuccess>
             'before': before
           },
           operationId: 'listRecipients',
-          fromJsonRaw: (value) => ListBroadcastRecipientsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListBroadcastRecipientsResponseSuccess.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -273,13 +285,13 @@ Future<ListBroadcastRecipientsResponseSuccess>
 /// [limit] Number of items to return.
 /// [after] Return items after this cursor.
 /// [before] Return items before this cursor.
-Future<ListBroadcastClickedLinksResponseSuccess>
-    broadcastsListClickedLinks(ClientConfig config,
-        {required String id,
-        int? limit,
-        String? after,
-        String? before,
-        RequestOptions? requestOptions}) async {
+Future<ListBroadcastClickedLinksResponseSuccess> broadcastsListClickedLinks(
+    ClientConfig config,
+    {required String id,
+    int? limit,
+    String? after,
+    String? before,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('id', id);
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 100);
@@ -290,7 +302,9 @@ Future<ListBroadcastClickedLinksResponseSuccess>
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'broadcastsListClickedLinks',
-          fromJsonRaw: (value) => ListBroadcastClickedLinksResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListBroadcastClickedLinksResponseSuccess.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

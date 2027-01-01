@@ -22,7 +22,8 @@ Future<CreateEventResponse> eventsCreate(ClientConfig config,
           config: config,
           body: {'name': name, 'schema': SdkUtils.optional(schema)},
           operationId: 'eventsCreate',
-          fromJsonRaw: (value) => CreateEventResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateEventResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -46,7 +47,8 @@ Future<ListEventsResponse> eventsList(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'eventsList',
-          fromJsonRaw: (value) => ListEventsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListEventsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -82,7 +84,8 @@ Future<SendEventResponse> eventsSend(ClientConfig config,
             'payload': SdkUtils.optional(payload)
           },
           operationId: 'eventsSend',
-          fromJsonRaw: (value) => SendEventResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SendEventResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -118,7 +121,8 @@ Future<UpdateEventResponse> eventsUpdate(ClientConfig config,
           config: config,
           body: {'schema': schema},
           operationId: 'eventsUpdate',
-          fromJsonRaw: (value) => UpdateEventResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UpdateEventResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -133,7 +137,8 @@ Future<RemoveEventResponse> eventsRemove(ClientConfig config,
           'DELETE', '/events/${SdkUtils.pathSegment('identifier', identifier)}',
           config: config,
           operationId: 'eventsRemove',
-          fromJsonRaw: (value) => RemoveEventResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RemoveEventResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

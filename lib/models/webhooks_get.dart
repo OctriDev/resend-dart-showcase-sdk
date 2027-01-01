@@ -6,16 +6,22 @@ part of 'webhooks.dart';
 class GetWebhookResponse implements SdkJsonModel {
   /// The type of object.
   final String? object;
+
   /// The ID of the webhook.
   final String? id;
+
   /// The URL where webhook events are sent.
   final String? endpoint;
+
   /// Array of event types subscribed to.
   final List<String>? events;
+
   /// The status of the webhook.
   final String? status;
+
   /// Timestamp indicating when the webhook was created.
   final String? createdAt;
+
   /// The secret key used to verify webhook payloads.
   final String? signingSecret;
 
@@ -47,34 +53,50 @@ class GetWebhookResponse implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? signingSecret = sdkOmittedValue,
-  }) => GetWebhookResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    endpoint: identical(endpoint, sdkOmittedValue) ? this.endpoint : endpoint as String?,
-    events: identical(events, sdkOmittedValue) ? this.events : events as List<String>?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    signingSecret: identical(signingSecret, sdkOmittedValue) ? this.signingSecret : signingSecret as String?,
-  );
+  }) =>
+      GetWebhookResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        endpoint: identical(endpoint, sdkOmittedValue)
+            ? this.endpoint
+            : endpoint as String?,
+        events: identical(events, sdkOmittedValue)
+            ? this.events
+            : events as List<String>?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        signingSecret: identical(signingSecret, sdkOmittedValue)
+            ? this.signingSecret
+            : signingSecret as String?,
+      );
 
-  factory GetWebhookResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetWebhookResponse(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-    endpoint: json['endpoint'] as String?,
-    events: (json['events'] as List?)?.map((e) => e as String).toList(),
-    status: json['status'] as String?,
-    createdAt: json['created_at'] as String?,
-    signingSecret: json['signing_secret'] as String?,
-  ), json);
+  factory GetWebhookResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetWebhookResponse(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+            endpoint: json['endpoint'] as String?,
+            events: (json['events'] as List?)?.map((e) => e as String).toList(),
+            status: json['status'] as String?,
+            createdAt: json['created_at'] as String?,
+            signingSecret: json['signing_secret'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-    if (endpoint case final value?) 'endpoint': value,
-    if (events case final value?) 'events': value,
-    if (status case final value?) 'status': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (signingSecret case final value?) 'signing_secret': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+        if (endpoint case final value?) 'endpoint': value,
+        if (events case final value?) 'events': value,
+        if (status case final value?) 'status': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (signingSecret case final value?) 'signing_secret': value,
+      };
 }

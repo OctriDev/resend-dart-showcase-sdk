@@ -6,11 +6,13 @@ part of '../resend.dart';
 class SuppressionsNamespace {
   final ClientConfig _config;
   SuppressionsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a suppression for an email address. Supply the required `email` value to add that address to the
   /// suppression list.
   Future<CreateSuppressionResponseSuccess> add(
       {required String email, RequestOptions? requestOptions}) async {
-    return suppressions_methods.suppressionsAdd(_config, email: email, requestOptions: requestOptions);
+    return suppressions_methods.suppressionsAdd(_config,
+        email: email, requestOptions: requestOptions);
   }
 
   /// Lists suppressions, with an optional filter for their origin. Use `after` or `before` to navigate results and
@@ -35,7 +37,8 @@ class SuppressionsNamespace {
   /// 1 and 100 addresses.
   Future<BatchAddSuppressionsResponseSuccess> batchAdd(
       {required List<String> emails, RequestOptions? requestOptions}) async {
-    return suppressions_methods.suppressionsBatchAdd(_config, emails: emails, requestOptions: requestOptions);
+    return suppressions_methods.suppressionsBatchAdd(_config,
+        emails: emails, requestOptions: requestOptions);
   }
 
   /// Removes multiple suppressions from the suppression list in one request. Provide either an `emails` array or an
@@ -56,14 +59,15 @@ class SuppressionsNamespace {
   /// suppression record.
   Future<GetSuppressionResponseSuccess> get(
       {required String suppression, RequestOptions? requestOptions}) async {
-    return suppressions_methods.suppressionsGet(_config, suppression: suppression, requestOptions: requestOptions);
+    return suppressions_methods.suppressionsGet(_config,
+        suppression: suppression, requestOptions: requestOptions);
   }
 
   /// Deletes a single suppression by its identifier or email address. Use `suppression` to select the suppression to
   /// remove.
   Future<RemoveSuppressionResponseSuccess> remove(
       {required String suppression, RequestOptions? requestOptions}) async {
-    return suppressions_methods.suppressionsRemove(_config, suppression: suppression, requestOptions: requestOptions);
+    return suppressions_methods.suppressionsRemove(_config,
+        suppression: suppression, requestOptions: requestOptions);
   }
-
 }

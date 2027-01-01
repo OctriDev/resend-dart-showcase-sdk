@@ -3,7 +3,8 @@
 
 import 'package:octridev_resend/octridev_resend.dart';
 import 'package:octridev_resend/methods/templates.dart' as templates_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -21,7 +22,11 @@ void main() {
         replyTo: ['reply_to'],
         text: 'text',
         variables: [
-          TemplateVariableInput.fromJson({'key': 'key', 'type': 'string', 'fallback_value': 'fallback_value'})
+          TemplateVariableInput.fromJson({
+            'key': 'key',
+            'type': 'string',
+            'fallback_value': 'fallback_value'
+          })
         ],
       );
       example.expectAnswer(actual);
@@ -29,7 +34,8 @@ void main() {
 
     test('templatesDuplicate', () async {
       final example = MethodExample('templatesDuplicate');
-      final actual = await templates_methods.templatesDuplicate(config, id: 'id-1');
+      final actual =
+          await templates_methods.templatesDuplicate(config, id: 'id-1');
       example.expectAnswer(actual);
     });
 
@@ -41,19 +47,22 @@ void main() {
 
     test('templatesList', () async {
       final example = MethodExample('templatesList');
-      final actual = await templates_methods.templatesList(config, limit: 1, after: 'after', before: 'before');
+      final actual = await templates_methods.templatesList(config,
+          limit: 1, after: 'after', before: 'before');
       example.expectAnswer(actual);
     });
 
     test('templatesPublish', () async {
       final example = MethodExample('templatesPublish');
-      final actual = await templates_methods.templatesPublish(config, id: 'id-1');
+      final actual =
+          await templates_methods.templatesPublish(config, id: 'id-1');
       example.expectAnswer(actual);
     });
 
     test('templatesRemove', () async {
       final example = MethodExample('templatesRemove');
-      final actual = await templates_methods.templatesRemove(config, id: 'id-1');
+      final actual =
+          await templates_methods.templatesRemove(config, id: 'id-1');
       example.expectAnswer(actual);
     });
 
@@ -70,7 +79,11 @@ void main() {
         html: 'html',
         text: 'text',
         variables: [
-          TemplateVariableInput.fromJson({'key': 'key', 'type': 'string', 'fallback_value': 'fallback_value'})
+          TemplateVariableInput.fromJson({
+            'key': 'key',
+            'type': 'string',
+            'fallback_value': 'fallback_value'
+          })
         ],
       );
       example.expectAnswer(actual);

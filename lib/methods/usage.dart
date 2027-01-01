@@ -14,7 +14,8 @@ Future<GetUsageResponseSuccess> usageGet(ClientConfig config,
   return (await sdkRequest<GetUsageResponseSuccess>('GET', '/usage',
           config: config,
           operationId: 'usageGet',
-          fromJsonRaw: (value) => GetUsageResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetUsageResponseSuccess.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

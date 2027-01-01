@@ -6,24 +6,34 @@ part of 'inboxes_inbox.dart';
 class Inbox implements SdkJsonModel {
   /// The object type. Always `inbox`.
   final String object;
+
   /// The ID of the inbox.
   final String id;
+
   /// Internal name for the inbox. Recipients do not see it. Falls back to the inbox email address.
   final String name;
+
   /// The address of the inbox.
   final String emailAddress;
+
   /// The ID of the domain that owns the address.
   final String domainId;
+
   /// The address to forward mail to when forwarding is enabled. `null` otherwise.
   final String? receivingAddress;
+
   /// The name recipients see when mail is sent from this inbox. `null` when not set.
   final String? fromName;
+
   /// The number of unread threads in the Inbox folder.
   final int unread;
+
   /// The number of unsent drafts.
   final int drafts;
+
   /// ISO 8601 timestamp of the newest received email in the Inbox folder. `null` when the folder has no received email.
   final String? lastReceived;
+
   /// ISO 8601 timestamp when the inbox was created.
   final String createdAt;
 
@@ -67,49 +77,70 @@ class Inbox implements SdkJsonModel {
     Object? drafts = sdkOmittedValue,
     Object? lastReceived = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => Inbox(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    emailAddress: identical(emailAddress, sdkOmittedValue) ? this.emailAddress : emailAddress as String,
-    domainId: identical(domainId, sdkOmittedValue) ? this.domainId : domainId as String,
-    receivingAddress: identical(
-      receivingAddress,
-      sdkOmittedValue,
-    ) ? this.receivingAddress : receivingAddress as String?,
-    fromName: identical(fromName, sdkOmittedValue) ? this.fromName : fromName as String?,
-    unread: identical(unread, sdkOmittedValue) ? this.unread : unread as int,
-    drafts: identical(drafts, sdkOmittedValue) ? this.drafts : drafts as int,
-    lastReceived: identical(lastReceived, sdkOmittedValue) ? this.lastReceived : lastReceived as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-  );
+  }) =>
+      Inbox(
+        object:
+            identical(object, sdkOmittedValue) ? this.object : object as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        emailAddress: identical(emailAddress, sdkOmittedValue)
+            ? this.emailAddress
+            : emailAddress as String,
+        domainId: identical(domainId, sdkOmittedValue)
+            ? this.domainId
+            : domainId as String,
+        receivingAddress: identical(
+          receivingAddress,
+          sdkOmittedValue,
+        )
+            ? this.receivingAddress
+            : receivingAddress as String?,
+        fromName: identical(fromName, sdkOmittedValue)
+            ? this.fromName
+            : fromName as String?,
+        unread:
+            identical(unread, sdkOmittedValue) ? this.unread : unread as int,
+        drafts:
+            identical(drafts, sdkOmittedValue) ? this.drafts : drafts as int,
+        lastReceived: identical(lastReceived, sdkOmittedValue)
+            ? this.lastReceived
+            : lastReceived as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+      );
 
-  factory Inbox.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Inbox(
-    object: sdkRequired<String>(json['object'] as String?, 'object'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    emailAddress: sdkRequired<String>(json['email_address'] as String?, 'email_address'),
-    domainId: sdkRequired<String>(json['domain_id'] as String?, 'domain_id'),
-    receivingAddress: json['receiving_address'] as String?,
-    fromName: json['from_name'] as String?,
-    unread: sdkRequired<int>((json['unread'] as num?)?.toInt(), 'unread'),
-    drafts: sdkRequired<int>((json['drafts'] as num?)?.toInt(), 'drafts'),
-    lastReceived: json['last_received'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-  ), json);
+  factory Inbox.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Inbox(
+        object: sdkRequired<String>(json['object'] as String?, 'object'),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        emailAddress: sdkRequired<String>(
+            json['email_address'] as String?, 'email_address'),
+        domainId:
+            sdkRequired<String>(json['domain_id'] as String?, 'domain_id'),
+        receivingAddress: json['receiving_address'] as String?,
+        fromName: json['from_name'] as String?,
+        unread: sdkRequired<int>((json['unread'] as num?)?.toInt(), 'unread'),
+        drafts: sdkRequired<int>((json['drafts'] as num?)?.toInt(), 'drafts'),
+        lastReceived: json['last_received'] as String?,
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object,
-    'id': id,
-    'name': name,
-    'email_address': emailAddress,
-    'domain_id': domainId,
-    'receiving_address': receivingAddress,
-    'from_name': fromName,
-    'unread': unread,
-    'drafts': drafts,
-    'last_received': lastReceived,
-    'created_at': createdAt,
-  };
+        'object': object,
+        'id': id,
+        'name': name,
+        'email_address': emailAddress,
+        'domain_id': domainId,
+        'receiving_address': receivingAddress,
+        'from_name': fromName,
+        'unread': unread,
+        'drafts': drafts,
+        'last_received': lastReceived,
+        'created_at': createdAt,
+      };
 }

@@ -6,30 +6,37 @@ part of 'templates.dart';
 class PublishTemplateResponseSuccess implements SdkJsonModel {
   /// The ID of the template.
   final String? id;
+
   /// The object type of the response.
   final String? object;
 
   const PublishTemplateResponseSuccess({this.id, this.object});
 
-  PublishTemplateResponseSuccess Function({String? id, String? object}) get copyWith => _copyWith;
+  PublishTemplateResponseSuccess Function({String? id, String? object})
+      get copyWith => _copyWith;
 
   PublishTemplateResponseSuccess _copyWith({
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
-  }) => PublishTemplateResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-  );
+  }) =>
+      PublishTemplateResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+      );
 
   factory PublishTemplateResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PublishTemplateResponseSuccess(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          PublishTemplateResponseSuccess(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+      };
 }

@@ -6,12 +6,15 @@ part of 'inbox.dart';
 class InboxCreatedEvent implements SdkJsonModel {
   /// The event type.
   final InboxCreatedEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
+
   /// The data of an `inbox.created` or `inbox.updated` event.
   final InboxEventData data;
 
-  const InboxCreatedEvent({required this.type, required this.createdAt, required this.data});
+  const InboxCreatedEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   InboxCreatedEvent Function({
     InboxCreatedEventType type,
@@ -23,41 +26,60 @@ class InboxCreatedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => InboxCreatedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as InboxCreatedEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as InboxEventData,
-  );
+  }) =>
+      InboxCreatedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InboxCreatedEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as InboxEventData,
+      );
 
-  factory InboxCreatedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InboxCreatedEvent(
-    type: sdkRequired<InboxCreatedEventType>(
-      json['type'] != null ? InboxCreatedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<InboxEventData>(
-      json['data'] != null ? InboxEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory InboxCreatedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InboxCreatedEvent(
+            type: sdkRequired<InboxCreatedEventType>(
+              json['type'] != null
+                  ? InboxCreatedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<InboxEventData>(
+              json['data'] != null
+                  ? InboxEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }
 
 class InboxUpdatedEvent implements SdkJsonModel {
   /// The event type.
   final InboxUpdatedEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
+
   /// The data of an `inbox.created` or `inbox.updated` event.
   final InboxEventData data;
 
-  const InboxUpdatedEvent({required this.type, required this.createdAt, required this.data});
+  const InboxUpdatedEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   InboxUpdatedEvent Function({
     InboxUpdatedEventType type,
@@ -69,28 +91,44 @@ class InboxUpdatedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => InboxUpdatedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as InboxUpdatedEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as InboxEventData,
-  );
+  }) =>
+      InboxUpdatedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InboxUpdatedEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as InboxEventData,
+      );
 
-  factory InboxUpdatedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InboxUpdatedEvent(
-    type: sdkRequired<InboxUpdatedEventType>(
-      json['type'] != null ? InboxUpdatedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<InboxEventData>(
-      json['data'] != null ? InboxEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory InboxUpdatedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InboxUpdatedEvent(
+            type: sdkRequired<InboxUpdatedEventType>(
+              json['type'] != null
+                  ? InboxUpdatedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<InboxEventData>(
+              json['data'] != null
+                  ? InboxEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }

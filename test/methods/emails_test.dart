@@ -3,7 +3,8 @@
 
 import 'package:octridev_resend/octridev_resend.dart';
 import 'package:octridev_resend/methods/emails.dart' as emails_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +12,8 @@ void main() {
   groupMethodTests('emails', (config) {
     test('emailsCancel', () async {
       final example = MethodExample('emailsCancel');
-      final actual = await emails_methods.emailsCancel(config, emailId: 'email-1');
+      final actual =
+          await emails_methods.emailsCancel(config, emailId: 'email-1');
       example.expectAnswer(actual);
     });
 
@@ -33,7 +35,8 @@ void main() {
 
     test('emailsList', () async {
       final example = MethodExample('emailsList');
-      final actual = await emails_methods.emailsList(config, limit: 1, after: 'after', before: 'before');
+      final actual = await emails_methods.emailsList(config,
+          limit: 1, after: 'after', before: 'before');
       example.expectAnswer(actual);
     });
 
@@ -68,10 +71,13 @@ void main() {
         }),
         headers: {},
         scheduledAt: '2024-01-01T00:00:00Z',
-        attachments: (example.argument('attachments') as List).map(
-          (element) => Attachment.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
-        tags: [Tag.fromJson({'name': 'Example Name', 'value': 'value'})],
+        attachments: (example.argument('attachments') as List)
+            .map((element) =>
+                Attachment.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
+        tags: [
+          Tag.fromJson({'name': 'Example Name', 'value': 'value'})
+        ],
         topicId: 'topic-1',
       );
       example.expectAnswer(actual);
@@ -82,22 +88,25 @@ void main() {
       final actual = await emails_methods.emailsSendBatch(
         config,
         idempotencyKey: 'Idempotency-Key',
-        body: (example.argument('body') as List).map(
-          (element) => SendEmailRequest.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        body: (example.argument('body') as List)
+            .map((element) => SendEmailRequest.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
     test('emailsShare', () async {
       final example = MethodExample('emailsShare');
-      final actual = await emails_methods.emailsShare(config, emailId: 'email-1', expiresIn: 'expires_in');
+      final actual = await emails_methods.emailsShare(config,
+          emailId: 'email-1', expiresIn: 'expires_in');
       example.expectAnswer(actual);
     });
 
     test('emailsUpdate', () async {
       final example = MethodExample('emailsUpdate');
-      final actual = await emails_methods.emailsUpdate(config, emailId: 'email-1');
+      final actual =
+          await emails_methods.emailsUpdate(config, emailId: 'email-1');
       example.expectAnswer(actual);
     });
 

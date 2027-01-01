@@ -7,10 +7,13 @@ class WebhookEventBounce implements SdkJsonModel {
   /// Array of SMTP diagnostic responses from the receiving server, one entry per recipient (e.g., `smtp; 550 5.1.1 user
   /// unknown`).
   final List<String> diagnosticCode;
+
   /// Detailed bounce message describing why the email bounced.
   final String message;
+
   /// Bounce sub-type.
   final WebhookEventBounceSubType subType;
+
   /// Bounce type.
   final WebhookEventBounceType type;
 
@@ -33,34 +36,53 @@ class WebhookEventBounce implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? subType = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => WebhookEventBounce(
-    diagnosticCode: identical(diagnosticCode, sdkOmittedValue) ? this.diagnosticCode : diagnosticCode as List<String>,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    subType: identical(subType, sdkOmittedValue) ? this.subType : subType as WebhookEventBounceSubType,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookEventBounceType,
-  );
+  }) =>
+      WebhookEventBounce(
+        diagnosticCode: identical(diagnosticCode, sdkOmittedValue)
+            ? this.diagnosticCode
+            : diagnosticCode as List<String>,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        subType: identical(subType, sdkOmittedValue)
+            ? this.subType
+            : subType as WebhookEventBounceSubType,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookEventBounceType,
+      );
 
-  factory WebhookEventBounce.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookEventBounce(
-    diagnosticCode: sdkRequired<List<String>>(
-      (json['diagnosticCode'] as List?)?.map((e) => e as String).toList(),
-      'diagnosticCode',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    subType: sdkRequired<WebhookEventBounceSubType>(
-      json['subType'] != null ? WebhookEventBounceSubType.fromJson(json['subType'] as String) : null,
-      'subType',
-    ),
-    type: sdkRequired<WebhookEventBounceType>(
-      json['type'] != null ? WebhookEventBounceType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory WebhookEventBounce.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookEventBounce(
+            diagnosticCode: sdkRequired<List<String>>(
+              (json['diagnosticCode'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'diagnosticCode',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            subType: sdkRequired<WebhookEventBounceSubType>(
+              json['subType'] != null
+                  ? WebhookEventBounceSubType.fromJson(
+                      json['subType'] as String)
+                  : null,
+              'subType',
+            ),
+            type: sdkRequired<WebhookEventBounceType>(
+              json['type'] != null
+                  ? WebhookEventBounceType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'diagnosticCode': diagnosticCode,
-    'message': message,
-    'subType': subType.toJson(),
-    'type': type.toJson(),
-  };
+        'diagnosticCode': diagnosticCode,
+        'message': message,
+        'subType': subType.toJson(),
+        'type': type.toJson(),
+      };
 }

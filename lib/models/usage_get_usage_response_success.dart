@@ -6,16 +6,21 @@ part of 'usage.dart';
 class GetUsageResponseSuccessEmailsDaily implements SdkJsonModel {
   /// Emails sent and received in the current day.
   final int? used;
+
   /// The daily plan limit, or `null` when the account has a monthly sending subscription.
   final int? limit;
+
   /// Emails sent today.
   final int? sent;
+
   /// Emails received today.
   final int? received;
+
   /// When the daily counter resets, as an ISO 8601 datetime.
   final String? resetsAt;
 
-  const GetUsageResponseSuccessEmailsDaily({this.used, this.limit, this.sent, this.received, this.resetsAt});
+  const GetUsageResponseSuccessEmailsDaily(
+      {this.used, this.limit, this.sent, this.received, this.resetsAt});
 
   GetUsageResponseSuccessEmailsDaily Function({
     int? used,
@@ -31,46 +36,59 @@ class GetUsageResponseSuccessEmailsDaily implements SdkJsonModel {
     Object? sent = sdkOmittedValue,
     Object? received = sdkOmittedValue,
     Object? resetsAt = sdkOmittedValue,
-  }) => GetUsageResponseSuccessEmailsDaily(
-    used: identical(used, sdkOmittedValue) ? this.used : used as int?,
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
-    sent: identical(sent, sdkOmittedValue) ? this.sent : sent as int?,
-    received: identical(received, sdkOmittedValue) ? this.received : received as int?,
-    resetsAt: identical(resetsAt, sdkOmittedValue) ? this.resetsAt : resetsAt as String?,
-  );
+  }) =>
+      GetUsageResponseSuccessEmailsDaily(
+        used: identical(used, sdkOmittedValue) ? this.used : used as int?,
+        limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
+        sent: identical(sent, sdkOmittedValue) ? this.sent : sent as int?,
+        received: identical(received, sdkOmittedValue)
+            ? this.received
+            : received as int?,
+        resetsAt: identical(resetsAt, sdkOmittedValue)
+            ? this.resetsAt
+            : resetsAt as String?,
+      );
 
-  factory GetUsageResponseSuccessEmailsDaily.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetUsageResponseSuccessEmailsDaily(
-    used: (json['used'] as num?)?.toInt(),
-    limit: (json['limit'] as num?)?.toInt(),
-    sent: (json['sent'] as num?)?.toInt(),
-    received: (json['received'] as num?)?.toInt(),
-    resetsAt: json['resets_at'] as String?,
-  ), json);
+  factory GetUsageResponseSuccessEmailsDaily.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetUsageResponseSuccessEmailsDaily(
+            used: (json['used'] as num?)?.toInt(),
+            limit: (json['limit'] as num?)?.toInt(),
+            sent: (json['sent'] as num?)?.toInt(),
+            received: (json['received'] as num?)?.toInt(),
+            resetsAt: json['resets_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (used case final value?) 'used': value,
-    if (limit case final value?) 'limit': value,
-    if (sent case final value?) 'sent': value,
-    if (received case final value?) 'received': value,
-    if (resetsAt case final value?) 'resets_at': value,
-  };
+        if (used case final value?) 'used': value,
+        if (limit case final value?) 'limit': value,
+        if (sent case final value?) 'sent': value,
+        if (received case final value?) 'received': value,
+        if (resetsAt case final value?) 'resets_at': value,
+      };
 }
 
 class GetUsageResponseSuccessEmailsMonthly implements SdkJsonModel {
   /// Emails sent and received in the current billing period.
   final int? used;
+
   /// The monthly plan limit.
   final int? limit;
+
   /// Emails sent this billing period.
   final int? sent;
+
   /// Emails received this billing period.
   final int? received;
+
   /// When the monthly counter resets, as an ISO 8601 datetime.
   final String? resetsAt;
 
-  const GetUsageResponseSuccessEmailsMonthly({this.used, this.limit, this.sent, this.received, this.resetsAt});
+  const GetUsageResponseSuccessEmailsMonthly(
+      {this.used, this.limit, this.sent, this.received, this.resetsAt});
 
   GetUsageResponseSuccessEmailsMonthly Function({
     int? used,
@@ -86,31 +104,39 @@ class GetUsageResponseSuccessEmailsMonthly implements SdkJsonModel {
     Object? sent = sdkOmittedValue,
     Object? received = sdkOmittedValue,
     Object? resetsAt = sdkOmittedValue,
-  }) => GetUsageResponseSuccessEmailsMonthly(
-    used: identical(used, sdkOmittedValue) ? this.used : used as int?,
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
-    sent: identical(sent, sdkOmittedValue) ? this.sent : sent as int?,
-    received: identical(received, sdkOmittedValue) ? this.received : received as int?,
-    resetsAt: identical(resetsAt, sdkOmittedValue) ? this.resetsAt : resetsAt as String?,
-  );
+  }) =>
+      GetUsageResponseSuccessEmailsMonthly(
+        used: identical(used, sdkOmittedValue) ? this.used : used as int?,
+        limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
+        sent: identical(sent, sdkOmittedValue) ? this.sent : sent as int?,
+        received: identical(received, sdkOmittedValue)
+            ? this.received
+            : received as int?,
+        resetsAt: identical(resetsAt, sdkOmittedValue)
+            ? this.resetsAt
+            : resetsAt as String?,
+      );
 
-  factory GetUsageResponseSuccessEmailsMonthly.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetUsageResponseSuccessEmailsMonthly(
-    used: (json['used'] as num?)?.toInt(),
-    limit: (json['limit'] as num?)?.toInt(),
-    sent: (json['sent'] as num?)?.toInt(),
-    received: (json['received'] as num?)?.toInt(),
-    resetsAt: json['resets_at'] as String?,
-  ), json);
+  factory GetUsageResponseSuccessEmailsMonthly.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetUsageResponseSuccessEmailsMonthly(
+            used: (json['used'] as num?)?.toInt(),
+            limit: (json['limit'] as num?)?.toInt(),
+            sent: (json['sent'] as num?)?.toInt(),
+            received: (json['received'] as num?)?.toInt(),
+            resetsAt: json['resets_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (used case final value?) 'used': value,
-    if (limit case final value?) 'limit': value,
-    if (sent case final value?) 'sent': value,
-    if (received case final value?) 'received': value,
-    if (resetsAt case final value?) 'resets_at': value,
-  };
+        if (used case final value?) 'used': value,
+        if (limit case final value?) 'limit': value,
+        if (sent case final value?) 'sent': value,
+        if (received case final value?) 'received': value,
+        if (resetsAt case final value?) 'resets_at': value,
+      };
 }
 
 class GetUsageResponseSuccessEmails implements SdkJsonModel {
@@ -127,222 +153,275 @@ class GetUsageResponseSuccessEmails implements SdkJsonModel {
   GetUsageResponseSuccessEmails _copyWith({
     Object? daily = sdkOmittedValue,
     Object? monthly = sdkOmittedValue,
-  }) => GetUsageResponseSuccessEmails(
-    daily: identical(daily, sdkOmittedValue) ? this.daily : daily as GetUsageResponseSuccessEmailsDaily?,
-    monthly: identical(monthly, sdkOmittedValue) ? this.monthly : monthly as GetUsageResponseSuccessEmailsMonthly?,
-  );
+  }) =>
+      GetUsageResponseSuccessEmails(
+        daily: identical(daily, sdkOmittedValue)
+            ? this.daily
+            : daily as GetUsageResponseSuccessEmailsDaily?,
+        monthly: identical(monthly, sdkOmittedValue)
+            ? this.monthly
+            : monthly as GetUsageResponseSuccessEmailsMonthly?,
+      );
 
   factory GetUsageResponseSuccessEmails.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetUsageResponseSuccessEmails(
-    daily: json['daily'] != null
-      ? GetUsageResponseSuccessEmailsDaily.fromJson(json['daily'] as Map<String, dynamic>)
-      : null,
-    monthly: json['monthly'] != null
-      ? GetUsageResponseSuccessEmailsMonthly.fromJson(json['monthly'] as Map<String, dynamic>)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          GetUsageResponseSuccessEmails(
+            daily: json['daily'] != null
+                ? GetUsageResponseSuccessEmailsDaily.fromJson(
+                    json['daily'] as Map<String, dynamic>)
+                : null,
+            monthly: json['monthly'] != null
+                ? GetUsageResponseSuccessEmailsMonthly.fromJson(
+                    json['monthly'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (daily case final value?) 'daily': value.toJson(),
-    if (monthly case final value?) 'monthly': value.toJson(),
-  };
+        if (daily case final value?) 'daily': value.toJson(),
+        if (monthly case final value?) 'monthly': value.toJson(),
+      };
 }
 
 class GetUsageResponseSuccessContacts implements SdkJsonModel {
   /// Contacts currently stored.
   final int? used;
+
   /// The plan limit.
   final int? limit;
 
   const GetUsageResponseSuccessContacts({this.used, this.limit});
 
-  GetUsageResponseSuccessContacts Function({int? used, int? limit}) get copyWith => _copyWith;
+  GetUsageResponseSuccessContacts Function({int? used, int? limit})
+      get copyWith => _copyWith;
 
   GetUsageResponseSuccessContacts _copyWith({
     Object? used = sdkOmittedValue,
     Object? limit = sdkOmittedValue,
-  }) => GetUsageResponseSuccessContacts(
-    used: identical(used, sdkOmittedValue) ? this.used : used as int?,
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
-  );
+  }) =>
+      GetUsageResponseSuccessContacts(
+        used: identical(used, sdkOmittedValue) ? this.used : used as int?,
+        limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
+      );
 
   factory GetUsageResponseSuccessContacts.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetUsageResponseSuccessContacts(
-    used: (json['used'] as num?)?.toInt(),
-    limit: (json['limit'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          GetUsageResponseSuccessContacts(
+            used: (json['used'] as num?)?.toInt(),
+            limit: (json['limit'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (used case final value?) 'used': value,
-    if (limit case final value?) 'limit': value,
-  };
+        if (used case final value?) 'used': value,
+        if (limit case final value?) 'limit': value,
+      };
 }
 
 class GetUsageResponseSuccessSegments implements SdkJsonModel {
   /// Segments currently created.
   final int? used;
+
   /// The plan limit, or `null` when the account has a contacts subscription.
   final int? limit;
 
   const GetUsageResponseSuccessSegments({this.used, this.limit});
 
-  GetUsageResponseSuccessSegments Function({int? used, int? limit}) get copyWith => _copyWith;
+  GetUsageResponseSuccessSegments Function({int? used, int? limit})
+      get copyWith => _copyWith;
 
   GetUsageResponseSuccessSegments _copyWith({
     Object? used = sdkOmittedValue,
     Object? limit = sdkOmittedValue,
-  }) => GetUsageResponseSuccessSegments(
-    used: identical(used, sdkOmittedValue) ? this.used : used as int?,
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
-  );
+  }) =>
+      GetUsageResponseSuccessSegments(
+        used: identical(used, sdkOmittedValue) ? this.used : used as int?,
+        limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
+      );
 
   factory GetUsageResponseSuccessSegments.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetUsageResponseSuccessSegments(
-    used: (json['used'] as num?)?.toInt(),
-    limit: (json['limit'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          GetUsageResponseSuccessSegments(
+            used: (json['used'] as num?)?.toInt(),
+            limit: (json['limit'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (used case final value?) 'used': value,
-    if (limit case final value?) 'limit': value,
-  };
+        if (used case final value?) 'used': value,
+        if (limit case final value?) 'limit': value,
+      };
 }
 
 class GetUsageResponseSuccessBroadcasts implements SdkJsonModel {
   /// Broadcasts sent.
   final int? used;
+
   /// Always `null`; broadcasts aren't limited.
   final dynamic limit;
 
   const GetUsageResponseSuccessBroadcasts({this.used, this.limit});
 
-  GetUsageResponseSuccessBroadcasts Function({int? used, dynamic limit}) get copyWith => _copyWith;
+  GetUsageResponseSuccessBroadcasts Function({int? used, dynamic limit})
+      get copyWith => _copyWith;
 
   GetUsageResponseSuccessBroadcasts _copyWith({
     Object? used = sdkOmittedValue,
     Object? limit = sdkOmittedValue,
-  }) => GetUsageResponseSuccessBroadcasts(
-    used: identical(used, sdkOmittedValue) ? this.used : used as int?,
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as dynamic,
-  );
+  }) =>
+      GetUsageResponseSuccessBroadcasts(
+        used: identical(used, sdkOmittedValue) ? this.used : used as int?,
+        limit:
+            identical(limit, sdkOmittedValue) ? this.limit : limit as dynamic,
+      );
 
-  factory GetUsageResponseSuccessBroadcasts.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetUsageResponseSuccessBroadcasts(
-    used: (json['used'] as num?)?.toInt(),
-    limit: json['limit'],
-  ), json);
+  factory GetUsageResponseSuccessBroadcasts.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetUsageResponseSuccessBroadcasts(
+            used: (json['used'] as num?)?.toInt(),
+            limit: json['limit'],
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (used case final value?) 'used': value,
-    if (limit case final value?) 'limit': value,
-  };
+        if (used case final value?) 'used': value,
+        if (limit case final value?) 'limit': value,
+      };
 }
 
 class GetUsageResponseSuccessAiCredits implements SdkJsonModel {
   /// AI credits consumed in the current period.
   final int? used;
+
   /// The plan limit, or `null` when unlimited.
   final int? limit;
+
   /// When the AI credit balance next increases, as an ISO 8601 datetime, or `null` when unknown.
   final String? nextIncreaseAt;
 
-  const GetUsageResponseSuccessAiCredits({this.used, this.limit, this.nextIncreaseAt});
+  const GetUsageResponseSuccessAiCredits(
+      {this.used, this.limit, this.nextIncreaseAt});
 
-  GetUsageResponseSuccessAiCredits Function({int? used, int? limit, String? nextIncreaseAt}) get copyWith => _copyWith;
+  GetUsageResponseSuccessAiCredits Function(
+      {int? used,
+      int? limit,
+      String? nextIncreaseAt}) get copyWith => _copyWith;
 
   GetUsageResponseSuccessAiCredits _copyWith({
     Object? used = sdkOmittedValue,
     Object? limit = sdkOmittedValue,
     Object? nextIncreaseAt = sdkOmittedValue,
-  }) => GetUsageResponseSuccessAiCredits(
-    used: identical(used, sdkOmittedValue) ? this.used : used as int?,
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
-    nextIncreaseAt: identical(nextIncreaseAt, sdkOmittedValue) ? this.nextIncreaseAt : nextIncreaseAt as String?,
-  );
+  }) =>
+      GetUsageResponseSuccessAiCredits(
+        used: identical(used, sdkOmittedValue) ? this.used : used as int?,
+        limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
+        nextIncreaseAt: identical(nextIncreaseAt, sdkOmittedValue)
+            ? this.nextIncreaseAt
+            : nextIncreaseAt as String?,
+      );
 
-  factory GetUsageResponseSuccessAiCredits.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetUsageResponseSuccessAiCredits(
-    used: (json['used'] as num?)?.toInt(),
-    limit: (json['limit'] as num?)?.toInt(),
-    nextIncreaseAt: json['next_increase_at'] as String?,
-  ), json);
+  factory GetUsageResponseSuccessAiCredits.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetUsageResponseSuccessAiCredits(
+            used: (json['used'] as num?)?.toInt(),
+            limit: (json['limit'] as num?)?.toInt(),
+            nextIncreaseAt: json['next_increase_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (used case final value?) 'used': value,
-    if (limit case final value?) 'limit': value,
-    if (nextIncreaseAt case final value?) 'next_increase_at': value,
-  };
+        if (used case final value?) 'used': value,
+        if (limit case final value?) 'limit': value,
+        if (nextIncreaseAt case final value?) 'next_increase_at': value,
+      };
 }
 
 class GetUsageResponseSuccessAutomationRuns implements SdkJsonModel {
   /// Automation runs in the current billing period.
   final int? used;
+
   /// The plan limit.
   final int? limit;
+
   /// When the counter resets, as an ISO 8601 datetime.
   final String? resetsAt;
 
-  const GetUsageResponseSuccessAutomationRuns({this.used, this.limit, this.resetsAt});
+  const GetUsageResponseSuccessAutomationRuns(
+      {this.used, this.limit, this.resetsAt});
 
-  GetUsageResponseSuccessAutomationRuns Function({int? used, int? limit, String? resetsAt}) get copyWith => _copyWith;
+  GetUsageResponseSuccessAutomationRuns Function(
+      {int? used, int? limit, String? resetsAt}) get copyWith => _copyWith;
 
   GetUsageResponseSuccessAutomationRuns _copyWith({
     Object? used = sdkOmittedValue,
     Object? limit = sdkOmittedValue,
     Object? resetsAt = sdkOmittedValue,
-  }) => GetUsageResponseSuccessAutomationRuns(
-    used: identical(used, sdkOmittedValue) ? this.used : used as int?,
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
-    resetsAt: identical(resetsAt, sdkOmittedValue) ? this.resetsAt : resetsAt as String?,
-  );
+  }) =>
+      GetUsageResponseSuccessAutomationRuns(
+        used: identical(used, sdkOmittedValue) ? this.used : used as int?,
+        limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
+        resetsAt: identical(resetsAt, sdkOmittedValue)
+            ? this.resetsAt
+            : resetsAt as String?,
+      );
 
-  factory GetUsageResponseSuccessAutomationRuns.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetUsageResponseSuccessAutomationRuns(
-    used: (json['used'] as num?)?.toInt(),
-    limit: (json['limit'] as num?)?.toInt(),
-    resetsAt: json['resets_at'] as String?,
-  ), json);
+  factory GetUsageResponseSuccessAutomationRuns.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetUsageResponseSuccessAutomationRuns(
+            used: (json['used'] as num?)?.toInt(),
+            limit: (json['limit'] as num?)?.toInt(),
+            resetsAt: json['resets_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (used case final value?) 'used': value,
-    if (limit case final value?) 'limit': value,
-    if (resetsAt case final value?) 'resets_at': value,
-  };
+        if (used case final value?) 'used': value,
+        if (limit case final value?) 'limit': value,
+        if (resetsAt case final value?) 'resets_at': value,
+      };
 }
 
 class GetUsageResponseSuccessDomains implements SdkJsonModel {
   /// Domains currently added.
   final int? used;
+
   /// The plan limit, or `null` when unlimited.
   final int? limit;
 
   const GetUsageResponseSuccessDomains({this.used, this.limit});
 
-  GetUsageResponseSuccessDomains Function({int? used, int? limit}) get copyWith => _copyWith;
+  GetUsageResponseSuccessDomains Function({int? used, int? limit})
+      get copyWith => _copyWith;
 
   GetUsageResponseSuccessDomains _copyWith({
     Object? used = sdkOmittedValue,
     Object? limit = sdkOmittedValue,
-  }) => GetUsageResponseSuccessDomains(
-    used: identical(used, sdkOmittedValue) ? this.used : used as int?,
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
-  );
+  }) =>
+      GetUsageResponseSuccessDomains(
+        used: identical(used, sdkOmittedValue) ? this.used : used as int?,
+        limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
+      );
 
   factory GetUsageResponseSuccessDomains.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetUsageResponseSuccessDomains(
-    used: (json['used'] as num?)?.toInt(),
-    limit: (json['limit'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          GetUsageResponseSuccessDomains(
+            used: (json['used'] as num?)?.toInt(),
+            limit: (json['limit'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (used case final value?) 'used': value,
-    if (limit case final value?) 'limit': value,
-  };
+        if (used case final value?) 'used': value,
+        if (limit case final value?) 'limit': value,
+      };
 }

@@ -6,56 +6,82 @@ part of 'logs.dart';
 class ListLogsResponse implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
+
   /// Array containing log information.
   final List<LogSummary>? data;
 
   const ListLogsResponse({this.object, this.hasMore, this.data});
 
-  ListLogsResponse Function({String? object, bool? hasMore, List<LogSummary>? data}) get copyWith => _copyWith;
+  ListLogsResponse Function(
+      {String? object,
+      bool? hasMore,
+      List<LogSummary>? data}) get copyWith => _copyWith;
 
   ListLogsResponse _copyWith({
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListLogsResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<LogSummary>?,
-  );
+  }) =>
+      ListLogsResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<LogSummary>?,
+      );
 
-  factory ListLogsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListLogsResponse(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map((e) => LogSummary.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ListLogsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListLogsResponse(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map((e) => LogSummary.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class Log implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// The log ID.
   final String? id;
+
   /// The date the log was created.
   final String? createdAt;
+
   /// The API endpoint that was called.
   final String? endpoint;
+
   /// The HTTP method used.
   final LogMethod? method;
+
   /// The HTTP status code of the response.
   final int? responseStatus;
+
   /// The user agent of the request.
   final String? userAgent;
+
   /// The request body sent to the API.
   final Map<String, dynamic>? requestBody;
+
   /// The response body returned by the API.
   final Map<String, dynamic>? responseBody;
 
@@ -93,59 +119,95 @@ class Log implements SdkJsonModel {
     Object? userAgent = sdkOmittedValue,
     Object? requestBody = sdkOmittedValue,
     Object? responseBody = sdkOmittedValue,
-  }) => Log(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    endpoint: identical(endpoint, sdkOmittedValue) ? this.endpoint : endpoint as String?,
-    method: identical(method, sdkOmittedValue) ? this.method : method as LogMethod?,
-    responseStatus: identical(responseStatus, sdkOmittedValue) ? this.responseStatus : responseStatus as int?,
-    userAgent: identical(userAgent, sdkOmittedValue) ? this.userAgent : userAgent as String?,
-    requestBody: identical(requestBody, sdkOmittedValue) ? this.requestBody : requestBody as Map<String, dynamic>?,
-    responseBody: identical(responseBody, sdkOmittedValue) ? this.responseBody : responseBody as Map<String, dynamic>?,
-  );
+  }) =>
+      Log(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        endpoint: identical(endpoint, sdkOmittedValue)
+            ? this.endpoint
+            : endpoint as String?,
+        method: identical(method, sdkOmittedValue)
+            ? this.method
+            : method as LogMethod?,
+        responseStatus: identical(responseStatus, sdkOmittedValue)
+            ? this.responseStatus
+            : responseStatus as int?,
+        userAgent: identical(userAgent, sdkOmittedValue)
+            ? this.userAgent
+            : userAgent as String?,
+        requestBody: identical(requestBody, sdkOmittedValue)
+            ? this.requestBody
+            : requestBody as Map<String, dynamic>?,
+        responseBody: identical(responseBody, sdkOmittedValue)
+            ? this.responseBody
+            : responseBody as Map<String, dynamic>?,
+      );
 
-  factory Log.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Log(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-    createdAt: json['created_at'] as String?,
-    endpoint: json['endpoint'] as String?,
-    method: json['method'] != null ? LogMethod.fromJson(json['method'] as String) : null,
-    responseStatus: (json['response_status'] as num?)?.toInt(),
-    userAgent: json['user_agent'] as String?,
-    requestBody: json['request_body'] == null ? null : json['request_body'] as Map<String, dynamic>,
-    responseBody: json['response_body'] == null ? null : json['response_body'] as Map<String, dynamic>,
-  ), json);
+  factory Log.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Log(
+        object: json['object'] as String?,
+        id: json['id'] as String?,
+        createdAt: json['created_at'] as String?,
+        endpoint: json['endpoint'] as String?,
+        method: json['method'] != null
+            ? LogMethod.fromJson(json['method'] as String)
+            : null,
+        responseStatus: (json['response_status'] as num?)?.toInt(),
+        userAgent: json['user_agent'] as String?,
+        requestBody: json['request_body'] == null
+            ? null
+            : json['request_body'] as Map<String, dynamic>,
+        responseBody: json['response_body'] == null
+            ? null
+            : json['response_body'] as Map<String, dynamic>,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (endpoint case final value?) 'endpoint': value,
-    if (method case final value?) 'method': value.toJson(),
-    if (responseStatus case final value?) 'response_status': value,
-    if (userAgent case final value?) 'user_agent': value,
-    if (requestBody case final value?) 'request_body': value,
-    if (responseBody case final value?) 'response_body': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (endpoint case final value?) 'endpoint': value,
+        if (method case final value?) 'method': value.toJson(),
+        if (responseStatus case final value?) 'response_status': value,
+        if (userAgent case final value?) 'user_agent': value,
+        if (requestBody case final value?) 'request_body': value,
+        if (responseBody case final value?) 'response_body': value,
+      };
 }
 
 class LogSummary implements SdkJsonModel {
   /// The log ID.
   final String? id;
+
   /// The date the log was created.
   final String? createdAt;
+
   /// The API endpoint that was called.
   final String? endpoint;
+
   /// The HTTP method used.
   final LogSummaryMethod? method;
+
   /// The HTTP status code of the response.
   final int? responseStatus;
+
   /// The user agent of the request.
   final String? userAgent;
 
-  const LogSummary({this.id, this.createdAt, this.endpoint, this.method, this.responseStatus, this.userAgent});
+  const LogSummary(
+      {this.id,
+      this.createdAt,
+      this.endpoint,
+      this.method,
+      this.responseStatus,
+      this.userAgent});
 
   LogSummary Function({
     String? id,
@@ -163,31 +225,46 @@ class LogSummary implements SdkJsonModel {
     Object? method = sdkOmittedValue,
     Object? responseStatus = sdkOmittedValue,
     Object? userAgent = sdkOmittedValue,
-  }) => LogSummary(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    endpoint: identical(endpoint, sdkOmittedValue) ? this.endpoint : endpoint as String?,
-    method: identical(method, sdkOmittedValue) ? this.method : method as LogSummaryMethod?,
-    responseStatus: identical(responseStatus, sdkOmittedValue) ? this.responseStatus : responseStatus as int?,
-    userAgent: identical(userAgent, sdkOmittedValue) ? this.userAgent : userAgent as String?,
-  );
+  }) =>
+      LogSummary(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        endpoint: identical(endpoint, sdkOmittedValue)
+            ? this.endpoint
+            : endpoint as String?,
+        method: identical(method, sdkOmittedValue)
+            ? this.method
+            : method as LogSummaryMethod?,
+        responseStatus: identical(responseStatus, sdkOmittedValue)
+            ? this.responseStatus
+            : responseStatus as int?,
+        userAgent: identical(userAgent, sdkOmittedValue)
+            ? this.userAgent
+            : userAgent as String?,
+      );
 
-  factory LogSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LogSummary(
-    id: json['id'] as String?,
-    createdAt: json['created_at'] as String?,
-    endpoint: json['endpoint'] as String?,
-    method: json['method'] != null ? LogSummaryMethod.fromJson(json['method'] as String) : null,
-    responseStatus: (json['response_status'] as num?)?.toInt(),
-    userAgent: json['user_agent'] as String?,
-  ), json);
+  factory LogSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LogSummary(
+        id: json['id'] as String?,
+        createdAt: json['created_at'] as String?,
+        endpoint: json['endpoint'] as String?,
+        method: json['method'] != null
+            ? LogSummaryMethod.fromJson(json['method'] as String)
+            : null,
+        responseStatus: (json['response_status'] as num?)?.toInt(),
+        userAgent: json['user_agent'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (endpoint case final value?) 'endpoint': value,
-    if (method case final value?) 'method': value.toJson(),
-    if (responseStatus case final value?) 'response_status': value,
-    if (userAgent case final value?) 'user_agent': value,
-  };
+        if (id case final value?) 'id': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (endpoint case final value?) 'endpoint': value,
+        if (method case final value?) 'method': value.toJson(),
+        if (responseStatus case final value?) 'response_status': value,
+        if (userAgent case final value?) 'user_agent': value,
+      };
 }

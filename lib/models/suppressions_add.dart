@@ -11,47 +11,59 @@ class CreateSuppressionOptions implements SdkJsonModel {
 
   CreateSuppressionOptions Function({String email}) get copyWith => _copyWith;
 
-  CreateSuppressionOptions _copyWith({Object? email = sdkOmittedValue}) => CreateSuppressionOptions(
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-  );
+  CreateSuppressionOptions _copyWith({Object? email = sdkOmittedValue}) =>
+      CreateSuppressionOptions(
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+      );
 
-  factory CreateSuppressionOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateSuppressionOptions(
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-  ), json);
+  factory CreateSuppressionOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateSuppressionOptions(
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'email': email,
-  };
+        'email': email,
+      };
 }
 
 class CreateSuppressionResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Unique identifier for the created suppression.
   final String? id;
 
   const CreateSuppressionResponseSuccess({this.object, this.id});
 
-  CreateSuppressionResponseSuccess Function({String? object, String? id}) get copyWith => _copyWith;
+  CreateSuppressionResponseSuccess Function({String? object, String? id})
+      get copyWith => _copyWith;
 
   CreateSuppressionResponseSuccess _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => CreateSuppressionResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  }) =>
+      CreateSuppressionResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory CreateSuppressionResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateSuppressionResponseSuccess(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-  ), json);
+  factory CreateSuppressionResponseSuccess.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateSuppressionResponseSuccess(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+      };
 }

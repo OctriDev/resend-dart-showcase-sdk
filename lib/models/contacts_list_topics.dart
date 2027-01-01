@@ -6,14 +6,18 @@ part of 'contacts.dart';
 class GetContactTopicsResponseSuccessDataItem implements SdkJsonModel {
   /// Unique identifier for the topic.
   final String? id;
+
   /// Name of the topic.
   final String? name;
+
   /// Description of the topic.
   final String? description;
+
   /// The subscription status for this topic.
   final GetContactTopicsResponseSuccessDataItemSubscription? subscription;
 
-  const GetContactTopicsResponseSuccessDataItem({this.id, this.name, this.description, this.subscription});
+  const GetContactTopicsResponseSuccessDataItem(
+      {this.id, this.name, this.description, this.subscription});
 
   GetContactTopicsResponseSuccessDataItem Function({
     String? id,
@@ -27,40 +31,52 @@ class GetContactTopicsResponseSuccessDataItem implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? subscription = sdkOmittedValue,
-  }) => GetContactTopicsResponseSuccessDataItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    subscription: identical(
-      subscription,
-      sdkOmittedValue,
-    ) ? this.subscription : subscription as GetContactTopicsResponseSuccessDataItemSubscription?,
-  );
+  }) =>
+      GetContactTopicsResponseSuccessDataItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        subscription: identical(
+          subscription,
+          sdkOmittedValue,
+        )
+            ? this.subscription
+            : subscription
+                as GetContactTopicsResponseSuccessDataItemSubscription?,
+      );
 
-  factory GetContactTopicsResponseSuccessDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetContactTopicsResponseSuccessDataItem(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    subscription: json['subscription'] != null
-      ? GetContactTopicsResponseSuccessDataItemSubscription.fromJson(json['subscription'] as String)
-      : null,
-  ), json);
+  factory GetContactTopicsResponseSuccessDataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetContactTopicsResponseSuccessDataItem(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            subscription: json['subscription'] != null
+                ? GetContactTopicsResponseSuccessDataItemSubscription.fromJson(
+                    json['subscription'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (subscription case final value?) 'subscription': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (subscription case final value?) 'subscription': value.toJson(),
+      };
 }
 
 class GetContactTopicsResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
+
   /// Array containing topic subscriptions for this contact.
   final List<GetContactTopicsResponseSuccessDataItem>? data;
 
@@ -76,25 +92,36 @@ class GetContactTopicsResponseSuccess implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => GetContactTopicsResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<GetContactTopicsResponseSuccessDataItem>?,
-  );
+  }) =>
+      GetContactTopicsResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<GetContactTopicsResponseSuccessDataItem>?,
+      );
 
   factory GetContactTopicsResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetContactTopicsResponseSuccess(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map(
-      (e) => GetContactTopicsResponseSuccessDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          GetContactTopicsResponseSuccess(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map((e) => GetContactTopicsResponseSuccessDataItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

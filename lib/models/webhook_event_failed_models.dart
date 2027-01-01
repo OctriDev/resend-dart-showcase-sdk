@@ -11,16 +11,21 @@ class WebhookEventFailed implements SdkJsonModel {
 
   WebhookEventFailed Function({String reason}) get copyWith => _copyWith;
 
-  WebhookEventFailed _copyWith({Object? reason = sdkOmittedValue}) => WebhookEventFailed(
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String,
-  );
+  WebhookEventFailed _copyWith({Object? reason = sdkOmittedValue}) =>
+      WebhookEventFailed(
+        reason:
+            identical(reason, sdkOmittedValue) ? this.reason : reason as String,
+      );
 
-  factory WebhookEventFailed.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookEventFailed(
-    reason: sdkRequired<String>(json['reason'] as String?, 'reason'),
-  ), json);
+  factory WebhookEventFailed.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookEventFailed(
+            reason: sdkRequired<String>(json['reason'] as String?, 'reason'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'reason': reason,
-  };
+        'reason': reason,
+      };
 }

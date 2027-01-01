@@ -3,7 +3,8 @@
 
 import 'package:octridev_resend/octridev_resend.dart';
 import 'package:octridev_resend/methods/inboxes.dart' as inboxes_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -33,9 +34,10 @@ void main() {
         subject: 'Refund for order 1041',
         html: '<p>Refund issued for order 1041.</p>',
         text: 'Refund issued for order 1041.',
-        attachments: (example.argument('attachments') as List).map(
-          (element) => InboxDraftAttachmentInput.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        attachments: (example.argument('attachments') as List)
+            .map((element) => InboxDraftAttachmentInput.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         threadId: '4d8e2a1c-9b3f-4c6d-8a21-3e5f7c9c0d12',
         replyToEmailId: '5b1a9f47-2c8d-4e6f-9a03-1d2e3f4a5b60',
       );
@@ -67,9 +69,10 @@ void main() {
         html: '<p>Flagging this refund request for you.</p>',
         text: 'Flagging this refund request for you.',
         subject: 'Fwd: Refund for order 1041',
-        attachments: (example.argument('attachments') as List).map(
-          (element) => Attachment.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        attachments: (example.argument('attachments') as List)
+            .map((element) =>
+                Attachment.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
         headers: {'X-Ticket-Id': '4821'},
       );
       example.expectAnswer(actual);
@@ -77,13 +80,15 @@ void main() {
 
     test('inboxesGet', () async {
       final example = MethodExample('inboxesGet');
-      final actual = await inboxes_methods.inboxesGet(config, inboxId: 'b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1');
+      final actual = await inboxes_methods.inboxesGet(config,
+          inboxId: 'b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1');
       example.expectAnswer(actual);
     });
 
     test('inboxesGetAgent', () async {
       final example = MethodExample('inboxesGetAgent');
-      final actual = await inboxes_methods.inboxesGetAgent(config, inboxId: '00000000-0000-4000-8000-000000000000');
+      final actual = await inboxes_methods.inboxesGetAgent(config,
+          inboxId: '00000000-0000-4000-8000-000000000000');
       example.expectAnswer(actual);
     });
 
@@ -120,7 +125,8 @@ void main() {
 
     test('inboxesList', () async {
       final example = MethodExample('inboxesList');
-      final actual = await inboxes_methods.inboxesList(config, limit: 1, after: 'after', before: 'before');
+      final actual = await inboxes_methods.inboxesList(config,
+          limit: 1, after: 'after', before: 'before');
       example.expectAnswer(actual);
     });
 
@@ -138,7 +144,8 @@ void main() {
 
     test('inboxesListLabels', () async {
       final example = MethodExample('inboxesListLabels');
-      final actual = await inboxes_methods.inboxesListLabels(config, inboxId: '00000000-0000-4000-8000-000000000000');
+      final actual = await inboxes_methods.inboxesListLabels(config,
+          inboxId: '00000000-0000-4000-8000-000000000000');
       example.expectAnswer(actual);
     });
 
@@ -160,7 +167,10 @@ void main() {
       final actual = await inboxes_methods.inboxesListThreads(
         config,
         inboxId: '00000000-0000-4000-8000-000000000000',
-        folders: [InboxesListThreadsFolder.fromJson('inbox'), InboxesListThreadsFolder.fromJson('sent')],
+        folders: [
+          InboxesListThreadsFolder.fromJson('inbox'),
+          InboxesListThreadsFolder.fromJson('sent')
+        ],
         labels: ['7f9c1d2e-4a6b-4c3d-8e15-9b0a7c6d5e34'],
         read: false,
         limit: 1,
@@ -172,7 +182,8 @@ void main() {
 
     test('inboxesRemove', () async {
       final example = MethodExample('inboxesRemove');
-      final actual = await inboxes_methods.inboxesRemove(config, inboxId: 'b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1');
+      final actual = await inboxes_methods.inboxesRemove(config,
+          inboxId: 'b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1');
       example.expectAnswer(actual);
     });
 
@@ -220,9 +231,10 @@ void main() {
         text: 'Refund issued for order 1041.',
         subject: 'Re: Refund for order 1041',
         replyAll: false,
-        attachments: (example.argument('attachments') as List).map(
-          (element) => Attachment.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        attachments: (example.argument('attachments') as List)
+            .map((element) =>
+                Attachment.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
         headers: {'X-Ticket-Id': '4821'},
       );
       example.expectAnswer(actual);
@@ -241,7 +253,10 @@ void main() {
         hasAttachment: false,
         startDate: '2026-09-01',
         endDate: '2026-09-30',
-        folders: [InboxesSearchThreadsFolder.fromJson('inbox'), InboxesSearchThreadsFolder.fromJson('sent')],
+        folders: [
+          InboxesSearchThreadsFolder.fromJson('inbox'),
+          InboxesSearchThreadsFolder.fromJson('sent')
+        ],
         labels: ['7f9c1d2e-4a6b-4c3d-8e15-9b0a7c6d5e34'],
         read: false,
         limit: 1,
@@ -279,11 +294,14 @@ void main() {
       final actual = await inboxes_methods.inboxesUpdateAgent(
         config,
         inboxId: '00000000-0000-4000-8000-000000000000',
-        instructions: 'Answer refund questions yourself. Escalate legal threats.',
+        instructions:
+            'Answer refund questions yourself. Escalate legal threats.',
         tone: UpdateInboxAgentOptionsTone.fromJson('concise_professional'),
-        enabledActions: (example.argument('enabledActions') as List).map(
-          (element) => UpdateInboxAgentOptionsEnabledActionsItem.fromJson(element as String)
-        ).toList(),
+        enabledActions: (example.argument('enabledActions') as List)
+            .map((element) =>
+                UpdateInboxAgentOptionsEnabledActionsItem.fromJson(
+                    element as String))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
@@ -300,9 +318,10 @@ void main() {
         subject: 'Refund issued for order 1041',
         html: 'html',
         text: 'text',
-        attachments: (example.argument('attachments') as List).map(
-          (element) => InboxDraftAttachmentInput.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        attachments: (example.argument('attachments') as List)
+            .map((element) => InboxDraftAttachmentInput.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });

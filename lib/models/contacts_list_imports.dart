@@ -4,12 +4,12 @@
 part of 'contacts.dart';
 
 final class ContactsListImportsStatus {
-
   final String value;
 
   const ContactsListImportsStatus._(this.value);
 
-  factory ContactsListImportsStatus.fromJson(String value) => ContactsListImportsStatus._(value);
+  factory ContactsListImportsStatus.fromJson(String value) =>
+      ContactsListImportsStatus._(value);
 
   static const queued = ContactsListImportsStatus._('queued');
   static const inProgress = ContactsListImportsStatus._('in_progress');
@@ -18,23 +18,29 @@ final class ContactsListImportsStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ContactsListImportsStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ContactsListImportsStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class ListContactImportsResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
+
   /// Array containing contact imports.
   final List<ContactImport>? data;
 
-  const ListContactImportsResponseSuccess({this.object, this.hasMore, this.data});
+  const ListContactImportsResponseSuccess(
+      {this.object, this.hasMore, this.data});
 
   ListContactImportsResponseSuccess Function({
     String? object,
@@ -46,23 +52,36 @@ class ListContactImportsResponseSuccess implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListContactImportsResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ContactImport>?,
-  );
+  }) =>
+      ListContactImportsResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ContactImport>?,
+      );
 
-  factory ListContactImportsResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListContactImportsResponseSuccess(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map((e) => ContactImport.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ListContactImportsResponseSuccess.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListContactImportsResponseSuccess(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map((e) => ContactImport.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

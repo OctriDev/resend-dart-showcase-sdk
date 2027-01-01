@@ -15,12 +15,12 @@ import '../types.dart';
 /// [type] The property type.
 /// [fallbackValue] The default value to use when the property is not set for a
 ///   contact. Must match the type specified in the type field.
-Future<CreateContactPropertyResponseSuccess>
-    contactPropertiesCreate(ClientConfig config,
-        {required String key,
-        required CreateContactPropertyOptionsType type,
-        CreateContactPropertyOptionsFallbackValue? fallbackValue,
-        RequestOptions? requestOptions}) async {
+Future<CreateContactPropertyResponseSuccess> contactPropertiesCreate(
+    ClientConfig config,
+    {required String key,
+    required CreateContactPropertyOptionsType type,
+    CreateContactPropertyOptionsFallbackValue? fallbackValue,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<CreateContactPropertyResponseSuccess>(
           'POST', '/contact-properties',
           config: config,
@@ -30,7 +30,8 @@ Future<CreateContactPropertyResponseSuccess>
             'fallback_value': SdkUtils.optional(fallbackValue)
           },
           operationId: 'contactPropertiesCreate',
-          fromJsonRaw: (value) => CreateContactPropertyResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CreateContactPropertyResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -41,12 +42,12 @@ Future<CreateContactPropertyResponseSuccess>
 /// [limit] Number of items to return.
 /// [after] Return items after this cursor.
 /// [before] Return items before this cursor.
-Future<ListContactPropertiesResponseSuccess>
-    contactPropertiesList(ClientConfig config,
-        {int? limit,
-        String? after,
-        String? before,
-        RequestOptions? requestOptions}) async {
+Future<ListContactPropertiesResponseSuccess> contactPropertiesList(
+    ClientConfig config,
+    {int? limit,
+    String? after,
+    String? before,
+    RequestOptions? requestOptions}) async {
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 100);
   }
@@ -56,7 +57,8 @@ Future<ListContactPropertiesResponseSuccess>
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'contactPropertiesList',
-          fromJsonRaw: (value) => ListContactPropertiesResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListContactPropertiesResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -65,13 +67,16 @@ Future<ListContactPropertiesResponseSuccess>
 /// creation timestamp.
 ///
 /// [id] The Contact Property ID.
-Future<GetContactPropertyResponseSuccess> contactPropertiesGet(ClientConfig config,
-    {required String id, RequestOptions? requestOptions}) async {
+Future<GetContactPropertyResponseSuccess> contactPropertiesGet(
+    ClientConfig config,
+    {required String id,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<GetContactPropertyResponseSuccess>(
           'GET', '/contact-properties/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'contactPropertiesGet',
-          fromJsonRaw: (value) => GetContactPropertyResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => GetContactPropertyResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -82,17 +87,18 @@ Future<GetContactPropertyResponseSuccess> contactPropertiesGet(ClientConfig conf
 /// [id] The Contact Property ID.
 /// [fallbackValue] The default value to use when the property is not set for a
 ///   contact. Must match the type of the property.
-Future<UpdateContactPropertyResponseSuccess>
-    contactPropertiesUpdate(ClientConfig config,
-        {required String id,
-        UpdateContactPropertyOptionsFallbackValue? fallbackValue,
-        RequestOptions? requestOptions}) async {
+Future<UpdateContactPropertyResponseSuccess> contactPropertiesUpdate(
+    ClientConfig config,
+    {required String id,
+    UpdateContactPropertyOptionsFallbackValue? fallbackValue,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<UpdateContactPropertyResponseSuccess>(
           'PATCH', '/contact-properties/${SdkUtils.pathSegment('id', id)}',
           config: config,
           body: {'fallback_value': SdkUtils.optional(fallbackValue)},
           operationId: 'contactPropertiesUpdate',
-          fromJsonRaw: (value) => UpdateContactPropertyResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => UpdateContactPropertyResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -100,13 +106,16 @@ Future<UpdateContactPropertyResponseSuccess>
 /// Deletes an existing contact property. Use the property ID to select the property you want to remove.
 ///
 /// [id] The Contact Property ID.
-Future<RemoveContactPropertyResponseSuccess> contactPropertiesRemove(ClientConfig config,
-    {required String id, RequestOptions? requestOptions}) async {
+Future<RemoveContactPropertyResponseSuccess> contactPropertiesRemove(
+    ClientConfig config,
+    {required String id,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<RemoveContactPropertyResponseSuccess>(
           'DELETE', '/contact-properties/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'contactPropertiesRemove',
-          fromJsonRaw: (value) => RemoveContactPropertyResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RemoveContactPropertyResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

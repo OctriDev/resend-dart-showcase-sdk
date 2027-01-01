@@ -3,13 +3,16 @@
 
 part of 'broadcasts.dart';
 
-class ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem implements SdkJsonModel {
+class ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem
+    implements SdkJsonModel {
   /// The clicked URL.
   final String? url;
+
   /// The number of times this recipient clicked this URL.
   final int? clicks;
 
-  const ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem({this.url, this.clicks});
+  const ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem(
+      {this.url, this.clicks});
 
   ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem Function({
     String? url,
@@ -19,37 +22,48 @@ class ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem implements 
   ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem _copyWith({
     Object? url = sdkOmittedValue,
     Object? clicks = sdkOmittedValue,
-  }) => ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    clicks: identical(clicks, sdkOmittedValue) ? this.clicks : clicks as int?,
-  );
+  }) =>
+      ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        clicks:
+            identical(clicks, sdkOmittedValue) ? this.clicks : clicks as int?,
+      );
 
-  factory ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem(
-    url: json['url'] as String?,
-    clicks: (json['clicks'] as num?)?.toInt(),
-  ), json);
+  factory ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem(
+            url: json['url'] as String?,
+            clicks: (json['clicks'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (url case final value?) 'url': value,
-    if (clicks case final value?) 'clicks': value,
-  };
+        if (url case final value?) 'url': value,
+        if (clicks case final value?) 'clicks': value,
+      };
 }
 
 class ListBroadcastRecipientsResponseSuccessDataItem implements SdkJsonModel {
   /// Opaque cursor identifying this row, used for pagination.
   final String? id;
+
   /// The ID of the contact associated with this recipient, if one exists.
   final String? contactId;
+
   /// The recipient's email address.
   final String? email;
+
   /// The number of times this recipient triggered the event. Only present when `type` is `opened` or `clicked`.
   final int? count;
+
   /// The type of bounce. Only present when `type` is `bounced`.
   final ListBroadcastRecipientsResponseSuccessDataItemBounceType? bounceType;
+
   /// The links this recipient clicked. Only present when `type` is `clicked`.
-  final List<ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem>? clickedLinks;
+  final List<ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem>?
+      clickedLinks;
 
   const ListBroadcastRecipientsResponseSuccessDataItem({
     this.id,
@@ -66,7 +80,8 @@ class ListBroadcastRecipientsResponseSuccessDataItem implements SdkJsonModel {
     String? email,
     int? count,
     ListBroadcastRecipientsResponseSuccessDataItemBounceType? bounceType,
-    List<ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem>? clickedLinks,
+    List<ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem>?
+        clickedLinks,
   }) get copyWith => _copyWith;
 
   ListBroadcastRecipientsResponseSuccessDataItem _copyWith({
@@ -76,55 +91,75 @@ class ListBroadcastRecipientsResponseSuccessDataItem implements SdkJsonModel {
     Object? count = sdkOmittedValue,
     Object? bounceType = sdkOmittedValue,
     Object? clickedLinks = sdkOmittedValue,
-  }) => ListBroadcastRecipientsResponseSuccessDataItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    contactId: identical(contactId, sdkOmittedValue) ? this.contactId : contactId as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    count: identical(count, sdkOmittedValue) ? this.count : count as int?,
-    bounceType: identical(
-      bounceType,
-      sdkOmittedValue,
-    ) ? this.bounceType : bounceType as ListBroadcastRecipientsResponseSuccessDataItemBounceType?,
-    clickedLinks: identical(
-      clickedLinks,
-      sdkOmittedValue,
-    ) ? this.clickedLinks : clickedLinks as List<ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem>?,
-  );
+  }) =>
+      ListBroadcastRecipientsResponseSuccessDataItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        contactId: identical(contactId, sdkOmittedValue)
+            ? this.contactId
+            : contactId as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        count: identical(count, sdkOmittedValue) ? this.count : count as int?,
+        bounceType: identical(
+          bounceType,
+          sdkOmittedValue,
+        )
+            ? this.bounceType
+            : bounceType
+                as ListBroadcastRecipientsResponseSuccessDataItemBounceType?,
+        clickedLinks: identical(
+          clickedLinks,
+          sdkOmittedValue,
+        )
+            ? this.clickedLinks
+            : clickedLinks as List<
+                ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem>?,
+      );
 
-  factory ListBroadcastRecipientsResponseSuccessDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListBroadcastRecipientsResponseSuccessDataItem(
-    id: json['id'] as String?,
-    contactId: json['contact_id'] as String?,
-    email: json['email'] as String?,
-    count: (json['count'] as num?)?.toInt(),
-    bounceType: json['bounce_type'] != null
-      ? ListBroadcastRecipientsResponseSuccessDataItemBounceType.fromJson(json['bounce_type'] as String)
-      : null,
-    clickedLinks: (json['clicked_links'] as List?)?.map(
-      (e) => ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListBroadcastRecipientsResponseSuccessDataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListBroadcastRecipientsResponseSuccessDataItem(
+            id: json['id'] as String?,
+            contactId: json['contact_id'] as String?,
+            email: json['email'] as String?,
+            count: (json['count'] as num?)?.toInt(),
+            bounceType: json['bounce_type'] != null
+                ? ListBroadcastRecipientsResponseSuccessDataItemBounceType
+                    .fromJson(json['bounce_type'] as String)
+                : null,
+            clickedLinks: (json['clicked_links'] as List?)
+                ?.map((e) =>
+                    ListBroadcastRecipientsResponseSuccessDataItemClickedLinksItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (contactId case final value?) 'contact_id': value,
-    if (email case final value?) 'email': value,
-    if (count case final value?) 'count': value,
-    if (bounceType case final value?) 'bounce_type': value.toJson(),
-    if (clickedLinks case final value?) 'clicked_links': value.map((item) => item.toJson()).toList(),
-  };
+        if (id case final value?) 'id': value,
+        if (contactId case final value?) 'contact_id': value,
+        if (email case final value?) 'email': value,
+        if (count case final value?) 'count': value,
+        if (bounceType case final value?) 'bounce_type': value.toJson(),
+        if (clickedLinks case final value?)
+          'clicked_links': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListBroadcastRecipientsResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
+
   /// Array containing broadcast recipients.
   final List<ListBroadcastRecipientsResponseSuccessDataItem>? data;
 
-  const ListBroadcastRecipientsResponseSuccess({this.object, this.hasMore, this.data});
+  const ListBroadcastRecipientsResponseSuccess(
+      {this.object, this.hasMore, this.data});
 
   ListBroadcastRecipientsResponseSuccess Function({
     String? object,
@@ -136,36 +171,49 @@ class ListBroadcastRecipientsResponseSuccess implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListBroadcastRecipientsResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ListBroadcastRecipientsResponseSuccessDataItem>?,
-  );
+  }) =>
+      ListBroadcastRecipientsResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ListBroadcastRecipientsResponseSuccessDataItem>?,
+      );
 
-  factory ListBroadcastRecipientsResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListBroadcastRecipientsResponseSuccess(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map(
-      (e) => ListBroadcastRecipientsResponseSuccessDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListBroadcastRecipientsResponseSuccess.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListBroadcastRecipientsResponseSuccess(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map((e) =>
+                    ListBroadcastRecipientsResponseSuccessDataItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 final class ListRecipientsBounceType {
-
   final String value;
 
   const ListRecipientsBounceType._(this.value);
 
-  factory ListRecipientsBounceType.fromJson(String value) => ListRecipientsBounceType._(value);
+  factory ListRecipientsBounceType.fromJson(String value) =>
+      ListRecipientsBounceType._(value);
 
   static const permanent = ListRecipientsBounceType._('permanent');
   static const transient = ListRecipientsBounceType._('transient');
@@ -173,21 +221,24 @@ final class ListRecipientsBounceType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListRecipientsBounceType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListRecipientsBounceType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ListRecipientsType {
-
   final String value;
 
   const ListRecipientsType._(this.value);
 
-  factory ListRecipientsType.fromJson(String value) => ListRecipientsType._(value);
+  factory ListRecipientsType.fromJson(String value) =>
+      ListRecipientsType._(value);
 
   static const sent = ListRecipientsType._('sent');
   static const delivered = ListRecipientsType._('delivered');
@@ -200,10 +251,13 @@ final class ListRecipientsType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListRecipientsType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListRecipientsType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

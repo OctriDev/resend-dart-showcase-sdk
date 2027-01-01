@@ -3,7 +3,8 @@
 
 import 'package:octridev_resend/octridev_resend.dart';
 import 'package:octridev_resend/methods/topics.dart' as topics_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,7 +15,8 @@ void main() {
       final actual = await topics_methods.topicsCreate(
         config,
         name: 'Example Name',
-        defaultSubscription: CreateTopicOptionsDefaultSubscription.fromJson('opt_in'),
+        defaultSubscription:
+            CreateTopicOptionsDefaultSubscription.fromJson('opt_in'),
         description: 'example text',
         visibility: CreateTopicOptionsVisibility.fromJson('private'),
       );
@@ -29,7 +31,8 @@ void main() {
 
     test('topicsList', () async {
       final example = MethodExample('topicsList');
-      final actual = await topics_methods.topicsList(config, limit: 1, after: 'after', before: 'before');
+      final actual = await topics_methods.topicsList(config,
+          limit: 1, after: 'after', before: 'before');
       example.expectAnswer(actual);
     });
 

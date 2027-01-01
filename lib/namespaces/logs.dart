@@ -6,6 +6,7 @@ part of '../resend.dart';
 class LogsNamespace {
   final ClientConfig _config;
   LogsNamespace(ClientConfig config) : _config = config;
+
   /// Lists logs with cursor-based pagination. Use `after` or `before` to position results relative to a cursor, and
   /// `limit` to control the number of items returned.
   Future<ListLogsResponse> list(
@@ -13,14 +14,18 @@ class LogsNamespace {
       String? after,
       String? before,
       RequestOptions? requestOptions}) async {
-    return logs_methods.logsList(_config, limit: limit, after: after, before: before, requestOptions: requestOptions);
+    return logs_methods.logsList(_config,
+        limit: limit,
+        after: after,
+        before: before,
+        requestOptions: requestOptions);
   }
 
   /// Retrieves a single log record by its identifier. Use the log details to inspect the API endpoint, method, response
   /// status, and request or response bodies recorded for the request.
   Future<Log> get(
       {required String logId, RequestOptions? requestOptions}) async {
-    return logs_methods.logsGet(_config, logId: logId, requestOptions: requestOptions);
+    return logs_methods.logsGet(_config,
+        logId: logId, requestOptions: requestOptions);
   }
-
 }

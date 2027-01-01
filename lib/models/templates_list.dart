@@ -6,8 +6,10 @@ part of 'templates.dart';
 class ListTemplatesResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Array containing templates information.
   final List<TemplateListItem>? data;
+
   /// Indicates if there are more templates to retrieve.
   final bool? hasMore;
 
@@ -23,40 +25,59 @@ class ListTemplatesResponseSuccess implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? data = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => ListTemplatesResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<TemplateListItem>?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-  );
+  }) =>
+      ListTemplatesResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<TemplateListItem>?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+      );
 
   factory ListTemplatesResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListTemplatesResponseSuccess(
-    object: json['object'] as String?,
-    data: (json['data'] as List?)?.map((e) => TemplateListItem.fromJson(e as Map<String, dynamic>)).toList(),
-    hasMore: json['has_more'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          ListTemplatesResponseSuccess(
+            object: json['object'] as String?,
+            data: (json['data'] as List?)
+                ?.map(
+                    (e) => TemplateListItem.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            hasMore: json['has_more'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (hasMore case final value?) 'has_more': value,
-  };
+        if (object case final value?) 'object': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (hasMore case final value?) 'has_more': value,
+      };
 }
 
 class TemplateListItem implements SdkJsonModel {
   /// The ID of the template.
   final String? id;
+
   /// The name of the template.
   final String? name;
+
   /// The publication status of the template.
   final TemplateListItemStatus? status;
+
   /// Timestamp indicating when the template was published.
   final String? publishedAt;
+
   /// Timestamp indicating when the template was created.
   final String? createdAt;
+
   /// Timestamp indicating when the template was last updated.
   final String? updatedAt;
+
   /// The alias of the template.
   final String? alias;
 
@@ -88,34 +109,49 @@ class TemplateListItem implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? alias = sdkOmittedValue,
-  }) => TemplateListItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as TemplateListItemStatus?,
-    publishedAt: identical(publishedAt, sdkOmittedValue) ? this.publishedAt : publishedAt as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    alias: identical(alias, sdkOmittedValue) ? this.alias : alias as String?,
-  );
+  }) =>
+      TemplateListItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as TemplateListItemStatus?,
+        publishedAt: identical(publishedAt, sdkOmittedValue)
+            ? this.publishedAt
+            : publishedAt as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        alias:
+            identical(alias, sdkOmittedValue) ? this.alias : alias as String?,
+      );
 
-  factory TemplateListItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TemplateListItem(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    status: json['status'] != null ? TemplateListItemStatus.fromJson(json['status'] as String) : null,
-    publishedAt: json['published_at'] as String?,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    alias: json['alias'] as String?,
-  ), json);
+  factory TemplateListItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TemplateListItem(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            status: json['status'] != null
+                ? TemplateListItemStatus.fromJson(json['status'] as String)
+                : null,
+            publishedAt: json['published_at'] as String?,
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            alias: json['alias'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (publishedAt case final value?) 'published_at': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (alias case final value?) 'alias': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (publishedAt case final value?) 'published_at': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (alias case final value?) 'alias': value,
+      };
 }

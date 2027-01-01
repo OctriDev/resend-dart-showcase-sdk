@@ -6,6 +6,7 @@ part of '../resend.dart';
 class AutomationsNamespace {
   final ClientConfig _config;
   AutomationsNamespace(ClientConfig config) : _config = config;
+
   /// Creates an automation workflow from its name, steps, and connections. Supply at least one step, including a
   /// `trigger` step, and configure each step with its key, type, and configuration. A 201 response returns the new
   /// automation's identifier.
@@ -47,7 +48,8 @@ class AutomationsNamespace {
   /// timestamps, steps, and connections.
   Future<Automation> get(
       {required String automationId, RequestOptions? requestOptions}) async {
-    return automations_methods.automationsGet(_config, automationId: automationId, requestOptions: requestOptions);
+    return automations_methods.automationsGet(_config,
+        automationId: automationId, requestOptions: requestOptions);
   }
 
   /// Updates an automation's name, status, or workflow graph. Supply at least one of `name`, `status`, or both `steps`
@@ -75,7 +77,8 @@ class AutomationsNamespace {
   /// response indicates whether deletion succeeded.
   Future<DeleteAutomationResponse> remove(
       {required String automationId, RequestOptions? requestOptions}) async {
-    return automations_methods.automationsRemove(_config, automationId: automationId, requestOptions: requestOptions);
+    return automations_methods.automationsRemove(_config,
+        automationId: automationId, requestOptions: requestOptions);
   }
 
   /// Duplicates an existing automation to create a separate automation. Supply the source automation's identifier to
@@ -93,7 +96,8 @@ class AutomationsNamespace {
   /// response includes its status after stopping.
   Future<StopAutomationResponse> stop(
       {required String automationId, RequestOptions? requestOptions}) async {
-    return automations_methods.automationsStop(_config, automationId: automationId, requestOptions: requestOptions);
+    return automations_methods.automationsStop(_config,
+        automationId: automationId, requestOptions: requestOptions);
   }
 
   /// Lists runs for a specific automation, with optional filtering by run status and cursor-based pagination. Use
@@ -129,5 +133,4 @@ class AutomationsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

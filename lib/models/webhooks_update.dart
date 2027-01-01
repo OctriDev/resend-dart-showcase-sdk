@@ -6,8 +6,10 @@ part of 'webhooks.dart';
 class UpdateWebhookRequest implements SdkJsonModel {
   /// The URL where webhook events will be sent.
   final String? endpoint;
+
   /// Array of event types to subscribe to.
   final List<String>? events;
+
   /// The status of the webhook.
   final UpdateWebhookRequestStatus? status;
 
@@ -23,52 +25,72 @@ class UpdateWebhookRequest implements SdkJsonModel {
     Object? endpoint = sdkOmittedValue,
     Object? events = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => UpdateWebhookRequest(
-    endpoint: identical(endpoint, sdkOmittedValue) ? this.endpoint : endpoint as String?,
-    events: identical(events, sdkOmittedValue) ? this.events : events as List<String>?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as UpdateWebhookRequestStatus?,
-  );
+  }) =>
+      UpdateWebhookRequest(
+        endpoint: identical(endpoint, sdkOmittedValue)
+            ? this.endpoint
+            : endpoint as String?,
+        events: identical(events, sdkOmittedValue)
+            ? this.events
+            : events as List<String>?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as UpdateWebhookRequestStatus?,
+      );
 
-  factory UpdateWebhookRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateWebhookRequest(
-    endpoint: json['endpoint'] as String?,
-    events: (json['events'] as List?)?.map((e) => e as String).toList(),
-    status: json['status'] != null ? UpdateWebhookRequestStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory UpdateWebhookRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateWebhookRequest(
+            endpoint: json['endpoint'] as String?,
+            events: (json['events'] as List?)?.map((e) => e as String).toList(),
+            status: json['status'] != null
+                ? UpdateWebhookRequestStatus.fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (endpoint case final value?) 'endpoint': value,
-    if (events case final value?) 'events': value,
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (endpoint case final value?) 'endpoint': value,
+        if (events case final value?) 'events': value,
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 class UpdateWebhookResponse implements SdkJsonModel {
   /// The type of object.
   final String? object;
+
   /// The ID of the updated webhook.
   final String? id;
 
   const UpdateWebhookResponse({this.object, this.id});
 
-  UpdateWebhookResponse Function({String? object, String? id}) get copyWith => _copyWith;
+  UpdateWebhookResponse Function({String? object, String? id}) get copyWith =>
+      _copyWith;
 
   UpdateWebhookResponse _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => UpdateWebhookResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  }) =>
+      UpdateWebhookResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory UpdateWebhookResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateWebhookResponse(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-  ), json);
+  factory UpdateWebhookResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateWebhookResponse(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+      };
 }

@@ -4,12 +4,12 @@
 part of 'inboxes_inboxes.dart';
 
 final class InboxesListThreadsFolder {
-
   final String value;
 
   const InboxesListThreadsFolder._(this.value);
 
-  factory InboxesListThreadsFolder.fromJson(String value) => InboxesListThreadsFolder._(value);
+  factory InboxesListThreadsFolder.fromJson(String value) =>
+      InboxesListThreadsFolder._(value);
 
   static const inbox = InboxesListThreadsFolder._('inbox');
   static const archive = InboxesListThreadsFolder._('archive');
@@ -19,21 +19,24 @@ final class InboxesListThreadsFolder {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is InboxesListThreadsFolder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is InboxesListThreadsFolder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class InboxesSearchThreadsFolder {
-
   final String value;
 
   const InboxesSearchThreadsFolder._(this.value);
 
-  factory InboxesSearchThreadsFolder.fromJson(String value) => InboxesSearchThreadsFolder._(value);
+  factory InboxesSearchThreadsFolder.fromJson(String value) =>
+      InboxesSearchThreadsFolder._(value);
 
   static const inbox = InboxesSearchThreadsFolder._('inbox');
   static const archive = InboxesSearchThreadsFolder._('archive');
@@ -43,10 +46,13 @@ final class InboxesSearchThreadsFolder {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is InboxesSearchThreadsFolder && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is InboxesSearchThreadsFolder && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

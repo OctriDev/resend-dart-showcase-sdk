@@ -9,20 +9,27 @@ class SendBroadcastOptions implements SdkJsonModel {
 
   const SendBroadcastOptions({this.scheduledAt});
 
-  SendBroadcastOptions Function({String? scheduledAt}) get copyWith => _copyWith;
+  SendBroadcastOptions Function({String? scheduledAt}) get copyWith =>
+      _copyWith;
 
-  SendBroadcastOptions _copyWith({Object? scheduledAt = sdkOmittedValue}) => SendBroadcastOptions(
-    scheduledAt: identical(scheduledAt, sdkOmittedValue) ? this.scheduledAt : scheduledAt as String?,
-  );
+  SendBroadcastOptions _copyWith({Object? scheduledAt = sdkOmittedValue}) =>
+      SendBroadcastOptions(
+        scheduledAt: identical(scheduledAt, sdkOmittedValue)
+            ? this.scheduledAt
+            : scheduledAt as String?,
+      );
 
-  factory SendBroadcastOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SendBroadcastOptions(
-    scheduledAt: json['scheduled_at'] as String?,
-  ), json);
+  factory SendBroadcastOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SendBroadcastOptions(
+            scheduledAt: json['scheduled_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (scheduledAt case final value?) 'scheduled_at': value,
-  };
+        if (scheduledAt case final value?) 'scheduled_at': value,
+      };
 }
 
 class SendBroadcastResponseSuccess implements SdkJsonModel {
@@ -33,17 +40,20 @@ class SendBroadcastResponseSuccess implements SdkJsonModel {
 
   SendBroadcastResponseSuccess Function({String? id}) get copyWith => _copyWith;
 
-  SendBroadcastResponseSuccess _copyWith({Object? id = sdkOmittedValue}) => SendBroadcastResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  SendBroadcastResponseSuccess _copyWith({Object? id = sdkOmittedValue}) =>
+      SendBroadcastResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
   factory SendBroadcastResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SendBroadcastResponseSuccess(
-    id: json['id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          SendBroadcastResponseSuccess(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }

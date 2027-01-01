@@ -9,51 +9,68 @@ class BatchAddSuppressionsOptions implements SdkJsonModel {
 
   const BatchAddSuppressionsOptions({required this.emails});
 
-  BatchAddSuppressionsOptions Function({List<String> emails}) get copyWith => _copyWith;
+  BatchAddSuppressionsOptions Function({List<String> emails}) get copyWith =>
+      _copyWith;
 
-  BatchAddSuppressionsOptions _copyWith({Object? emails = sdkOmittedValue}) => BatchAddSuppressionsOptions(
-    emails: identical(emails, sdkOmittedValue) ? this.emails : emails as List<String>,
-  );
+  BatchAddSuppressionsOptions _copyWith({Object? emails = sdkOmittedValue}) =>
+      BatchAddSuppressionsOptions(
+        emails: identical(emails, sdkOmittedValue)
+            ? this.emails
+            : emails as List<String>,
+      );
 
-  factory BatchAddSuppressionsOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BatchAddSuppressionsOptions(
-    emails: sdkRequired<List<String>>((json['emails'] as List?)?.map((e) => e as String).toList(), 'emails'),
-  ), json);
+  factory BatchAddSuppressionsOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BatchAddSuppressionsOptions(
+            emails: sdkRequired<List<String>>(
+                (json['emails'] as List?)?.map((e) => e as String).toList(),
+                'emails'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'emails': emails,
-  };
+        'emails': emails,
+      };
 }
 
 class BatchAddSuppressionsResponseSuccessDataItem implements SdkJsonModel {
   /// Type of the object.
   final String? object;
+
   /// Unique identifier for the suppression.
   final String? id;
 
   const BatchAddSuppressionsResponseSuccessDataItem({this.object, this.id});
 
-  BatchAddSuppressionsResponseSuccessDataItem Function({String? object, String? id}) get copyWith => _copyWith;
+  BatchAddSuppressionsResponseSuccessDataItem Function(
+      {String? object, String? id}) get copyWith => _copyWith;
 
   BatchAddSuppressionsResponseSuccessDataItem _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => BatchAddSuppressionsResponseSuccessDataItem(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  }) =>
+      BatchAddSuppressionsResponseSuccessDataItem(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory BatchAddSuppressionsResponseSuccessDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BatchAddSuppressionsResponseSuccessDataItem(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-  ), json);
+  factory BatchAddSuppressionsResponseSuccessDataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BatchAddSuppressionsResponseSuccessDataItem(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+      };
 }
 
 class BatchAddSuppressionsResponseSuccess implements SdkJsonModel {
@@ -62,25 +79,33 @@ class BatchAddSuppressionsResponseSuccess implements SdkJsonModel {
 
   const BatchAddSuppressionsResponseSuccess({this.data});
 
-  BatchAddSuppressionsResponseSuccess Function({
-    List<BatchAddSuppressionsResponseSuccessDataItem>? data
-  }) get copyWith => _copyWith;
+  BatchAddSuppressionsResponseSuccess Function(
+          {List<BatchAddSuppressionsResponseSuccessDataItem>? data})
+      get copyWith => _copyWith;
 
   BatchAddSuppressionsResponseSuccess _copyWith(
-    {Object? data = sdkOmittedValue}
-  ) => BatchAddSuppressionsResponseSuccess(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<BatchAddSuppressionsResponseSuccessDataItem>?,
-  );
+          {Object? data = sdkOmittedValue}) =>
+      BatchAddSuppressionsResponseSuccess(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<BatchAddSuppressionsResponseSuccessDataItem>?,
+      );
 
-  factory BatchAddSuppressionsResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(BatchAddSuppressionsResponseSuccess(
-    data: (json['data'] as List?)?.map(
-      (e) => BatchAddSuppressionsResponseSuccessDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory BatchAddSuppressionsResponseSuccess.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BatchAddSuppressionsResponseSuccess(
+            data: (json['data'] as List?)
+                ?.map((e) =>
+                    BatchAddSuppressionsResponseSuccessDataItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

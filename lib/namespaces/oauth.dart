@@ -6,6 +6,7 @@ part of '../resend.dart';
 class OauthNamespace {
   final ClientConfig _config;
   OauthNamespace(ClientConfig config) : _config = config;
+
   /// Lists OAuth grants available to the authenticated user. Use `after` or `before` to navigate the results with a
   /// cursor, and `limit` to control the number of grants returned.
   Future<ListOAuthGrantsResponse> listGrants(
@@ -26,7 +27,7 @@ class OauthNamespace {
   /// authorization to revoke. The response includes the revocation time and reason.
   Future<RevokeOAuthGrantResponse> revokeGrant(
       {required String oauthGrantId, RequestOptions? requestOptions}) async {
-    return oauth_methods.revokeOauthGrant(_config, oauthGrantId: oauthGrantId, requestOptions: requestOptions);
+    return oauth_methods.revokeOauthGrant(_config,
+        oauthGrantId: oauthGrantId, requestOptions: requestOptions);
   }
-
 }

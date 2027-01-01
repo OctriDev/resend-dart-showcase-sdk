@@ -34,7 +34,8 @@ Future<CreateAutomationResponse> automationsCreate(ClientConfig config,
             'status': SdkUtils.optional(status)
           },
           operationId: 'automationsCreate',
-          fromJsonRaw: (value) => CreateAutomationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateAutomationResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -65,7 +66,8 @@ Future<ListAutomationsResponse> automationsList(ClientConfig config,
             'before': before
           },
           operationId: 'automationsList',
-          fromJsonRaw: (value) => ListAutomationsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAutomationsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -82,7 +84,8 @@ Future<Automation> automationsGet(ClientConfig config,
           '/automations/${SdkUtils.pathSegment('automation_id', automationId)}',
           config: config,
           operationId: 'automationsGet',
-          fromJsonRaw: (value) => Automation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Automation.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -123,7 +126,8 @@ Future<PatchAutomationResponse> automationsUpdate(ClientConfig config,
             'connections': SdkUtils.optional(connections)
           },
           operationId: 'automationsUpdate',
-          fromJsonRaw: (value) => PatchAutomationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PatchAutomationResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -140,7 +144,8 @@ Future<DeleteAutomationResponse> automationsRemove(ClientConfig config,
           '/automations/${SdkUtils.pathSegment('automation_id', automationId)}',
           config: config,
           operationId: 'automationsRemove',
-          fromJsonRaw: (value) => DeleteAutomationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeleteAutomationResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -153,12 +158,14 @@ Future<DuplicateAutomationResponse> automationsDuplicate(ClientConfig config,
     {required String automationId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('automation_id', automationId);
 
-  return (await sdkRequest<DuplicateAutomationResponse>('POST',
+  return (await sdkRequest<DuplicateAutomationResponse>(
+          'POST',
           '/automations/${SdkUtils.pathSegment('automation_id', automationId)}'
               '/duplicate',
           config: config,
           operationId: 'automationsDuplicate',
-          fromJsonRaw: (value) => DuplicateAutomationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DuplicateAutomationResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -171,12 +178,14 @@ Future<StopAutomationResponse> automationsStop(ClientConfig config,
     {required String automationId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('automation_id', automationId);
 
-  return (await sdkRequest<StopAutomationResponse>('POST',
+  return (await sdkRequest<StopAutomationResponse>(
+          'POST',
           '/automations/${SdkUtils.pathSegment('automation_id', automationId)}'
               '/stop',
           config: config,
           operationId: 'automationsStop',
-          fromJsonRaw: (value) => StopAutomationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              StopAutomationResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -202,7 +211,8 @@ Future<ListAutomationRunsResponse> automationsListRuns(ClientConfig config,
     validateRange('limit', limit, min: 1, max: 100);
   }
 
-  return (await sdkRequest<ListAutomationRunsResponse>('GET',
+  return (await sdkRequest<ListAutomationRunsResponse>(
+          'GET',
           '/automations/${SdkUtils.pathSegment('automation_id', automationId)}'
               '/runs',
           config: config,
@@ -213,7 +223,8 @@ Future<ListAutomationRunsResponse> automationsListRuns(ClientConfig config,
             'before': before
           },
           operationId: 'automationsListRuns',
-          fromJsonRaw: (value) => ListAutomationRunsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListAutomationRunsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -230,12 +241,14 @@ Future<AutomationRun> automationsGetRun(ClientConfig config,
   sdkValidateUuid('automation_id', automationId);
   sdkValidateUuid('run_id', runId);
 
-  return (await sdkRequest<AutomationRun>('GET',
+  return (await sdkRequest<AutomationRun>(
+          'GET',
           '/automations/${SdkUtils.pathSegment('automation_id', automationId)}'
               '/runs/${SdkUtils.pathSegment('run_id', runId)}',
           config: config,
           operationId: 'automationsGetRun',
-          fromJsonRaw: (value) => AutomationRun.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AutomationRun.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

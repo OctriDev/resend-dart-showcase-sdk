@@ -6,6 +6,7 @@ part of '../resend.dart';
 class TopicsNamespace {
   final ClientConfig _config;
   TopicsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a topic for organizing contact subscriptions. Supply `name` and `default_subscription`, and optionally set
   /// a description and visibility; visibility defaults to private when omitted.
   Future<CreateTopicResponseSuccess> create(
@@ -44,7 +45,8 @@ class TopicsNamespace {
   /// other details.
   Future<GetTopicResponseSuccess> get(
       {required String id, RequestOptions? requestOptions}) async {
-    return topics_methods.topicsGet(_config, id: id, requestOptions: requestOptions);
+    return topics_methods.topicsGet(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Updates the name, description, or visibility of an existing topic. Supply only the fields you want to change;
@@ -68,7 +70,7 @@ class TopicsNamespace {
   /// Deletes an existing topic. Use the topic ID to select the topic to remove.
   Future<RemoveTopicResponseSuccess> remove(
       {required String id, RequestOptions? requestOptions}) async {
-    return topics_methods.topicsRemove(_config, id: id, requestOptions: requestOptions);
+    return topics_methods.topicsRemove(_config,
+        id: id, requestOptions: requestOptions);
   }
-
 }

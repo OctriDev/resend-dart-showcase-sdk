@@ -6,10 +6,13 @@ part of 'webhook_event_click.dart';
 class WebhookEventClick implements SdkJsonModel {
   /// IP address of the user who clicked the link.
   final String ipAddress;
+
   /// The URL that was clicked.
   final String link;
+
   /// Timestamp when the click occurred.
   final String timestamp;
+
   /// User agent string of the browser that clicked the link.
   final String userAgent;
 
@@ -32,25 +35,38 @@ class WebhookEventClick implements SdkJsonModel {
     Object? link = sdkOmittedValue,
     Object? timestamp = sdkOmittedValue,
     Object? userAgent = sdkOmittedValue,
-  }) => WebhookEventClick(
-    ipAddress: identical(ipAddress, sdkOmittedValue) ? this.ipAddress : ipAddress as String,
-    link: identical(link, sdkOmittedValue) ? this.link : link as String,
-    timestamp: identical(timestamp, sdkOmittedValue) ? this.timestamp : timestamp as String,
-    userAgent: identical(userAgent, sdkOmittedValue) ? this.userAgent : userAgent as String,
-  );
+  }) =>
+      WebhookEventClick(
+        ipAddress: identical(ipAddress, sdkOmittedValue)
+            ? this.ipAddress
+            : ipAddress as String,
+        link: identical(link, sdkOmittedValue) ? this.link : link as String,
+        timestamp: identical(timestamp, sdkOmittedValue)
+            ? this.timestamp
+            : timestamp as String,
+        userAgent: identical(userAgent, sdkOmittedValue)
+            ? this.userAgent
+            : userAgent as String,
+      );
 
-  factory WebhookEventClick.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookEventClick(
-    ipAddress: sdkRequired<String>(json['ipAddress'] as String?, 'ipAddress'),
-    link: sdkRequired<String>(json['link'] as String?, 'link'),
-    timestamp: sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
-    userAgent: sdkRequired<String>(json['userAgent'] as String?, 'userAgent'),
-  ), json);
+  factory WebhookEventClick.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookEventClick(
+            ipAddress:
+                sdkRequired<String>(json['ipAddress'] as String?, 'ipAddress'),
+            link: sdkRequired<String>(json['link'] as String?, 'link'),
+            timestamp:
+                sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
+            userAgent:
+                sdkRequired<String>(json['userAgent'] as String?, 'userAgent'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ipAddress': ipAddress,
-    'link': link,
-    'timestamp': timestamp,
-    'userAgent': userAgent,
-  };
+        'ipAddress': ipAddress,
+        'link': link,
+        'timestamp': timestamp,
+        'userAgent': userAgent,
+      };
 }

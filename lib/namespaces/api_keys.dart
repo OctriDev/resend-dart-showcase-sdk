@@ -6,6 +6,7 @@ part of '../resend.dart';
 class ApiKeysNamespace {
   final ClientConfig _config;
   ApiKeysNamespace(ClientConfig config) : _config = config;
+
   /// Creates a new API key. Supply a `name` and choose whether the key has full access or is restricted to sending
   /// emails; a sending-only key can be limited to a specific domain. The response includes the key token, so store it
   /// securely when you create the key.
@@ -45,14 +46,15 @@ class ApiKeysNamespace {
       {required String apiKeyId,
       required String name,
       RequestOptions? requestOptions}) async {
-    return api_keys_methods.apiKeysUpdate(_config, apiKeyId: apiKeyId, name: name, requestOptions: requestOptions);
+    return api_keys_methods.apiKeysUpdate(_config,
+        apiKeyId: apiKeyId, name: name, requestOptions: requestOptions);
   }
 
   /// Deletes an existing API key. Supply the key's ID to identify the API key to remove. The response indicates whether
   /// the key was deleted.
   Future<DeleteApiKeyResponse> remove(
       {required String apiKeyId, RequestOptions? requestOptions}) async {
-    return api_keys_methods.apiKeysRemove(_config, apiKeyId: apiKeyId, requestOptions: requestOptions);
+    return api_keys_methods.apiKeysRemove(_config,
+        apiKeyId: apiKeyId, requestOptions: requestOptions);
   }
-
 }

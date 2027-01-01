@@ -6,17 +6,27 @@ part of 'contacts.dart';
 class ContactImport implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Unique identifier for the contact import.
   final String? id;
+
   /// Current status of the contact import.
   final ContactImportStatus? status;
+
   /// Timestamp indicating when the contact import was created.
   final String? createdAt;
+
   /// Timestamp indicating when the contact import completed.
   final String? completedAt;
   final ContactImportCounts? counts;
 
-  const ContactImport({this.object, this.id, this.status, this.createdAt, this.completedAt, this.counts});
+  const ContactImport(
+      {this.object,
+      this.id,
+      this.status,
+      this.createdAt,
+      this.completedAt,
+      this.counts});
 
   ContactImport Function({
     String? object,
@@ -34,48 +44,71 @@ class ContactImport implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? completedAt = sdkOmittedValue,
     Object? counts = sdkOmittedValue,
-  }) => ContactImport(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ContactImportStatus?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    counts: identical(counts, sdkOmittedValue) ? this.counts : counts as ContactImportCounts?,
-  );
+  }) =>
+      ContactImport(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ContactImportStatus?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        counts: identical(counts, sdkOmittedValue)
+            ? this.counts
+            : counts as ContactImportCounts?,
+      );
 
-  factory ContactImport.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactImport(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-    status: json['status'] != null ? ContactImportStatus.fromJson(json['status'] as String) : null,
-    createdAt: json['created_at'] as String?,
-    completedAt: json['completed_at'] as String?,
-    counts: json['counts'] != null ? ContactImportCounts.fromJson(json['counts'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ContactImport.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ContactImport(
+        object: json['object'] as String?,
+        id: json['id'] as String?,
+        status: json['status'] != null
+            ? ContactImportStatus.fromJson(json['status'] as String)
+            : null,
+        createdAt: json['created_at'] as String?,
+        completedAt: json['completed_at'] as String?,
+        counts: json['counts'] != null
+            ? ContactImportCounts.fromJson(
+                json['counts'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (completedAt case final value?) 'completed_at': value,
-    if (counts case final value?) 'counts': value.toJson(),
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (completedAt case final value?) 'completed_at': value,
+        if (counts case final value?) 'counts': value.toJson(),
+      };
 }
 
 class ContactImportCounts implements SdkJsonModel {
   /// Total number of rows processed by the import.
   final int? total;
+
   /// Number of contacts created by the import.
   final int? created;
+
   /// Number of contacts updated by the import.
   final int? updated;
+
   /// Number of rows skipped by the import.
   final int? skipped;
+
   /// Number of rows that failed during the import.
   final int? failed;
 
-  const ContactImportCounts({this.total, this.created, this.updated, this.skipped, this.failed});
+  const ContactImportCounts(
+      {this.total, this.created, this.updated, this.skipped, this.failed});
 
   ContactImportCounts Function({
     int? total,
@@ -91,28 +124,39 @@ class ContactImportCounts implements SdkJsonModel {
     Object? updated = sdkOmittedValue,
     Object? skipped = sdkOmittedValue,
     Object? failed = sdkOmittedValue,
-  }) => ContactImportCounts(
-    total: identical(total, sdkOmittedValue) ? this.total : total as int?,
-    created: identical(created, sdkOmittedValue) ? this.created : created as int?,
-    updated: identical(updated, sdkOmittedValue) ? this.updated : updated as int?,
-    skipped: identical(skipped, sdkOmittedValue) ? this.skipped : skipped as int?,
-    failed: identical(failed, sdkOmittedValue) ? this.failed : failed as int?,
-  );
+  }) =>
+      ContactImportCounts(
+        total: identical(total, sdkOmittedValue) ? this.total : total as int?,
+        created: identical(created, sdkOmittedValue)
+            ? this.created
+            : created as int?,
+        updated: identical(updated, sdkOmittedValue)
+            ? this.updated
+            : updated as int?,
+        skipped: identical(skipped, sdkOmittedValue)
+            ? this.skipped
+            : skipped as int?,
+        failed:
+            identical(failed, sdkOmittedValue) ? this.failed : failed as int?,
+      );
 
-  factory ContactImportCounts.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactImportCounts(
-    total: (json['total'] as num?)?.toInt(),
-    created: (json['created'] as num?)?.toInt(),
-    updated: (json['updated'] as num?)?.toInt(),
-    skipped: (json['skipped'] as num?)?.toInt(),
-    failed: (json['failed'] as num?)?.toInt(),
-  ), json);
+  factory ContactImportCounts.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContactImportCounts(
+            total: (json['total'] as num?)?.toInt(),
+            created: (json['created'] as num?)?.toInt(),
+            updated: (json['updated'] as num?)?.toInt(),
+            skipped: (json['skipped'] as num?)?.toInt(),
+            failed: (json['failed'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (total case final value?) 'total': value,
-    if (created case final value?) 'created': value,
-    if (updated case final value?) 'updated': value,
-    if (skipped case final value?) 'skipped': value,
-    if (failed case final value?) 'failed': value,
-  };
+        if (total case final value?) 'total': value,
+        if (created case final value?) 'created': value,
+        if (updated case final value?) 'updated': value,
+        if (skipped case final value?) 'skipped': value,
+        if (failed case final value?) 'failed': value,
+      };
 }

@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_resend/methods/audiences.dart' as audiences_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -10,7 +11,8 @@ void main() {
   groupMethodTests('audiences', (config) {
     test('audiencesCreate', () async {
       final example = MethodExample('audiencesCreate');
-      final actual = await audiences_methods.audiencesCreate(config, name: 'Example Name');
+      final actual =
+          await audiences_methods.audiencesCreate(config, name: 'Example Name');
       example.expectAnswer(actual);
     });
 
@@ -28,7 +30,8 @@ void main() {
 
     test('audiencesRemove', () async {
       final example = MethodExample('audiencesRemove');
-      final actual = await audiences_methods.audiencesRemove(config, id: 'id-1');
+      final actual =
+          await audiences_methods.audiencesRemove(config, id: 'id-1');
       example.expectAnswer(actual);
     });
   });

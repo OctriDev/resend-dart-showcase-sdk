@@ -6,16 +6,21 @@ part of 'automations.dart';
 class AutomationRunListItem implements SdkJsonModel {
   /// The ID of the automation run.
   final String? id;
+
   /// The current status of the automation run.
   final AutomationRunListItemStatus? status;
+
   /// The date and time the run started.
   final String? startedAt;
+
   /// The date and time the run completed.
   final String? completedAt;
+
   /// The date and time the run was created.
   final String? createdAt;
 
-  const AutomationRunListItem({this.id, this.status, this.startedAt, this.completedAt, this.createdAt});
+  const AutomationRunListItem(
+      {this.id, this.status, this.startedAt, this.completedAt, this.createdAt});
 
   AutomationRunListItem Function({
     String? id,
@@ -31,37 +36,53 @@ class AutomationRunListItem implements SdkJsonModel {
     Object? startedAt = sdkOmittedValue,
     Object? completedAt = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => AutomationRunListItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as AutomationRunListItemStatus?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      AutomationRunListItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as AutomationRunListItemStatus?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory AutomationRunListItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AutomationRunListItem(
-    id: json['id'] as String?,
-    status: json['status'] != null ? AutomationRunListItemStatus.fromJson(json['status'] as String) : null,
-    startedAt: json['started_at'] as String?,
-    completedAt: json['completed_at'] as String?,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory AutomationRunListItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AutomationRunListItem(
+            id: json['id'] as String?,
+            status: json['status'] != null
+                ? AutomationRunListItemStatus.fromJson(json['status'] as String)
+                : null,
+            startedAt: json['started_at'] as String?,
+            completedAt: json['completed_at'] as String?,
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (startedAt case final value?) 'started_at': value,
-    if (completedAt case final value?) 'completed_at': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (startedAt case final value?) 'started_at': value,
+        if (completedAt case final value?) 'completed_at': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 class ListAutomationRunsResponse implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
+
   /// Array of automation runs.
   final List<AutomationRunListItem>? data;
 
@@ -77,22 +98,36 @@ class ListAutomationRunsResponse implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListAutomationRunsResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<AutomationRunListItem>?,
-  );
+  }) =>
+      ListAutomationRunsResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<AutomationRunListItem>?,
+      );
 
-  factory ListAutomationRunsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListAutomationRunsResponse(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map((e) => AutomationRunListItem.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ListAutomationRunsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAutomationRunsResponse(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map((e) =>
+                    AutomationRunListItem.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

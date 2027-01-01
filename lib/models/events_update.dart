@@ -10,48 +10,65 @@ class UpdateEventRequest implements SdkJsonModel {
 
   const UpdateEventRequest({required this.schema});
 
-  UpdateEventRequest Function({Map<String, dynamic>? schema}) get copyWith => _copyWith;
+  UpdateEventRequest Function({Map<String, dynamic>? schema}) get copyWith =>
+      _copyWith;
 
-  UpdateEventRequest _copyWith({Object? schema = sdkOmittedValue}) => UpdateEventRequest(
-    schema: identical(schema, sdkOmittedValue) ? this.schema : schema as Map<String, dynamic>?,
-  );
+  UpdateEventRequest _copyWith({Object? schema = sdkOmittedValue}) =>
+      UpdateEventRequest(
+        schema: identical(schema, sdkOmittedValue)
+            ? this.schema
+            : schema as Map<String, dynamic>?,
+      );
 
-  factory UpdateEventRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateEventRequest(
-    schema: json['schema'] == null ? null : json['schema'] as Map<String, dynamic>,
-  ), json);
+  factory UpdateEventRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateEventRequest(
+            schema: json['schema'] == null
+                ? null
+                : json['schema'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'schema': schema,
-  };
+        'schema': schema,
+      };
 }
 
 class UpdateEventResponse implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// The ID of the updated event.
   final String? id;
 
   const UpdateEventResponse({this.object, this.id});
 
-  UpdateEventResponse Function({String? object, String? id}) get copyWith => _copyWith;
+  UpdateEventResponse Function({String? object, String? id}) get copyWith =>
+      _copyWith;
 
   UpdateEventResponse _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => UpdateEventResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  }) =>
+      UpdateEventResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory UpdateEventResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateEventResponse(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-  ), json);
+  factory UpdateEventResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateEventResponse(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+      };
 }

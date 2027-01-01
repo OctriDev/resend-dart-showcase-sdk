@@ -6,27 +6,38 @@ part of 'emails.dart';
 class Email implements SdkJsonModel {
   /// The type of object.
   final String? object;
+
   /// The ID of the email.
   final String? id;
+
   /// The Message-ID header value of the email.
   final String? messageId;
   final List<String>? to;
+
   /// The email address of the sender.
   final String? from;
+
   /// The date and time the email was created.
   final String? createdAt;
+
   /// The subject line of the email.
   final String? subject;
+
   /// The HTML body of the email.
   final String? html;
+
   /// The plain text body of the email.
   final String? text;
+
   /// The email addresses of the blind carbon copy recipients.
   final List<String>? bcc;
+
   /// The email addresses of the carbon copy recipients.
   final List<String>? cc;
+
   /// The email addresses to which replies should be sent.
   final List<String>? replyTo;
+
   /// The status of the email.
   final EmailLastEvent? lastEvent;
 
@@ -76,59 +87,77 @@ class Email implements SdkJsonModel {
     Object? cc = sdkOmittedValue,
     Object? replyTo = sdkOmittedValue,
     Object? lastEvent = sdkOmittedValue,
-  }) => Email(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    messageId: identical(messageId, sdkOmittedValue) ? this.messageId : messageId as String?,
-    to: identical(to, sdkOmittedValue) ? this.to : to as List<String>?,
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    subject: identical(subject, sdkOmittedValue) ? this.subject : subject as String?,
-    html: identical(html, sdkOmittedValue) ? this.html : html as String?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    bcc: identical(bcc, sdkOmittedValue) ? this.bcc : bcc as List<String>?,
-    cc: identical(cc, sdkOmittedValue) ? this.cc : cc as List<String>?,
-    replyTo: identical(replyTo, sdkOmittedValue) ? this.replyTo : replyTo as List<String>?,
-    lastEvent: identical(lastEvent, sdkOmittedValue) ? this.lastEvent : lastEvent as EmailLastEvent?,
-  );
+  }) =>
+      Email(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        messageId: identical(messageId, sdkOmittedValue)
+            ? this.messageId
+            : messageId as String?,
+        to: identical(to, sdkOmittedValue) ? this.to : to as List<String>?,
+        from: identical(from, sdkOmittedValue) ? this.from : from as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        subject: identical(subject, sdkOmittedValue)
+            ? this.subject
+            : subject as String?,
+        html: identical(html, sdkOmittedValue) ? this.html : html as String?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        bcc: identical(bcc, sdkOmittedValue) ? this.bcc : bcc as List<String>?,
+        cc: identical(cc, sdkOmittedValue) ? this.cc : cc as List<String>?,
+        replyTo: identical(replyTo, sdkOmittedValue)
+            ? this.replyTo
+            : replyTo as List<String>?,
+        lastEvent: identical(lastEvent, sdkOmittedValue)
+            ? this.lastEvent
+            : lastEvent as EmailLastEvent?,
+      );
 
-  factory Email.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Email(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-    messageId: json['message_id'] as String?,
-    to: (json['to'] as List?)?.map((e) => e as String).toList(),
-    from: json['from'] as String?,
-    createdAt: json['created_at'] as String?,
-    subject: json['subject'] as String?,
-    html: json['html'] as String?,
-    text: json['text'] as String?,
-    bcc: (json['bcc'] as List?)?.map((e) => e as String).toList(),
-    cc: (json['cc'] as List?)?.map((e) => e as String).toList(),
-    replyTo: (json['reply_to'] as List?)?.map((e) => e as String).toList(),
-    lastEvent: json['last_event'] != null ? EmailLastEvent.fromJson(json['last_event'] as String) : null,
-  ), json);
+  factory Email.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Email(
+        object: json['object'] as String?,
+        id: json['id'] as String?,
+        messageId: json['message_id'] as String?,
+        to: (json['to'] as List?)?.map((e) => e as String).toList(),
+        from: json['from'] as String?,
+        createdAt: json['created_at'] as String?,
+        subject: json['subject'] as String?,
+        html: json['html'] as String?,
+        text: json['text'] as String?,
+        bcc: (json['bcc'] as List?)?.map((e) => e as String).toList(),
+        cc: (json['cc'] as List?)?.map((e) => e as String).toList(),
+        replyTo: (json['reply_to'] as List?)?.map((e) => e as String).toList(),
+        lastEvent: json['last_event'] != null
+            ? EmailLastEvent.fromJson(json['last_event'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-    if (messageId case final value?) 'message_id': value,
-    if (to case final value?) 'to': value,
-    if (from case final value?) 'from': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (subject case final value?) 'subject': value,
-    if (html case final value?) 'html': value,
-    if (text case final value?) 'text': value,
-    if (bcc case final value?) 'bcc': value,
-    if (cc case final value?) 'cc': value,
-    if (replyTo case final value?) 'reply_to': value,
-    if (lastEvent case final value?) 'last_event': value.toJson(),
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+        if (messageId case final value?) 'message_id': value,
+        if (to case final value?) 'to': value,
+        if (from case final value?) 'from': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (subject case final value?) 'subject': value,
+        if (html case final value?) 'html': value,
+        if (text case final value?) 'text': value,
+        if (bcc case final value?) 'bcc': value,
+        if (cc case final value?) 'cc': value,
+        if (replyTo case final value?) 'reply_to': value,
+        if (lastEvent case final value?) 'last_event': value.toJson(),
+      };
 }
 
 class EmailTemplateInput implements SdkJsonModel {
   /// The id of the published email template.
   final String id;
+
   /// Template variables object with key/value pairs.
   final Map<String, EmailTemplateInputVariablesValue>? variables;
 
@@ -142,74 +171,103 @@ class EmailTemplateInput implements SdkJsonModel {
   EmailTemplateInput _copyWith({
     Object? id = sdkOmittedValue,
     Object? variables = sdkOmittedValue,
-  }) => EmailTemplateInput(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    variables: identical(
-      variables,
-      sdkOmittedValue,
-    ) ? this.variables : variables as Map<String, EmailTemplateInputVariablesValue>?,
-  );
+  }) =>
+      EmailTemplateInput(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        variables: identical(
+          variables,
+          sdkOmittedValue,
+        )
+            ? this.variables
+            : variables as Map<String, EmailTemplateInputVariablesValue>?,
+      );
 
-  factory EmailTemplateInput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmailTemplateInput(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    variables: json['variables'] == null ? null : Map<String, dynamic>.from(json['variables'] as Map).map(
-      (key, value) => MapEntry(key, EmailTemplateInputVariablesValue.fromJson(value))
-    ),
-  ), json);
+  factory EmailTemplateInput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EmailTemplateInput(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            variables: json['variables'] == null
+                ? null
+                : Map<String, dynamic>.from(json['variables'] as Map).map(
+                    (key, value) => MapEntry(
+                        key, EmailTemplateInputVariablesValue.fromJson(value))),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (variables case final value?) 'variables': value.map((key, value) => MapEntry(key, value.toJson())),
-  };
+        'id': id,
+        if (variables case final value?)
+          'variables': value.map((key, value) => MapEntry(key, value.toJson())),
+      };
 }
 
 sealed class EmailTemplateInputVariablesValue extends SdkUnion {
   const EmailTemplateInputVariablesValue();
   factory EmailTemplateInputVariablesValue.fromJson(Object? json) {
-    if (json is String) { return EmailTemplateInputVariablesValueString(json); }
-    if (json is num) { return EmailTemplateInputVariablesValueDouble(json.toDouble()); }
-    throw FormatException("No variant matched for EmailTemplateInputVariablesValue");
+    if (json is String) {
+      return EmailTemplateInputVariablesValueString(json);
+    }
+    if (json is num) {
+      return EmailTemplateInputVariablesValueDouble(json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for EmailTemplateInputVariablesValue");
   }
 }
 
-final class EmailTemplateInputVariablesValueString extends EmailTemplateInputVariablesValue {
+final class EmailTemplateInputVariablesValueString
+    extends EmailTemplateInputVariablesValue {
   final String value;
   const EmailTemplateInputVariablesValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class EmailTemplateInputVariablesValueDouble extends EmailTemplateInputVariablesValue {
+final class EmailTemplateInputVariablesValueDouble
+    extends EmailTemplateInputVariablesValue {
   final double value;
   const EmailTemplateInputVariablesValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class SendEmailRequest implements SdkJsonModel {
   /// Sender email address. To include a friendly name, use the format "Your Name &lt;sender@domain.com&gt;".
   final String from;
+
   /// Recipient email address. For multiple addresses, send as an array of strings. Max 50.
   final List<String> to;
+
   /// Email subject.
   final String subject;
+
   /// Bcc recipient email address. For multiple addresses, send as an array of strings.
   final List<String>? bcc;
+
   /// Cc recipient email address. For multiple addresses, send as an array of strings.
   final List<String>? cc;
+
   /// Reply-to email address. For multiple addresses, send as an array of strings.
   final List<String>? replyTo;
+
   /// The HTML version of the message.
   final String? html;
+
   /// The plain text version of the message.
   final String? text;
+
   /// Use a published template to send the email. If provided, do not include html or text.
   final EmailTemplateInput? template;
+
   /// Custom headers to add to the email.
   final Map<String, dynamic>? headers;
+
   /// Schedule email to be sent later. The date should be in ISO 8601 format.
   final String? scheduledAt;
   final List<Attachment>? attachments;
   final List<Tag>? tags;
+
   /// The topic ID to scope the email to. If the recipient is a contact and opted-in to the topic, the email is sent. If
   /// opted-out, the email is not sent. If the recipient is not a contact, the email is sent if the topic's default
   /// subscription is opt_in.
@@ -264,63 +322,95 @@ class SendEmailRequest implements SdkJsonModel {
     Object? attachments = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
     Object? topicId = sdkOmittedValue,
-  }) => SendEmailRequest(
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-    to: identical(to, sdkOmittedValue) ? this.to : to as List<String>,
-    subject: identical(subject, sdkOmittedValue) ? this.subject : subject as String,
-    bcc: identical(bcc, sdkOmittedValue) ? this.bcc : bcc as List<String>?,
-    cc: identical(cc, sdkOmittedValue) ? this.cc : cc as List<String>?,
-    replyTo: identical(replyTo, sdkOmittedValue) ? this.replyTo : replyTo as List<String>?,
-    html: identical(html, sdkOmittedValue) ? this.html : html as String?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    template: identical(template, sdkOmittedValue) ? this.template : template as EmailTemplateInput?,
-    headers: identical(headers, sdkOmittedValue) ? this.headers : headers as Map<String, dynamic>?,
-    scheduledAt: identical(scheduledAt, sdkOmittedValue) ? this.scheduledAt : scheduledAt as String?,
-    attachments: identical(attachments, sdkOmittedValue) ? this.attachments : attachments as List<Attachment>?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<Tag>?,
-    topicId: identical(topicId, sdkOmittedValue) ? this.topicId : topicId as String?,
-  );
+  }) =>
+      SendEmailRequest(
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+        to: identical(to, sdkOmittedValue) ? this.to : to as List<String>,
+        subject: identical(subject, sdkOmittedValue)
+            ? this.subject
+            : subject as String,
+        bcc: identical(bcc, sdkOmittedValue) ? this.bcc : bcc as List<String>?,
+        cc: identical(cc, sdkOmittedValue) ? this.cc : cc as List<String>?,
+        replyTo: identical(replyTo, sdkOmittedValue)
+            ? this.replyTo
+            : replyTo as List<String>?,
+        html: identical(html, sdkOmittedValue) ? this.html : html as String?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        template: identical(template, sdkOmittedValue)
+            ? this.template
+            : template as EmailTemplateInput?,
+        headers: identical(headers, sdkOmittedValue)
+            ? this.headers
+            : headers as Map<String, dynamic>?,
+        scheduledAt: identical(scheduledAt, sdkOmittedValue)
+            ? this.scheduledAt
+            : scheduledAt as String?,
+        attachments: identical(attachments, sdkOmittedValue)
+            ? this.attachments
+            : attachments as List<Attachment>?,
+        tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<Tag>?,
+        topicId: identical(topicId, sdkOmittedValue)
+            ? this.topicId
+            : topicId as String?,
+      );
 
-  factory SendEmailRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SendEmailRequest(
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-    to: sdkRequired<List<String>>((json['to'] as List?)?.map((e) => e as String).toList(), 'to'),
-    subject: sdkRequired<String>(json['subject'] as String?, 'subject'),
-    bcc: (json['bcc'] as List?)?.map((e) => e as String).toList(),
-    cc: (json['cc'] as List?)?.map((e) => e as String).toList(),
-    replyTo: (json['reply_to'] as List?)?.map((e) => e as String).toList(),
-    html: json['html'] as String?,
-    text: json['text'] as String?,
-    template: json['template'] != null ? EmailTemplateInput.fromJson(json['template'] as Map<String, dynamic>) : null,
-    headers: json['headers'] == null ? null : json['headers'] as Map<String, dynamic>,
-    scheduledAt: json['scheduled_at'] as String?,
-    attachments: (json['attachments'] as List?)?.map((e) => Attachment.fromJson(e as Map<String, dynamic>)).toList(),
-    tags: (json['tags'] as List?)?.map((e) => Tag.fromJson(e as Map<String, dynamic>)).toList(),
-    topicId: json['topic_id'] as String?,
-  ), json);
+  factory SendEmailRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SendEmailRequest(
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+            to: sdkRequired<List<String>>(
+                (json['to'] as List?)?.map((e) => e as String).toList(), 'to'),
+            subject: sdkRequired<String>(json['subject'] as String?, 'subject'),
+            bcc: (json['bcc'] as List?)?.map((e) => e as String).toList(),
+            cc: (json['cc'] as List?)?.map((e) => e as String).toList(),
+            replyTo:
+                (json['reply_to'] as List?)?.map((e) => e as String).toList(),
+            html: json['html'] as String?,
+            text: json['text'] as String?,
+            template: json['template'] != null
+                ? EmailTemplateInput.fromJson(
+                    json['template'] as Map<String, dynamic>)
+                : null,
+            headers: json['headers'] == null
+                ? null
+                : json['headers'] as Map<String, dynamic>,
+            scheduledAt: json['scheduled_at'] as String?,
+            attachments: (json['attachments'] as List?)
+                ?.map((e) => Attachment.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            tags: (json['tags'] as List?)
+                ?.map((e) => Tag.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            topicId: json['topic_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from,
-    'to': to,
-    'subject': subject,
-    if (bcc case final value?) 'bcc': value,
-    if (cc case final value?) 'cc': value,
-    if (replyTo case final value?) 'reply_to': value,
-    if (html case final value?) 'html': value,
-    if (text case final value?) 'text': value,
-    if (template case final value?) 'template': value.toJson(),
-    if (headers case final value?) 'headers': value,
-    if (scheduledAt case final value?) 'scheduled_at': value,
-    if (attachments case final value?) 'attachments': value.map((item) => item.toJson()).toList(),
-    if (tags case final value?) 'tags': value.map((item) => item.toJson()).toList(),
-    if (topicId case final value?) 'topic_id': value,
-  };
+        'from': from,
+        'to': to,
+        'subject': subject,
+        if (bcc case final value?) 'bcc': value,
+        if (cc case final value?) 'cc': value,
+        if (replyTo case final value?) 'reply_to': value,
+        if (html case final value?) 'html': value,
+        if (text case final value?) 'text': value,
+        if (template case final value?) 'template': value.toJson(),
+        if (headers case final value?) 'headers': value,
+        if (scheduledAt case final value?) 'scheduled_at': value,
+        if (attachments case final value?)
+          'attachments': value.map((item) => item.toJson()).toList(),
+        if (tags case final value?)
+          'tags': value.map((item) => item.toJson()).toList(),
+        if (topicId case final value?) 'topic_id': value,
+      };
 }
 
 class Tag implements SdkJsonModel {
   /// The name of the email tag. It can only contain ASCII letters (a–z, A–Z), numbers (0–9), underscores (_), or dashes
   /// (-). It can contain no more than 256 characters.
   final String? name;
+
   /// The value of the email tag.It can only contain ASCII letters (a–z, A–Z), numbers (0–9), underscores (_), or dashes
   /// (-). It can contain no more than 256 characters.
   final String? value;
@@ -329,19 +419,24 @@ class Tag implements SdkJsonModel {
 
   Tag Function({String? name, String? value}) get copyWith => _copyWith;
 
-  Tag _copyWith({Object? name = sdkOmittedValue, Object? value = sdkOmittedValue}) => Tag(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String?,
-  );
+  Tag _copyWith(
+          {Object? name = sdkOmittedValue, Object? value = sdkOmittedValue}) =>
+      Tag(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as String?,
+      );
 
-  factory Tag.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Tag(
-    name: json['name'] as String?,
-    value: json['value'] as String?,
-  ), json);
+  factory Tag.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Tag(
+        name: json['name'] as String?,
+        value: json['value'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (value case final value?) 'value': value,
-  };
+        if (name case final value?) 'name': value,
+        if (value case final value?) 'value': value,
+      };
 }

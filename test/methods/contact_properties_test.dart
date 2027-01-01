@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_resend/octridev_resend.dart';
-import 'package:octridev_resend/methods/contact_properties.dart' as contact_properties_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_resend/methods/contact_properties.dart'
+    as contact_properties_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -15,14 +17,16 @@ void main() {
         config,
         key: 'key',
         type: CreateContactPropertyOptionsType.fromJson('string'),
-        fallbackValue: CreateContactPropertyOptionsFallbackValue.fromJson('fallback_value'),
+        fallbackValue: CreateContactPropertyOptionsFallbackValue.fromJson(
+            'fallback_value'),
       );
       example.expectAnswer(actual);
     });
 
     test('contactPropertiesGet', () async {
       final example = MethodExample('contactPropertiesGet');
-      final actual = await contact_properties_methods.contactPropertiesGet(config, id: 'id-1');
+      final actual = await contact_properties_methods
+          .contactPropertiesGet(config, id: 'id-1');
       example.expectAnswer(actual);
     });
 
@@ -39,7 +43,8 @@ void main() {
 
     test('contactPropertiesRemove', () async {
       final example = MethodExample('contactPropertiesRemove');
-      final actual = await contact_properties_methods.contactPropertiesRemove(config, id: 'id-1');
+      final actual = await contact_properties_methods
+          .contactPropertiesRemove(config, id: 'id-1');
       example.expectAnswer(actual);
     });
 
@@ -48,7 +53,8 @@ void main() {
       final actual = await contact_properties_methods.contactPropertiesUpdate(
         config,
         id: 'id-1',
-        fallbackValue: UpdateContactPropertyOptionsFallbackValue.fromJson('fallback_value'),
+        fallbackValue: UpdateContactPropertyOptionsFallbackValue.fromJson(
+            'fallback_value'),
       );
       example.expectAnswer(actual);
     });

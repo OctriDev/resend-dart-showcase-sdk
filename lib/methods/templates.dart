@@ -41,7 +41,8 @@ Future<CreateTemplateResponseSuccess> templatesCreate(ClientConfig config,
             'variables': SdkUtils.optional(variables)
           },
           operationId: 'templatesCreate',
-          fromJsonRaw: (value) => CreateTemplateResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CreateTemplateResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -65,7 +66,8 @@ Future<ListTemplatesResponseSuccess> templatesList(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'templatesList',
-          fromJsonRaw: (value) => ListTemplatesResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListTemplatesResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -80,7 +82,8 @@ Future<Template> templatesGet(ClientConfig config,
           'GET', '/templates/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'templatesGet',
-          fromJsonRaw: (value) => Template.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Template.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -122,7 +125,8 @@ Future<UpdateTemplateResponseSuccess> templatesUpdate(ClientConfig config,
             'variables': SdkUtils.optional(variables)
           },
           operationId: 'templatesUpdate',
-          fromJsonRaw: (value) => UpdateTemplateResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => UpdateTemplateResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -137,7 +141,8 @@ Future<RemoveTemplateResponseSuccess> templatesRemove(ClientConfig config,
           'DELETE', '/templates/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'templatesRemove',
-          fromJsonRaw: (value) => RemoveTemplateResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RemoveTemplateResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -152,7 +157,8 @@ Future<PublishTemplateResponseSuccess> templatesPublish(ClientConfig config,
           'POST', '/templates/${SdkUtils.pathSegment('id', id)}/publish',
           config: config,
           operationId: 'templatesPublish',
-          fromJsonRaw: (value) => PublishTemplateResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => PublishTemplateResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -167,7 +173,8 @@ Future<DuplicateTemplateResponseSuccess> templatesDuplicate(ClientConfig config,
           'POST', '/templates/${SdkUtils.pathSegment('id', id)}/duplicate',
           config: config,
           operationId: 'templatesDuplicate',
-          fromJsonRaw: (value) => DuplicateTemplateResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DuplicateTemplateResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

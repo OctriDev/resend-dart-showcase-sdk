@@ -6,6 +6,7 @@ part of '../resend.dart';
 class TemplatesNamespace {
   final ClientConfig _config;
   TemplatesNamespace(ClientConfig config) : _config = config;
+
   /// Creates a new email template from its name and HTML content. Supply `name` and `html`; you can also set sender
   /// details, reply-to addresses, plain-text content, and template variables.
   Future<CreateTemplateResponseSuccess> create(
@@ -52,7 +53,8 @@ class TemplatesNamespace {
   /// publication status.
   Future<Template> get(
       {required String id, RequestOptions? requestOptions}) async {
-    return templates_methods.templatesGet(_config, id: id, requestOptions: requestOptions);
+    return templates_methods.templatesGet(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Updates an existing template with the fields you provide. Use the `id` path parameter to select the template and
@@ -87,21 +89,23 @@ class TemplatesNamespace {
   /// response indicates whether it was deleted.
   Future<RemoveTemplateResponseSuccess> remove(
       {required String id, RequestOptions? requestOptions}) async {
-    return templates_methods.templatesRemove(_config, id: id, requestOptions: requestOptions);
+    return templates_methods.templatesRemove(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Publishes a template selected by its ID or alias. Use this operation to make the template's current version
   /// published.
   Future<PublishTemplateResponseSuccess> publish(
       {required String id, RequestOptions? requestOptions}) async {
-    return templates_methods.templatesPublish(_config, id: id, requestOptions: requestOptions);
+    return templates_methods.templatesPublish(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Creates a duplicate of a template selected by its ID or alias. Use this operation when you want a separate
   /// template based on an existing one.
   Future<DuplicateTemplateResponseSuccess> duplicate(
       {required String id, RequestOptions? requestOptions}) async {
-    return templates_methods.templatesDuplicate(_config, id: id, requestOptions: requestOptions);
+    return templates_methods.templatesDuplicate(_config,
+        id: id, requestOptions: requestOptions);
   }
-
 }

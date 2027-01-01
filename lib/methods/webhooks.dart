@@ -22,7 +22,8 @@ Future<CreateWebhookResponse> webhooksCreate(ClientConfig config,
           config: config,
           body: {'endpoint': endpoint, 'events': events},
           operationId: 'webhooksCreate',
-          fromJsonRaw: (value) => CreateWebhookResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateWebhookResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -51,7 +52,8 @@ Future<ListWebhooksResponse> webhooksList(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'webhooksList',
-          fromJsonRaw: (value) => ListWebhooksResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListWebhooksResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -68,7 +70,8 @@ Future<GetWebhookResponse> webhooksGet(ClientConfig config,
           'GET', '/webhooks/${SdkUtils.pathSegment('webhook_id', webhookId)}',
           config: config,
           operationId: 'webhooksGet',
-          fromJsonRaw: (value) => GetWebhookResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetWebhookResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -100,7 +103,8 @@ Future<UpdateWebhookResponse> webhooksUpdate(ClientConfig config,
             'status': SdkUtils.optional(status)
           },
           operationId: 'webhooksUpdate',
-          fromJsonRaw: (value) => UpdateWebhookResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UpdateWebhookResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -117,7 +121,8 @@ Future<DeleteWebhookResponse> webhooksRemove(ClientConfig config,
           '/webhooks/${SdkUtils.pathSegment('webhook_id', webhookId)}',
           config: config,
           operationId: 'webhooksRemove',
-          fromJsonRaw: (value) => DeleteWebhookResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeleteWebhookResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -130,16 +135,20 @@ Future<DeleteWebhookResponse> webhooksRemove(ClientConfig config,
 /// window. A webhook that does not exist or was removed returns a 404 not_found.
 ///
 /// [webhookId] The Webhook ID.
-Future<RotateWebhookSigningSecretResponse> webhooksRotateSigningSecret(ClientConfig config,
-    {required String webhookId, RequestOptions? requestOptions}) async {
+Future<RotateWebhookSigningSecretResponse> webhooksRotateSigningSecret(
+    ClientConfig config,
+    {required String webhookId,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('webhook_id', webhookId);
 
-  return (await sdkRequest<RotateWebhookSigningSecretResponse>('POST',
+  return (await sdkRequest<RotateWebhookSigningSecretResponse>(
+          'POST',
           '/webhooks/${SdkUtils.pathSegment('webhook_id', webhookId)}'
               '/signing-secret/rotate',
           config: config,
           operationId: 'webhooksRotateSigningSecret',
-          fromJsonRaw: (value) => RotateWebhookSigningSecretResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RotateWebhookSigningSecretResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -165,7 +174,8 @@ Future<ListWebhookEventsResponse> webhooksListEvents(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after},
           operationId: 'webhooksListEvents',
-          fromJsonRaw: (value) => ListWebhookEventsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListWebhookEventsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -181,12 +191,14 @@ Future<GetWebhookEventResponse> webhooksGetEvent(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('webhook_id', webhookId);
 
-  return (await sdkRequest<GetWebhookEventResponse>('GET',
+  return (await sdkRequest<GetWebhookEventResponse>(
+          'GET',
           '/webhooks/${SdkUtils.pathSegment('webhook_id', webhookId)}/events'
               '/${SdkUtils.pathSegment('event_id', eventId)}',
           config: config,
           operationId: 'webhooksGetEvent',
-          fromJsonRaw: (value) => GetWebhookEventResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetWebhookEventResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -206,12 +218,14 @@ Future<ReplayWebhookEventResponse> webhooksReplayEvent(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('webhook_id', webhookId);
 
-  return (await sdkRequest<ReplayWebhookEventResponse>('POST',
+  return (await sdkRequest<ReplayWebhookEventResponse>(
+          'POST',
           '/webhooks/${SdkUtils.pathSegment('webhook_id', webhookId)}/events'
               '/${SdkUtils.pathSegment('event_id', eventId)}/replay',
           config: config,
           operationId: 'webhooksReplayEvent',
-          fromJsonRaw: (value) => ReplayWebhookEventResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ReplayWebhookEventResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -223,25 +237,27 @@ Future<ReplayWebhookEventResponse> webhooksReplayEvent(ClientConfig config,
 /// [eventId] The Webhook Event ID.
 /// [limit] Number of items to return.
 /// [after] Return items after this cursor.
-Future<ListWebhookEventAttemptsResponse>
-    webhooksListEventAttempts(ClientConfig config,
-        {required String webhookId,
-        required String eventId,
-        int? limit,
-        String? after,
-        RequestOptions? requestOptions}) async {
+Future<ListWebhookEventAttemptsResponse> webhooksListEventAttempts(
+    ClientConfig config,
+    {required String webhookId,
+    required String eventId,
+    int? limit,
+    String? after,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('webhook_id', webhookId);
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 100);
   }
 
-  return (await sdkRequest<ListWebhookEventAttemptsResponse>('GET',
+  return (await sdkRequest<ListWebhookEventAttemptsResponse>(
+          'GET',
           '/webhooks/${SdkUtils.pathSegment('webhook_id', webhookId)}/events'
               '/${SdkUtils.pathSegment('event_id', eventId)}/attempts',
           config: config,
           query: {'limit': limit, 'after': after},
           operationId: 'webhooksListEventAttempts',
-          fromJsonRaw: (value) => ListWebhookEventAttemptsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListWebhookEventAttemptsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

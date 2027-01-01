@@ -3,7 +3,8 @@
 
 import 'package:octridev_resend/octridev_resend.dart';
 import 'package:octridev_resend/methods/api_keys.dart' as api_keys_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -22,19 +23,22 @@ void main() {
 
     test('apiKeysList', () async {
       final example = MethodExample('apiKeysList');
-      final actual = await api_keys_methods.apiKeysList(config, limit: 1, after: 'after', before: 'before');
+      final actual = await api_keys_methods.apiKeysList(config,
+          limit: 1, after: 'after', before: 'before');
       example.expectAnswer(actual);
     });
 
     test('apiKeysRemove', () async {
       final example = MethodExample('apiKeysRemove');
-      final actual = await api_keys_methods.apiKeysRemove(config, apiKeyId: 'api_key-1');
+      final actual =
+          await api_keys_methods.apiKeysRemove(config, apiKeyId: 'api_key-1');
       example.expectAnswer(actual);
     });
 
     test('apiKeysUpdate', () async {
       final example = MethodExample('apiKeysUpdate');
-      final actual = await api_keys_methods.apiKeysUpdate(config, apiKeyId: 'api_key-1', name: 'Example Name');
+      final actual = await api_keys_methods.apiKeysUpdate(config,
+          apiKeyId: 'api_key-1', name: 'Example Name');
       example.expectAnswer(actual);
     });
   });

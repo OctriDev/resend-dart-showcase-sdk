@@ -11,68 +11,84 @@ class CreateAudienceOptions implements SdkJsonModel {
 
   CreateAudienceOptions Function({String name}) get copyWith => _copyWith;
 
-  CreateAudienceOptions _copyWith({Object? name = sdkOmittedValue}) => CreateAudienceOptions(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  CreateAudienceOptions _copyWith({Object? name = sdkOmittedValue}) =>
+      CreateAudienceOptions(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory CreateAudienceOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateAudienceOptions(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory CreateAudienceOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateAudienceOptions(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 class CreateAudienceResponseSuccess implements SdkJsonModel {
   /// The ID of the audience.
   final String? id;
+
   /// The object of the audience.
   final String? object;
+
   /// The name of the audience.
   final String? name;
 
   const CreateAudienceResponseSuccess({this.id, this.object, this.name});
 
-  CreateAudienceResponseSuccess Function({String? id, String? object, String? name}) get copyWith => _copyWith;
+  CreateAudienceResponseSuccess Function(
+      {String? id, String? object, String? name}) get copyWith => _copyWith;
 
   CreateAudienceResponseSuccess _copyWith({
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => CreateAudienceResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      CreateAudienceResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
   factory CreateAudienceResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateAudienceResponseSuccess(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-    name: json['name'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          CreateAudienceResponseSuccess(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-    if (name case final value?) 'name': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 class GetAudienceResponseSuccess implements SdkJsonModel {
   /// The ID of the audience.
   final String? id;
+
   /// The object of the audience.
   final String? object;
+
   /// The name of the audience.
   final String? name;
+
   /// The date that the object was created.
   final String? createdAt;
 
-  const GetAudienceResponseSuccess({this.id, this.object, this.name, this.createdAt});
+  const GetAudienceResponseSuccess(
+      {this.id, this.object, this.name, this.createdAt});
 
   GetAudienceResponseSuccess Function({
     String? id,
@@ -86,38 +102,49 @@ class GetAudienceResponseSuccess implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => GetAudienceResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      GetAudienceResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory GetAudienceResponseSuccess.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetAudienceResponseSuccess(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-    name: json['name'] as String?,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory GetAudienceResponseSuccess.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetAudienceResponseSuccess(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+            name: json['name'] as String?,
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-    if (name case final value?) 'name': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+        if (name case final value?) 'name': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 class ListAudiencesResponseSuccessDataItem implements SdkJsonModel {
   /// Unique identifier for the audience.
   final String? id;
+
   /// Name of the audience.
   final String? name;
+
   /// Timestamp indicating when the audience was created.
   final String? createdAt;
 
-  const ListAudiencesResponseSuccessDataItem({this.id, this.name, this.createdAt});
+  const ListAudiencesResponseSuccessDataItem(
+      {this.id, this.name, this.createdAt});
 
   ListAudiencesResponseSuccessDataItem Function({
     String? id,
@@ -129,30 +156,37 @@ class ListAudiencesResponseSuccessDataItem implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => ListAudiencesResponseSuccessDataItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      ListAudiencesResponseSuccessDataItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory ListAudiencesResponseSuccessDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListAudiencesResponseSuccessDataItem(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory ListAudiencesResponseSuccessDataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAudiencesResponseSuccessDataItem(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 class ListAudiencesResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Array containing audience information.
   final List<ListAudiencesResponseSuccessDataItem>? data;
 
@@ -166,59 +200,78 @@ class ListAudiencesResponseSuccess implements SdkJsonModel {
   ListAudiencesResponseSuccess _copyWith({
     Object? object = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListAudiencesResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ListAudiencesResponseSuccessDataItem>?,
-  );
+  }) =>
+      ListAudiencesResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ListAudiencesResponseSuccessDataItem>?,
+      );
 
   factory ListAudiencesResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListAudiencesResponseSuccess(
-    object: json['object'] as String?,
-    data: (json['data'] as List?)?.map(
-      (e) => ListAudiencesResponseSuccessDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ListAudiencesResponseSuccess(
+            object: json['object'] as String?,
+            data: (json['data'] as List?)
+                ?.map((e) => ListAudiencesResponseSuccessDataItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class RemoveAudienceResponseSuccess implements SdkJsonModel {
   /// The ID of the audience.
   final String? id;
+
   /// The object of the audience.
   final String? object;
+
   /// The deleted attribute indicates that the corresponding audience has been deleted.
   final bool? deleted;
 
   const RemoveAudienceResponseSuccess({this.id, this.object, this.deleted});
 
-  RemoveAudienceResponseSuccess Function({String? id, String? object, bool? deleted}) get copyWith => _copyWith;
+  RemoveAudienceResponseSuccess Function(
+      {String? id, String? object, bool? deleted}) get copyWith => _copyWith;
 
   RemoveAudienceResponseSuccess _copyWith({
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => RemoveAudienceResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-  );
+  }) =>
+      RemoveAudienceResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+      );
 
   factory RemoveAudienceResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RemoveAudienceResponseSuccess(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-    deleted: json['deleted'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          RemoveAudienceResponseSuccess(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+            deleted: json['deleted'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-    if (deleted case final value?) 'deleted': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+        if (deleted case final value?) 'deleted': value,
+      };
 }

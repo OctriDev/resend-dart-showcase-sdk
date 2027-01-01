@@ -6,12 +6,15 @@ part of 'contacts.dart';
 class ListContactSegmentsResponseSuccessDataItem implements SdkJsonModel {
   /// Unique identifier for the segment.
   final String? id;
+
   /// Name of the segment.
   final String? name;
+
   /// Timestamp indicating when the contact was added to the segment.
   final String? createdAt;
 
-  const ListContactSegmentsResponseSuccessDataItem({this.id, this.name, this.createdAt});
+  const ListContactSegmentsResponseSuccessDataItem(
+      {this.id, this.name, this.createdAt});
 
   ListContactSegmentsResponseSuccessDataItem Function({
     String? id,
@@ -23,36 +26,45 @@ class ListContactSegmentsResponseSuccessDataItem implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => ListContactSegmentsResponseSuccessDataItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      ListContactSegmentsResponseSuccessDataItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory ListContactSegmentsResponseSuccessDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListContactSegmentsResponseSuccessDataItem(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory ListContactSegmentsResponseSuccessDataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListContactSegmentsResponseSuccessDataItem(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 class ListContactSegmentsResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
+
   /// Array containing segment information for this contact.
   final List<ListContactSegmentsResponseSuccessDataItem>? data;
 
-  const ListContactSegmentsResponseSuccess({this.object, this.hasMore, this.data});
+  const ListContactSegmentsResponseSuccess(
+      {this.object, this.hasMore, this.data});
 
   ListContactSegmentsResponseSuccess Function({
     String? object,
@@ -64,25 +76,38 @@ class ListContactSegmentsResponseSuccess implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListContactSegmentsResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ListContactSegmentsResponseSuccessDataItem>?,
-  );
+  }) =>
+      ListContactSegmentsResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ListContactSegmentsResponseSuccessDataItem>?,
+      );
 
-  factory ListContactSegmentsResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListContactSegmentsResponseSuccess(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map(
-      (e) => ListContactSegmentsResponseSuccessDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListContactSegmentsResponseSuccess.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListContactSegmentsResponseSuccess(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map((e) =>
+                    ListContactSegmentsResponseSuccessDataItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

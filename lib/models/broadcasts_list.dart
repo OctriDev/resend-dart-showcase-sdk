@@ -6,20 +6,28 @@ part of 'broadcasts.dart';
 class ListBroadcastsResponseSuccessDataItem implements SdkJsonModel {
   /// Unique identifier for the broadcast.
   final String? id;
+
   /// Name of the broadcast.
   final String? name;
+
   /// Deprecated. Use segment_id instead.
   final String? audienceId;
+
   /// Unique identifier of the segment this broadcast will be sent to.
   final String? segmentId;
+
   /// The status of the broadcast.
   final String? status;
+
   /// Timestamp indicating when the broadcast was created.
   final String? createdAt;
+
   /// Timestamp indicating when the broadcast is scheduled to be sent.
   final String? scheduledAt;
+
   /// Timestamp indicating when the broadcast was sent.
   final String? sentAt;
+
   /// The topic ID that the broadcast is scoped to.
   final String? topicId;
 
@@ -57,50 +65,70 @@ class ListBroadcastsResponseSuccessDataItem implements SdkJsonModel {
     Object? scheduledAt = sdkOmittedValue,
     Object? sentAt = sdkOmittedValue,
     Object? topicId = sdkOmittedValue,
-  }) => ListBroadcastsResponseSuccessDataItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    audienceId: identical(audienceId, sdkOmittedValue) ? this.audienceId : audienceId as String?,
-    segmentId: identical(segmentId, sdkOmittedValue) ? this.segmentId : segmentId as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    scheduledAt: identical(scheduledAt, sdkOmittedValue) ? this.scheduledAt : scheduledAt as String?,
-    sentAt: identical(sentAt, sdkOmittedValue) ? this.sentAt : sentAt as String?,
-    topicId: identical(topicId, sdkOmittedValue) ? this.topicId : topicId as String?,
-  );
+  }) =>
+      ListBroadcastsResponseSuccessDataItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        audienceId: identical(audienceId, sdkOmittedValue)
+            ? this.audienceId
+            : audienceId as String?,
+        segmentId: identical(segmentId, sdkOmittedValue)
+            ? this.segmentId
+            : segmentId as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        scheduledAt: identical(scheduledAt, sdkOmittedValue)
+            ? this.scheduledAt
+            : scheduledAt as String?,
+        sentAt: identical(sentAt, sdkOmittedValue)
+            ? this.sentAt
+            : sentAt as String?,
+        topicId: identical(topicId, sdkOmittedValue)
+            ? this.topicId
+            : topicId as String?,
+      );
 
-  factory ListBroadcastsResponseSuccessDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListBroadcastsResponseSuccessDataItem(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    audienceId: json['audience_id'] as String?,
-    segmentId: json['segment_id'] as String?,
-    status: json['status'] as String?,
-    createdAt: json['created_at'] as String?,
-    scheduledAt: json['scheduled_at'] as String?,
-    sentAt: json['sent_at'] as String?,
-    topicId: json['topic_id'] as String?,
-  ), json);
+  factory ListBroadcastsResponseSuccessDataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListBroadcastsResponseSuccessDataItem(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            audienceId: json['audience_id'] as String?,
+            segmentId: json['segment_id'] as String?,
+            status: json['status'] as String?,
+            createdAt: json['created_at'] as String?,
+            scheduledAt: json['scheduled_at'] as String?,
+            sentAt: json['sent_at'] as String?,
+            topicId: json['topic_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (audienceId case final value?) 'audience_id': value,
-    if (segmentId case final value?) 'segment_id': value,
-    if (status case final value?) 'status': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (scheduledAt case final value?) 'scheduled_at': value,
-    if (sentAt case final value?) 'sent_at': value,
-    if (topicId case final value?) 'topic_id': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (audienceId case final value?) 'audience_id': value,
+        if (segmentId case final value?) 'segment_id': value,
+        if (status case final value?) 'status': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (scheduledAt case final value?) 'scheduled_at': value,
+        if (sentAt case final value?) 'sent_at': value,
+        if (topicId case final value?) 'topic_id': value,
+      };
 }
 
 class ListBroadcastsResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
+
   /// Array containing broadcast information.
   final List<ListBroadcastsResponseSuccessDataItem>? data;
 
@@ -116,25 +144,36 @@ class ListBroadcastsResponseSuccess implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListBroadcastsResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ListBroadcastsResponseSuccessDataItem>?,
-  );
+  }) =>
+      ListBroadcastsResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ListBroadcastsResponseSuccessDataItem>?,
+      );
 
   factory ListBroadcastsResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListBroadcastsResponseSuccess(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map(
-      (e) => ListBroadcastsResponseSuccessDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ListBroadcastsResponseSuccess(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map((e) => ListBroadcastsResponseSuccessDataItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

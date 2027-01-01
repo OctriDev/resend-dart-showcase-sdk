@@ -9,26 +9,32 @@ class CreateContactOptionsSegmentsItem implements SdkJsonModel {
 
   const CreateContactOptionsSegmentsItem({this.id});
 
-  CreateContactOptionsSegmentsItem Function({String? id}) get copyWith => _copyWith;
+  CreateContactOptionsSegmentsItem Function({String? id}) get copyWith =>
+      _copyWith;
 
-  CreateContactOptionsSegmentsItem _copyWith({Object? id = sdkOmittedValue}) => CreateContactOptionsSegmentsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  CreateContactOptionsSegmentsItem _copyWith({Object? id = sdkOmittedValue}) =>
+      CreateContactOptionsSegmentsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory CreateContactOptionsSegmentsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateContactOptionsSegmentsItem(
-    id: json['id'] as String?,
-  ), json);
+  factory CreateContactOptionsSegmentsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateContactOptionsSegmentsItem(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 class CreateContactOptionsTopicsItem implements SdkJsonModel {
   /// The topic ID.
   final String? id;
+
   /// The subscription status for this topic.
   final CreateContactOptionsTopicsItemSubscription? subscription;
 
@@ -42,44 +48,57 @@ class CreateContactOptionsTopicsItem implements SdkJsonModel {
   CreateContactOptionsTopicsItem _copyWith({
     Object? id = sdkOmittedValue,
     Object? subscription = sdkOmittedValue,
-  }) => CreateContactOptionsTopicsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    subscription: identical(
-      subscription,
-      sdkOmittedValue,
-    ) ? this.subscription : subscription as CreateContactOptionsTopicsItemSubscription?,
-  );
+  }) =>
+      CreateContactOptionsTopicsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        subscription: identical(
+          subscription,
+          sdkOmittedValue,
+        )
+            ? this.subscription
+            : subscription as CreateContactOptionsTopicsItemSubscription?,
+      );
 
   factory CreateContactOptionsTopicsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateContactOptionsTopicsItem(
-    id: json['id'] as String?,
-    subscription: json['subscription'] != null
-      ? CreateContactOptionsTopicsItemSubscription.fromJson(json['subscription'] as String)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          CreateContactOptionsTopicsItem(
+            id: json['id'] as String?,
+            subscription: json['subscription'] != null
+                ? CreateContactOptionsTopicsItemSubscription.fromJson(
+                    json['subscription'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (subscription case final value?) 'subscription': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (subscription case final value?) 'subscription': value.toJson(),
+      };
 }
 
 class CreateContactOptions implements SdkJsonModel {
   /// Email address of the contact.
   final String email;
+
   /// First name of the contact.
   final String? firstName;
+
   /// Last name of the contact.
   final String? lastName;
+
   /// The Contact's global subscription status. If set to true, the contact will be unsubscribed from all Broadcasts.
   final bool? unsubscribed;
+
   /// A map of custom property keys and values to create.
   final Map<String, dynamic>? properties;
+
   /// Array of segment IDs to add the contact to.
   final List<CreateContactOptionsSegmentsItem>? segments;
+
   /// Array of topic subscriptions for the contact.
   final List<CreateContactOptionsTopicsItem>? topics;
+
   /// Unique identifier of the audience to which the contact belongs.
   final String? audienceId;
 
@@ -114,75 +133,106 @@ class CreateContactOptions implements SdkJsonModel {
     Object? segments = sdkOmittedValue,
     Object? topics = sdkOmittedValue,
     Object? audienceId = sdkOmittedValue,
-  }) => CreateContactOptions(
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    firstName: identical(firstName, sdkOmittedValue) ? this.firstName : firstName as String?,
-    lastName: identical(lastName, sdkOmittedValue) ? this.lastName : lastName as String?,
-    unsubscribed: identical(unsubscribed, sdkOmittedValue) ? this.unsubscribed : unsubscribed as bool?,
-    properties: identical(properties, sdkOmittedValue) ? this.properties : properties as Map<String, dynamic>?,
-    segments: identical(
-      segments,
-      sdkOmittedValue,
-    ) ? this.segments : segments as List<CreateContactOptionsSegmentsItem>?,
-    topics: identical(topics, sdkOmittedValue) ? this.topics : topics as List<CreateContactOptionsTopicsItem>?,
-    audienceId: identical(audienceId, sdkOmittedValue) ? this.audienceId : audienceId as String?,
-  );
+  }) =>
+      CreateContactOptions(
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        firstName: identical(firstName, sdkOmittedValue)
+            ? this.firstName
+            : firstName as String?,
+        lastName: identical(lastName, sdkOmittedValue)
+            ? this.lastName
+            : lastName as String?,
+        unsubscribed: identical(unsubscribed, sdkOmittedValue)
+            ? this.unsubscribed
+            : unsubscribed as bool?,
+        properties: identical(properties, sdkOmittedValue)
+            ? this.properties
+            : properties as Map<String, dynamic>?,
+        segments: identical(
+          segments,
+          sdkOmittedValue,
+        )
+            ? this.segments
+            : segments as List<CreateContactOptionsSegmentsItem>?,
+        topics: identical(topics, sdkOmittedValue)
+            ? this.topics
+            : topics as List<CreateContactOptionsTopicsItem>?,
+        audienceId: identical(audienceId, sdkOmittedValue)
+            ? this.audienceId
+            : audienceId as String?,
+      );
 
-  factory CreateContactOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateContactOptions(
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    firstName: json['first_name'] as String?,
-    lastName: json['last_name'] as String?,
-    unsubscribed: json['unsubscribed'] as bool?,
-    properties: json['properties'] == null ? null : json['properties'] as Map<String, dynamic>,
-    segments: (json['segments'] as List?)?.map(
-      (e) => CreateContactOptionsSegmentsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    topics: (json['topics'] as List?)?.map(
-      (e) => CreateContactOptionsTopicsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    audienceId: json['audience_id'] as String?,
-  ), json);
+  factory CreateContactOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateContactOptions(
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+            firstName: json['first_name'] as String?,
+            lastName: json['last_name'] as String?,
+            unsubscribed: json['unsubscribed'] as bool?,
+            properties: json['properties'] == null
+                ? null
+                : json['properties'] as Map<String, dynamic>,
+            segments: (json['segments'] as List?)
+                ?.map((e) => CreateContactOptionsSegmentsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            topics: (json['topics'] as List?)
+                ?.map((e) => CreateContactOptionsTopicsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            audienceId: json['audience_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'email': email,
-    if (firstName case final value?) 'first_name': value,
-    if (lastName case final value?) 'last_name': value,
-    if (unsubscribed case final value?) 'unsubscribed': value,
-    if (properties case final value?) 'properties': value,
-    if (segments case final value?) 'segments': value.map((item) => item.toJson()).toList(),
-    if (topics case final value?) 'topics': value.map((item) => item.toJson()).toList(),
-    if (audienceId case final value?) 'audience_id': value,
-  };
+        'email': email,
+        if (firstName case final value?) 'first_name': value,
+        if (lastName case final value?) 'last_name': value,
+        if (unsubscribed case final value?) 'unsubscribed': value,
+        if (properties case final value?) 'properties': value,
+        if (segments case final value?)
+          'segments': value.map((item) => item.toJson()).toList(),
+        if (topics case final value?)
+          'topics': value.map((item) => item.toJson()).toList(),
+        if (audienceId case final value?) 'audience_id': value,
+      };
 }
 
 class CreateContactResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Unique identifier for the created contact.
   final String? id;
 
   const CreateContactResponseSuccess({this.object, this.id});
 
-  CreateContactResponseSuccess Function({String? object, String? id}) get copyWith => _copyWith;
+  CreateContactResponseSuccess Function({String? object, String? id})
+      get copyWith => _copyWith;
 
   CreateContactResponseSuccess _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => CreateContactResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  }) =>
+      CreateContactResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
   factory CreateContactResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateContactResponseSuccess(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          CreateContactResponseSuccess(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+      };
 }

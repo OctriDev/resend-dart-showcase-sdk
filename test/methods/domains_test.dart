@@ -3,7 +3,8 @@
 
 import 'package:octridev_resend/octridev_resend.dart';
 import 'package:octridev_resend/methods/domains.dart' as domains_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -19,7 +20,8 @@ void main() {
         openTracking: false,
         clickTracking: false,
         tls: CreateDomainRequestTls.fromJson('opportunistic'),
-        capabilities: DomainCapabilities.fromJson({'sending': 'enabled', 'receiving': 'enabled'}),
+        capabilities: DomainCapabilities.fromJson(
+            {'sending': 'enabled', 'receiving': 'enabled'}),
         trackingSubdomain: 'tracking_subdomain',
       );
       example.expectAnswer(actual);
@@ -41,25 +43,29 @@ void main() {
 
     test('domainsGet', () async {
       final example = MethodExample('domainsGet');
-      final actual = await domains_methods.domainsGet(config, domainId: 'domain-1');
+      final actual =
+          await domains_methods.domainsGet(config, domainId: 'domain-1');
       example.expectAnswer(actual);
     });
 
     test('domainsGetClaim', () async {
       final example = MethodExample('domainsGetClaim');
-      final actual = await domains_methods.domainsGetClaim(config, domainId: 'domain-1');
+      final actual =
+          await domains_methods.domainsGetClaim(config, domainId: 'domain-1');
       example.expectAnswer(actual);
     });
 
     test('domainsList', () async {
       final example = MethodExample('domainsList');
-      final actual = await domains_methods.domainsList(config, limit: 1, after: 'after', before: 'before');
+      final actual = await domains_methods.domainsList(config,
+          limit: 1, after: 'after', before: 'before');
       example.expectAnswer(actual);
     });
 
     test('domainsRemove', () async {
       final example = MethodExample('domainsRemove');
-      final actual = await domains_methods.domainsRemove(config, domainId: 'domain-1');
+      final actual =
+          await domains_methods.domainsRemove(config, domainId: 'domain-1');
       example.expectAnswer(actual);
     });
 
@@ -71,7 +77,8 @@ void main() {
         openTracking: false,
         clickTracking: false,
         tls: UpdateDomainOptionsTls.fromJson('opportunistic'),
-        capabilities: DomainCapabilities.fromJson({'sending': 'enabled', 'receiving': 'enabled'}),
+        capabilities: DomainCapabilities.fromJson(
+            {'sending': 'enabled', 'receiving': 'enabled'}),
         trackingSubdomain: 'tracking_subdomain',
       );
       example.expectAnswer(actual);
@@ -79,13 +86,15 @@ void main() {
 
     test('domainsVerify', () async {
       final example = MethodExample('domainsVerify');
-      final actual = await domains_methods.domainsVerify(config, domainId: 'domain-1');
+      final actual =
+          await domains_methods.domainsVerify(config, domainId: 'domain-1');
       example.expectAnswer(actual);
     });
 
     test('domainsVerifyClaim', () async {
       final example = MethodExample('domainsVerifyClaim');
-      final actual = await domains_methods.domainsVerifyClaim(config, domainId: 'domain-1');
+      final actual = await domains_methods.domainsVerifyClaim(config,
+          domainId: 'domain-1');
       example.expectAnswer(actual);
     });
   });

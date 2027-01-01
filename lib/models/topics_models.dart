@@ -6,15 +6,22 @@ part of 'topics.dart';
 class CreateTopicOptions implements SdkJsonModel {
   /// The name of the topic. Max 50 characters.
   final String name;
+
   /// The default subscription status for the topic. Cannot be changed after creation.
   final CreateTopicOptionsDefaultSubscription defaultSubscription;
+
   /// A description of the topic. Max 200 characters.
   final String? description;
+
   /// The visibility of the topic. Public topics are visible to all contacts on the unsubscribe page. Private topics are
   /// only visible to opted-in contacts.
   final CreateTopicOptionsVisibility? visibility;
 
-  const CreateTopicOptions({required this.name, required this.defaultSubscription, this.description, this.visibility});
+  const CreateTopicOptions(
+      {required this.name,
+      required this.defaultSubscription,
+      this.description,
+      this.visibility});
 
   CreateTopicOptions Function({
     String name,
@@ -28,80 +35,109 @@ class CreateTopicOptions implements SdkJsonModel {
     Object? defaultSubscription = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
-  }) => CreateTopicOptions(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    defaultSubscription: identical(
-      defaultSubscription,
-      sdkOmittedValue,
-    ) ? this.defaultSubscription : defaultSubscription as CreateTopicOptionsDefaultSubscription,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    visibility: identical(visibility, sdkOmittedValue) ? this.visibility : visibility as CreateTopicOptionsVisibility?,
-  );
+  }) =>
+      CreateTopicOptions(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        defaultSubscription: identical(
+          defaultSubscription,
+          sdkOmittedValue,
+        )
+            ? this.defaultSubscription
+            : defaultSubscription as CreateTopicOptionsDefaultSubscription,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        visibility: identical(visibility, sdkOmittedValue)
+            ? this.visibility
+            : visibility as CreateTopicOptionsVisibility?,
+      );
 
-  factory CreateTopicOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateTopicOptions(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    defaultSubscription: sdkRequired<CreateTopicOptionsDefaultSubscription>(
-      json['default_subscription'] != null
-        ? CreateTopicOptionsDefaultSubscription.fromJson(json['default_subscription'] as String)
-        : null,
-      'default_subscription',
-    ),
-    description: json['description'] as String?,
-    visibility: json['visibility'] != null ? CreateTopicOptionsVisibility.fromJson(json['visibility'] as String) : null,
-  ), json);
+  factory CreateTopicOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTopicOptions(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            defaultSubscription:
+                sdkRequired<CreateTopicOptionsDefaultSubscription>(
+              json['default_subscription'] != null
+                  ? CreateTopicOptionsDefaultSubscription.fromJson(
+                      json['default_subscription'] as String)
+                  : null,
+              'default_subscription',
+            ),
+            description: json['description'] as String?,
+            visibility: json['visibility'] != null
+                ? CreateTopicOptionsVisibility.fromJson(
+                    json['visibility'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'default_subscription': defaultSubscription.toJson(),
-    if (description case final value?) 'description': value,
-    if (visibility case final value?) 'visibility': value.toJson(),
-  };
+        'name': name,
+        'default_subscription': defaultSubscription.toJson(),
+        if (description case final value?) 'description': value,
+        if (visibility case final value?) 'visibility': value.toJson(),
+      };
 }
 
 class CreateTopicResponseSuccess implements SdkJsonModel {
   /// The ID of the topic.
   final String? id;
+
   /// The object type of the response.
   final String? object;
 
   const CreateTopicResponseSuccess({this.id, this.object});
 
-  CreateTopicResponseSuccess Function({String? id, String? object}) get copyWith => _copyWith;
+  CreateTopicResponseSuccess Function({String? id, String? object})
+      get copyWith => _copyWith;
 
   CreateTopicResponseSuccess _copyWith({
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
-  }) => CreateTopicResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-  );
+  }) =>
+      CreateTopicResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+      );
 
-  factory CreateTopicResponseSuccess.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateTopicResponseSuccess(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-  ), json);
+  factory CreateTopicResponseSuccess.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTopicResponseSuccess(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+      };
 }
 
 class GetTopicResponseSuccess implements SdkJsonModel {
   /// The ID of the topic.
   final String? id;
+
   /// The object type.
   final String? object;
+
   /// The name of the topic.
   final String? name;
+
   /// A description of the topic.
   final String? description;
+
   /// The default subscription status for the topic.
   final GetTopicResponseSuccessDefaultSubscription? defaultSubscription;
+
   /// The visibility of the topic.
   final GetTopicResponseSuccessVisibility? visibility;
+
   /// Timestamp indicating when the topic was created.
   final String? createdAt;
 
@@ -133,59 +169,83 @@ class GetTopicResponseSuccess implements SdkJsonModel {
     Object? defaultSubscription = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => GetTopicResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    defaultSubscription: identical(
-      defaultSubscription,
-      sdkOmittedValue,
-    ) ? this.defaultSubscription : defaultSubscription as GetTopicResponseSuccessDefaultSubscription?,
-    visibility: identical(
-      visibility,
-      sdkOmittedValue,
-    ) ? this.visibility : visibility as GetTopicResponseSuccessVisibility?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      GetTopicResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        defaultSubscription: identical(
+          defaultSubscription,
+          sdkOmittedValue,
+        )
+            ? this.defaultSubscription
+            : defaultSubscription
+                as GetTopicResponseSuccessDefaultSubscription?,
+        visibility: identical(
+          visibility,
+          sdkOmittedValue,
+        )
+            ? this.visibility
+            : visibility as GetTopicResponseSuccessVisibility?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory GetTopicResponseSuccess.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetTopicResponseSuccess(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    defaultSubscription: json['default_subscription'] != null
-      ? GetTopicResponseSuccessDefaultSubscription.fromJson(json['default_subscription'] as String)
-      : null,
-    visibility: json['visibility'] != null
-      ? GetTopicResponseSuccessVisibility.fromJson(json['visibility'] as String)
-      : null,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory GetTopicResponseSuccess.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetTopicResponseSuccess(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            defaultSubscription: json['default_subscription'] != null
+                ? GetTopicResponseSuccessDefaultSubscription.fromJson(
+                    json['default_subscription'] as String)
+                : null,
+            visibility: json['visibility'] != null
+                ? GetTopicResponseSuccessVisibility.fromJson(
+                    json['visibility'] as String)
+                : null,
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (defaultSubscription case final value?) 'default_subscription': value.toJson(),
-    if (visibility case final value?) 'visibility': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (defaultSubscription case final value?)
+          'default_subscription': value.toJson(),
+        if (visibility case final value?) 'visibility': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 class ListTopicsResponseSuccessDataItem implements SdkJsonModel {
   /// Unique identifier for the topic.
   final String? id;
+
   /// Name of the topic.
   final String? name;
+
   /// A description of the topic.
   final String? description;
+
   /// The default subscription status for the topic.
-  final ListTopicsResponseSuccessDataItemDefaultSubscription? defaultSubscription;
+  final ListTopicsResponseSuccessDataItemDefaultSubscription?
+      defaultSubscription;
+
   /// The visibility of the topic.
   final ListTopicsResponseSuccessDataItemVisibility? visibility;
+
   /// Timestamp indicating when the topic was created.
   final String? createdAt;
 
@@ -214,51 +274,69 @@ class ListTopicsResponseSuccessDataItem implements SdkJsonModel {
     Object? defaultSubscription = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => ListTopicsResponseSuccessDataItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    defaultSubscription: identical(
-      defaultSubscription,
-      sdkOmittedValue,
-    ) ? this.defaultSubscription : defaultSubscription as ListTopicsResponseSuccessDataItemDefaultSubscription?,
-    visibility: identical(
-      visibility,
-      sdkOmittedValue,
-    ) ? this.visibility : visibility as ListTopicsResponseSuccessDataItemVisibility?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      ListTopicsResponseSuccessDataItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        defaultSubscription: identical(
+          defaultSubscription,
+          sdkOmittedValue,
+        )
+            ? this.defaultSubscription
+            : defaultSubscription
+                as ListTopicsResponseSuccessDataItemDefaultSubscription?,
+        visibility: identical(
+          visibility,
+          sdkOmittedValue,
+        )
+            ? this.visibility
+            : visibility as ListTopicsResponseSuccessDataItemVisibility?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory ListTopicsResponseSuccessDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListTopicsResponseSuccessDataItem(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    defaultSubscription: json['default_subscription'] != null
-      ? ListTopicsResponseSuccessDataItemDefaultSubscription.fromJson(json['default_subscription'] as String)
-      : null,
-    visibility: json['visibility'] != null
-      ? ListTopicsResponseSuccessDataItemVisibility.fromJson(json['visibility'] as String)
-      : null,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory ListTopicsResponseSuccessDataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListTopicsResponseSuccessDataItem(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            defaultSubscription: json['default_subscription'] != null
+                ? ListTopicsResponseSuccessDataItemDefaultSubscription.fromJson(
+                    json['default_subscription'] as String)
+                : null,
+            visibility: json['visibility'] != null
+                ? ListTopicsResponseSuccessDataItemVisibility.fromJson(
+                    json['visibility'] as String)
+                : null,
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (defaultSubscription case final value?) 'default_subscription': value.toJson(),
-    if (visibility case final value?) 'visibility': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (defaultSubscription case final value?)
+          'default_subscription': value.toJson(),
+        if (visibility case final value?) 'visibility': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 class ListTopicsResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
+
   /// Array containing topic information.
   final List<ListTopicsResponseSuccessDataItem>? data;
 
@@ -274,69 +352,94 @@ class ListTopicsResponseSuccess implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListTopicsResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ListTopicsResponseSuccessDataItem>?,
-  );
+  }) =>
+      ListTopicsResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ListTopicsResponseSuccessDataItem>?,
+      );
 
-  factory ListTopicsResponseSuccess.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListTopicsResponseSuccess(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map(
-      (e) => ListTopicsResponseSuccessDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListTopicsResponseSuccess.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListTopicsResponseSuccess(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map((e) => ListTopicsResponseSuccessDataItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class RemoveTopicResponseSuccess implements SdkJsonModel {
   /// The ID of the topic.
   final String? id;
+
   /// The object type.
   final String? object;
+
   /// Indicates whether the topic was successfully deleted.
   final bool? deleted;
 
   const RemoveTopicResponseSuccess({this.id, this.object, this.deleted});
 
-  RemoveTopicResponseSuccess Function({String? id, String? object, bool? deleted}) get copyWith => _copyWith;
+  RemoveTopicResponseSuccess Function(
+      {String? id, String? object, bool? deleted}) get copyWith => _copyWith;
 
   RemoveTopicResponseSuccess _copyWith({
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => RemoveTopicResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-  );
+  }) =>
+      RemoveTopicResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+      );
 
-  factory RemoveTopicResponseSuccess.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RemoveTopicResponseSuccess(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-    deleted: json['deleted'] as bool?,
-  ), json);
+  factory RemoveTopicResponseSuccess.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RemoveTopicResponseSuccess(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+            deleted: json['deleted'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-    if (deleted case final value?) 'deleted': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+        if (deleted case final value?) 'deleted': value,
+      };
 }
 
 class UpdateTopicOptions implements SdkJsonModel {
   /// The name of the topic. Max 50 characters.
   final String? name;
+
   /// A description of the topic. Max 200 characters.
   final String? description;
+
   /// The visibility of the topic.
   final UpdateTopicOptionsVisibility? visibility;
 
@@ -352,52 +455,71 @@ class UpdateTopicOptions implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
-  }) => UpdateTopicOptions(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    visibility: identical(visibility, sdkOmittedValue) ? this.visibility : visibility as UpdateTopicOptionsVisibility?,
-  );
+  }) =>
+      UpdateTopicOptions(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        visibility: identical(visibility, sdkOmittedValue)
+            ? this.visibility
+            : visibility as UpdateTopicOptionsVisibility?,
+      );
 
-  factory UpdateTopicOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateTopicOptions(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    visibility: json['visibility'] != null ? UpdateTopicOptionsVisibility.fromJson(json['visibility'] as String) : null,
-  ), json);
+  factory UpdateTopicOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateTopicOptions(
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            visibility: json['visibility'] != null
+                ? UpdateTopicOptionsVisibility.fromJson(
+                    json['visibility'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (visibility case final value?) 'visibility': value.toJson(),
-  };
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (visibility case final value?) 'visibility': value.toJson(),
+      };
 }
 
 class UpdateTopicResponseSuccess implements SdkJsonModel {
   /// The ID of the topic.
   final String? id;
+
   /// The object type.
   final String? object;
 
   const UpdateTopicResponseSuccess({this.id, this.object});
 
-  UpdateTopicResponseSuccess Function({String? id, String? object}) get copyWith => _copyWith;
+  UpdateTopicResponseSuccess Function({String? id, String? object})
+      get copyWith => _copyWith;
 
   UpdateTopicResponseSuccess _copyWith({
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
-  }) => UpdateTopicResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-  );
+  }) =>
+      UpdateTopicResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+      );
 
-  factory UpdateTopicResponseSuccess.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateTopicResponseSuccess(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-  ), json);
+  factory UpdateTopicResponseSuccess.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateTopicResponseSuccess(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+      };
 }

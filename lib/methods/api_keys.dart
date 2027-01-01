@@ -30,7 +30,8 @@ Future<CreateApiKeyResponse> apiKeysCreate(ClientConfig config,
             'domain_id': SdkUtils.optional(domainId)
           },
           operationId: 'apiKeysCreate',
-          fromJsonRaw: (value) => CreateApiKeyResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateApiKeyResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -54,7 +55,8 @@ Future<ListApiKeysResponse> apiKeysList(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'apiKeysList',
-          fromJsonRaw: (value) => ListApiKeysResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListApiKeysResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -73,7 +75,8 @@ Future<UpdateApiKeyResponse> apiKeysUpdate(ClientConfig config,
           config: config,
           body: {'name': name},
           operationId: 'apiKeysUpdate',
-          fromJsonRaw: (value) => UpdateApiKeyResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UpdateApiKeyResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -88,7 +91,8 @@ Future<DeleteApiKeyResponse> apiKeysRemove(ClientConfig config,
           'DELETE', '/api-keys/${SdkUtils.pathSegment('api_key_id', apiKeyId)}',
           config: config,
           operationId: 'apiKeysRemove',
-          fromJsonRaw: (value) => DeleteApiKeyResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeleteApiKeyResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

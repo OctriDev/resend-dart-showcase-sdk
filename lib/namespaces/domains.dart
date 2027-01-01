@@ -6,6 +6,7 @@ part of '../resend.dart';
 class DomainsNamespace {
   final ClientConfig _config;
   DomainsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a domain for sending or receiving email. Supply `name` and configure the sending region, tracking options,
   /// TLS mode, and capabilities as needed; at least one domain capability must be enabled.
   Future<CreateDomainResponse> create(
@@ -52,7 +53,8 @@ class DomainsNamespace {
   /// capabilities, and DNS records.
   Future<Domain> get(
       {required String domainId, RequestOptions? requestOptions}) async {
-    return domains_methods.domainsGet(_config, domainId: domainId, requestOptions: requestOptions);
+    return domains_methods.domainsGet(_config,
+        domainId: domainId, requestOptions: requestOptions);
   }
 
   /// Updates the configuration of an existing domain. Supply only the settings you want to change, such as tracking
@@ -81,7 +83,8 @@ class DomainsNamespace {
   /// deletion succeeded.
   Future<DeleteDomainResponse> remove(
       {required String domainId, RequestOptions? requestOptions}) async {
-    return domains_methods.domainsRemove(_config, domainId: domainId, requestOptions: requestOptions);
+    return domains_methods.domainsRemove(_config,
+        domainId: domainId, requestOptions: requestOptions);
   }
 
   /// Triggers verification of a domain's DNS records, including DKIM, SPF, and the tracking CNAME when a tracking
@@ -92,7 +95,8 @@ class DomainsNamespace {
   /// subdomain is configured).
   Future<VerifyDomainResponse> verify(
       {required String domainId, RequestOptions? requestOptions}) async {
-    return domains_methods.domainsVerify(_config, domainId: domainId, requestOptions: requestOptions);
+    return domains_methods.domainsVerify(_config,
+        domainId: domainId, requestOptions: requestOptions);
   }
 
   /// Start a claim for a domain that another Resend account has already verified. The domain is recreated under your
@@ -124,7 +128,8 @@ class DomainsNamespace {
   /// Retrieve the latest claim for the placeholder domain created by the claim.
   Future<DomainClaim> getClaim(
       {required String domainId, RequestOptions? requestOptions}) async {
-    return domains_methods.domainsGetClaim(_config, domainId: domainId, requestOptions: requestOptions);
+    return domains_methods.domainsGetClaim(_config,
+        domainId: domainId, requestOptions: requestOptions);
   }
 
   /// Triggers asynchronous DNS verification and ownership transfer for a domain claim. The claim remains `pending`
@@ -136,7 +141,7 @@ class DomainsNamespace {
   /// records that must be added to DNS and verified via the standard domain verify endpoint.
   Future<DomainClaim> verifyClaim(
       {required String domainId, RequestOptions? requestOptions}) async {
-    return domains_methods.domainsVerifyClaim(_config, domainId: domainId, requestOptions: requestOptions);
+    return domains_methods.domainsVerifyClaim(_config,
+        domainId: domainId, requestOptions: requestOptions);
   }
-
 }

@@ -6,6 +6,7 @@ part of '../resend.dart';
 class SegmentsNamespace {
   final ClientConfig _config;
   SegmentsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a segment. Provide a `name` and optionally specify the audience and filter conditions for the segment.
   Future<CreateSegmentResponseSuccess> create(
       {required String name,
@@ -40,7 +41,8 @@ class SegmentsNamespace {
   /// Retrieves a segment by its identifier. Use the segment ID to look up a specific segment and its filter conditions.
   Future<GetSegmentResponseSuccess> get(
       {required String id, RequestOptions? requestOptions}) async {
-    return segments_methods.segmentsGet(_config, id: id, requestOptions: requestOptions);
+    return segments_methods.segmentsGet(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Updates the name of an existing segment. Supply `name` in the request body to set the segment's name.
@@ -48,13 +50,15 @@ class SegmentsNamespace {
       {required String id,
       required String name,
       RequestOptions? requestOptions}) async {
-    return segments_methods.segmentsUpdate(_config, id: id, name: name, requestOptions: requestOptions);
+    return segments_methods.segmentsUpdate(_config,
+        id: id, name: name, requestOptions: requestOptions);
   }
 
   /// Deletes an existing segment. Use the segment ID to select the segment to remove.
   Future<RemoveSegmentResponseSuccess> remove(
       {required String id, RequestOptions? requestOptions}) async {
-    return segments_methods.segmentsRemove(_config, id: id, requestOptions: requestOptions);
+    return segments_methods.segmentsRemove(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Lists the contacts in a segment. Use `after` or `before` to navigate results with cursors, and `limit` to control
@@ -74,5 +78,4 @@ class SegmentsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -25,7 +25,8 @@ Future<CreateSegmentResponseSuccess> segmentsCreate(ClientConfig config,
             'filter': SdkUtils.optional(filter)
           },
           operationId: 'segmentsCreate',
-          fromJsonRaw: (value) => CreateSegmentResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CreateSegmentResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -49,7 +50,8 @@ Future<ListSegmentsResponseSuccess> segmentsList(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'segmentsList',
-          fromJsonRaw: (value) => ListSegmentsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListSegmentsResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -63,7 +65,8 @@ Future<GetSegmentResponseSuccess> segmentsGet(ClientConfig config,
           'GET', '/segments/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'segmentsGet',
-          fromJsonRaw: (value) => GetSegmentResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetSegmentResponseSuccess.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -81,7 +84,8 @@ Future<UpdateSegmentResponseSuccess> segmentsUpdate(ClientConfig config,
           config: config,
           body: {'name': name},
           operationId: 'segmentsUpdate',
-          fromJsonRaw: (value) => UpdateSegmentResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => UpdateSegmentResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -95,7 +99,8 @@ Future<RemoveSegmentResponseSuccess> segmentsRemove(ClientConfig config,
           'DELETE', '/segments/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'segmentsRemove',
-          fromJsonRaw: (value) => RemoveSegmentResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RemoveSegmentResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -123,7 +128,8 @@ Future<ListContactsResponseSuccess> segmentsListContacts(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'segmentsListContacts',
-          fromJsonRaw: (value) => ListContactsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListContactsResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

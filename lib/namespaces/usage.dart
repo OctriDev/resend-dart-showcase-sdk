@@ -6,13 +6,12 @@ part of '../resend.dart';
 class UsageNamespace {
   final ClientConfig _config;
   UsageNamespace(ClientConfig config) : _config = config;
+
   /// Retrieves current account usage and plan limits. Use the response to review consumption and limits across email,
   /// contacts, segments, broadcasts, AI credits, automation runs, domains, and rate limits.
   ///
   /// Retrieve your account's current usage and plan limits.
-  Future<GetUsageResponseSuccess> get(
-      {RequestOptions? requestOptions}) async {
+  Future<GetUsageResponseSuccess> get({RequestOptions? requestOptions}) async {
     return usage_methods.usageGet(_config, requestOptions: requestOptions);
   }
-
 }

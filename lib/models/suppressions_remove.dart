@@ -6,36 +6,47 @@ part of 'suppressions.dart';
 class RemoveSuppressionResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Unique identifier for the removed suppression.
   final String? id;
+
   /// Indicates whether the suppression was successfully deleted.
   final bool? deleted;
 
   const RemoveSuppressionResponseSuccess({this.object, this.id, this.deleted});
 
-  RemoveSuppressionResponseSuccess Function({String? object, String? id, bool? deleted}) get copyWith => _copyWith;
+  RemoveSuppressionResponseSuccess Function(
+      {String? object, String? id, bool? deleted}) get copyWith => _copyWith;
 
   RemoveSuppressionResponseSuccess _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => RemoveSuppressionResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-  );
+  }) =>
+      RemoveSuppressionResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+      );
 
-  factory RemoveSuppressionResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RemoveSuppressionResponseSuccess(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-    deleted: json['deleted'] as bool?,
-  ), json);
+  factory RemoveSuppressionResponseSuccess.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RemoveSuppressionResponseSuccess(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+            deleted: json['deleted'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-    if (deleted case final value?) 'deleted': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+        if (deleted case final value?) 'deleted': value,
+      };
 }

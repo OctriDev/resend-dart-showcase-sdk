@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_resend/octridev_resend.dart';
-import 'package:octridev_resend/methods/suppressions.dart' as suppressions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_resend/methods/suppressions.dart'
+    as suppressions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,13 +13,15 @@ void main() {
   groupMethodTests('suppressions', (config) {
     test('suppressionsAdd', () async {
       final example = MethodExample('suppressionsAdd');
-      final actual = await suppressions_methods.suppressionsAdd(config, email: 'steve.wozniak@gmail.com');
+      final actual = await suppressions_methods.suppressionsAdd(config,
+          email: 'steve.wozniak@gmail.com');
       example.expectAnswer(actual);
     });
 
     test('suppressionsBatchAdd', () async {
       final example = MethodExample('suppressionsBatchAdd');
-      final actual = await suppressions_methods.suppressionsBatchAdd(config, emails: ['steve.wozniak@gmail.com']);
+      final actual = await suppressions_methods
+          .suppressionsBatchAdd(config, emails: ['steve.wozniak@gmail.com']);
       example.expectAnswer(actual);
     });
 
@@ -33,7 +37,8 @@ void main() {
 
     test('suppressionsGet', () async {
       final example = MethodExample('suppressionsGet');
-      final actual = await suppressions_methods.suppressionsGet(config, suppression: 'suppression');
+      final actual = await suppressions_methods.suppressionsGet(config,
+          suppression: 'suppression');
       example.expectAnswer(actual);
     });
 
@@ -51,7 +56,8 @@ void main() {
 
     test('suppressionsRemove', () async {
       final example = MethodExample('suppressionsRemove');
-      final actual = await suppressions_methods.suppressionsRemove(config, suppression: 'suppression');
+      final actual = await suppressions_methods.suppressionsRemove(config,
+          suppression: 'suppression');
       example.expectAnswer(actual);
     });
   });

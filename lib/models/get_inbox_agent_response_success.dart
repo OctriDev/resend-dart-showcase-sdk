@@ -6,10 +6,13 @@ part of 'get_inbox.dart';
 class GetInboxAgentResponseSuccess implements SdkJsonModel {
   /// The object type. Always `inbox_agent`.
   final String object;
+
   /// Instructions the agent follows when it handles the threads of the inbox. Null when no instructions are set.
   final String? instructions;
+
   /// The tone the agent writes in. Null when no tone is set.
   final InboxAgentTone? tone;
+
   /// The actions the agent can take. Empty when no actions are enabled.
   final List<InboxAgentEnabledActionsItem> enabledActions;
 
@@ -32,32 +35,47 @@ class GetInboxAgentResponseSuccess implements SdkJsonModel {
     Object? instructions = sdkOmittedValue,
     Object? tone = sdkOmittedValue,
     Object? enabledActions = sdkOmittedValue,
-  }) => GetInboxAgentResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    tone: identical(tone, sdkOmittedValue) ? this.tone : tone as InboxAgentTone?,
-    enabledActions: identical(
-      enabledActions,
-      sdkOmittedValue,
-    ) ? this.enabledActions : enabledActions as List<InboxAgentEnabledActionsItem>,
-  );
+  }) =>
+      GetInboxAgentResponseSuccess(
+        object:
+            identical(object, sdkOmittedValue) ? this.object : object as String,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        tone: identical(tone, sdkOmittedValue)
+            ? this.tone
+            : tone as InboxAgentTone?,
+        enabledActions: identical(
+          enabledActions,
+          sdkOmittedValue,
+        )
+            ? this.enabledActions
+            : enabledActions as List<InboxAgentEnabledActionsItem>,
+      );
 
   factory GetInboxAgentResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetInboxAgentResponseSuccess(
-    object: sdkRequired<String>(json['object'] as String?, 'object'),
-    instructions: json['instructions'] as String?,
-    tone: json['tone'] != null ? InboxAgentTone.fromJson(json['tone'] as String) : null,
-    enabledActions: sdkRequired<List<InboxAgentEnabledActionsItem>>(
-      (json['enabled_actions'] as List?)?.map((e) => InboxAgentEnabledActionsItem.fromJson(e as String)).toList(),
-      'enabled_actions',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          GetInboxAgentResponseSuccess(
+            object: sdkRequired<String>(json['object'] as String?, 'object'),
+            instructions: json['instructions'] as String?,
+            tone: json['tone'] != null
+                ? InboxAgentTone.fromJson(json['tone'] as String)
+                : null,
+            enabledActions: sdkRequired<List<InboxAgentEnabledActionsItem>>(
+              (json['enabled_actions'] as List?)
+                  ?.map(
+                      (e) => InboxAgentEnabledActionsItem.fromJson(e as String))
+                  .toList(),
+              'enabled_actions',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object,
-    'instructions': instructions,
-    'tone': tone?.toJson(),
-    'enabled_actions': enabledActions.map((item) => item.toJson()).toList(),
-  };
+        'object': object,
+        'instructions': instructions,
+        'tone': tone?.toJson(),
+        'enabled_actions': enabledActions.map((item) => item.toJson()).toList(),
+      };
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_resend/octridev_resend.dart';
-import 'package:octridev_resend/methods/automations.dart' as automations_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_resend/methods/automations.dart'
+    as automations_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,8 +16,14 @@ void main() {
       final actual = await automations_methods.automationsCreate(
         config,
         name: 'Example Name',
-        steps: [AutomationStep.fromJson({'key': 'key', 'type': 'trigger', 'config': <String, dynamic>{}})],
-        connections: [AutomationConnection.fromJson({'from': 'from', 'to': 'to', 'type': 'default'})],
+        steps: [
+          AutomationStep.fromJson(
+              {'key': 'key', 'type': 'trigger', 'config': <String, dynamic>{}})
+        ],
+        connections: [
+          AutomationConnection.fromJson(
+              {'from': 'from', 'to': 'to', 'type': 'default'})
+        ],
         status: CreateAutomationRequestStatus.fromJson('disabled'),
       );
       example.expectAnswer(actual);
@@ -99,8 +107,14 @@ void main() {
         automationId: '00000000-0000-4000-8000-000000000000',
         name: 'Example Name',
         status: PatchAutomationRequestStatus.fromJson('enabled'),
-        steps: [AutomationStep.fromJson({'key': 'key', 'type': 'trigger', 'config': <String, dynamic>{}})],
-        connections: [AutomationConnection.fromJson({'from': 'from', 'to': 'to', 'type': 'default'})],
+        steps: [
+          AutomationStep.fromJson(
+              {'key': 'key', 'type': 'trigger', 'config': <String, dynamic>{}})
+        ],
+        connections: [
+          AutomationConnection.fromJson(
+              {'from': 'from', 'to': 'to', 'type': 'default'})
+        ],
       );
       example.expectAnswer(actual);
     });

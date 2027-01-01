@@ -6,11 +6,13 @@ part of 'domain.dart';
 class DomainCreatedEvent implements SdkJsonModel {
   /// The event type.
   final DomainCreatedEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
   final DomainEventData data;
 
-  const DomainCreatedEvent({required this.type, required this.createdAt, required this.data});
+  const DomainCreatedEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   DomainCreatedEvent Function({
     DomainCreatedEventType type,
@@ -22,40 +24,58 @@ class DomainCreatedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => DomainCreatedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DomainCreatedEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as DomainEventData,
-  );
+  }) =>
+      DomainCreatedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DomainCreatedEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as DomainEventData,
+      );
 
-  factory DomainCreatedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DomainCreatedEvent(
-    type: sdkRequired<DomainCreatedEventType>(
-      json['type'] != null ? DomainCreatedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<DomainEventData>(
-      json['data'] != null ? DomainEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory DomainCreatedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DomainCreatedEvent(
+            type: sdkRequired<DomainCreatedEventType>(
+              json['type'] != null
+                  ? DomainCreatedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<DomainEventData>(
+              json['data'] != null
+                  ? DomainEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }
 
 class DomainDeletedEvent implements SdkJsonModel {
   /// The event type.
   final DomainDeletedEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
   final DomainEventData data;
 
-  const DomainDeletedEvent({required this.type, required this.createdAt, required this.data});
+  const DomainDeletedEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   DomainDeletedEvent Function({
     DomainDeletedEventType type,
@@ -67,43 +87,64 @@ class DomainDeletedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => DomainDeletedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DomainDeletedEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as DomainEventData,
-  );
+  }) =>
+      DomainDeletedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DomainDeletedEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as DomainEventData,
+      );
 
-  factory DomainDeletedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DomainDeletedEvent(
-    type: sdkRequired<DomainDeletedEventType>(
-      json['type'] != null ? DomainDeletedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<DomainEventData>(
-      json['data'] != null ? DomainEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory DomainDeletedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DomainDeletedEvent(
+            type: sdkRequired<DomainDeletedEventType>(
+              json['type'] != null
+                  ? DomainDeletedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<DomainEventData>(
+              json['data'] != null
+                  ? DomainEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }
 
 class DomainEventData implements SdkJsonModel {
   /// Unique identifier for the domain.
   final String id;
+
   /// The domain name (e.g., `example.com`).
   final String name;
+
   /// Aggregated verification status of the domain.
   final DomainEventDataStatus status;
+
   /// Timestamp when the domain was created.
   final String createdAt;
+
   /// AWS region where the domain is configured.
   final DomainEventDataRegion region;
+
   /// DNS records required for domain verification.
   final List<WebhookDomainRecord> records;
 
@@ -132,52 +173,73 @@ class DomainEventData implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? records = sdkOmittedValue,
-  }) => DomainEventData(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as DomainEventDataStatus,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    region: identical(region, sdkOmittedValue) ? this.region : region as DomainEventDataRegion,
-    records: identical(records, sdkOmittedValue) ? this.records : records as List<WebhookDomainRecord>,
-  );
+  }) =>
+      DomainEventData(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as DomainEventDataStatus,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as DomainEventDataRegion,
+        records: identical(records, sdkOmittedValue)
+            ? this.records
+            : records as List<WebhookDomainRecord>,
+      );
 
-  factory DomainEventData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DomainEventData(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    status: sdkRequired<DomainEventDataStatus>(
-      json['status'] != null ? DomainEventDataStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    region: sdkRequired<DomainEventDataRegion>(
-      json['region'] != null ? DomainEventDataRegion.fromJson(json['region'] as String) : null,
-      'region',
-    ),
-    records: sdkRequired<List<WebhookDomainRecord>>(
-      (json['records'] as List?)?.map((e) => WebhookDomainRecord.fromJson(e as Map<String, dynamic>)).toList(),
-      'records',
-    ),
-  ), json);
+  factory DomainEventData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DomainEventData(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        status: sdkRequired<DomainEventDataStatus>(
+          json['status'] != null
+              ? DomainEventDataStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        region: sdkRequired<DomainEventDataRegion>(
+          json['region'] != null
+              ? DomainEventDataRegion.fromJson(json['region'] as String)
+              : null,
+          'region',
+        ),
+        records: sdkRequired<List<WebhookDomainRecord>>(
+          (json['records'] as List?)
+              ?.map((e) =>
+                  WebhookDomainRecord.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'records',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'status': status.toJson(),
-    'created_at': createdAt,
-    'region': region.toJson(),
-    'records': records.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'name': name,
+        'status': status.toJson(),
+        'created_at': createdAt,
+        'region': region.toJson(),
+        'records': records.map((item) => item.toJson()).toList(),
+      };
 }
 
 class DomainUpdatedEvent implements SdkJsonModel {
   /// The event type.
   final DomainUpdatedEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
   final DomainEventData data;
 
-  const DomainUpdatedEvent({required this.type, required this.createdAt, required this.data});
+  const DomainUpdatedEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   DomainUpdatedEvent Function({
     DomainUpdatedEventType type,
@@ -189,28 +251,44 @@ class DomainUpdatedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => DomainUpdatedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DomainUpdatedEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as DomainEventData,
-  );
+  }) =>
+      DomainUpdatedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DomainUpdatedEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as DomainEventData,
+      );
 
-  factory DomainUpdatedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DomainUpdatedEvent(
-    type: sdkRequired<DomainUpdatedEventType>(
-      json['type'] != null ? DomainUpdatedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<DomainEventData>(
-      json['data'] != null ? DomainEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory DomainUpdatedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DomainUpdatedEvent(
+            type: sdkRequired<DomainUpdatedEventType>(
+              json['type'] != null
+                  ? DomainUpdatedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<DomainEventData>(
+              json['data'] != null
+                  ? DomainEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }

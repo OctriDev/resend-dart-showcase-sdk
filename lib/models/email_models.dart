@@ -6,11 +6,13 @@ part of 'email.dart';
 class EmailComplainedEvent implements SdkJsonModel {
   /// The event type.
   final EmailComplainedEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
   final OutboundEmailEventData data;
 
-  const EmailComplainedEvent({required this.type, required this.createdAt, required this.data});
+  const EmailComplainedEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   EmailComplainedEvent Function({
     EmailComplainedEventType type,
@@ -22,40 +24,58 @@ class EmailComplainedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => EmailComplainedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as EmailComplainedEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as OutboundEmailEventData,
-  );
+  }) =>
+      EmailComplainedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as EmailComplainedEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as OutboundEmailEventData,
+      );
 
-  factory EmailComplainedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmailComplainedEvent(
-    type: sdkRequired<EmailComplainedEventType>(
-      json['type'] != null ? EmailComplainedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<OutboundEmailEventData>(
-      json['data'] != null ? OutboundEmailEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory EmailComplainedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EmailComplainedEvent(
+            type: sdkRequired<EmailComplainedEventType>(
+              json['type'] != null
+                  ? EmailComplainedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<OutboundEmailEventData>(
+              json['data'] != null
+                  ? OutboundEmailEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }
 
 class EmailDeliveredEvent implements SdkJsonModel {
   /// The event type.
   final EmailDeliveredEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
   final OutboundEmailEventData data;
 
-  const EmailDeliveredEvent({required this.type, required this.createdAt, required this.data});
+  const EmailDeliveredEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   EmailDeliveredEvent Function({
     EmailDeliveredEventType type,
@@ -67,40 +87,58 @@ class EmailDeliveredEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => EmailDeliveredEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as EmailDeliveredEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as OutboundEmailEventData,
-  );
+  }) =>
+      EmailDeliveredEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as EmailDeliveredEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as OutboundEmailEventData,
+      );
 
-  factory EmailDeliveredEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmailDeliveredEvent(
-    type: sdkRequired<EmailDeliveredEventType>(
-      json['type'] != null ? EmailDeliveredEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<OutboundEmailEventData>(
-      json['data'] != null ? OutboundEmailEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory EmailDeliveredEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EmailDeliveredEvent(
+            type: sdkRequired<EmailDeliveredEventType>(
+              json['type'] != null
+                  ? EmailDeliveredEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<OutboundEmailEventData>(
+              json['data'] != null
+                  ? OutboundEmailEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }
 
 class EmailDeliveryDelayedEvent implements SdkJsonModel {
   /// The event type.
   final EmailDeliveryDelayedEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
   final OutboundEmailEventData data;
 
-  const EmailDeliveryDelayedEvent({required this.type, required this.createdAt, required this.data});
+  const EmailDeliveryDelayedEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   EmailDeliveryDelayedEvent Function({
     EmailDeliveryDelayedEventType type,
@@ -112,40 +150,59 @@ class EmailDeliveryDelayedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => EmailDeliveryDelayedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as EmailDeliveryDelayedEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as OutboundEmailEventData,
-  );
+  }) =>
+      EmailDeliveryDelayedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as EmailDeliveryDelayedEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as OutboundEmailEventData,
+      );
 
-  factory EmailDeliveryDelayedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmailDeliveryDelayedEvent(
-    type: sdkRequired<EmailDeliveryDelayedEventType>(
-      json['type'] != null ? EmailDeliveryDelayedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<OutboundEmailEventData>(
-      json['data'] != null ? OutboundEmailEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory EmailDeliveryDelayedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EmailDeliveryDelayedEvent(
+            type: sdkRequired<EmailDeliveryDelayedEventType>(
+              json['type'] != null
+                  ? EmailDeliveryDelayedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<OutboundEmailEventData>(
+              json['data'] != null
+                  ? OutboundEmailEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }
 
 class EmailOpenedEvent implements SdkJsonModel {
   /// The event type.
   final EmailOpenedEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
   final OutboundEmailEventData data;
 
-  const EmailOpenedEvent({required this.type, required this.createdAt, required this.data});
+  const EmailOpenedEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   EmailOpenedEvent Function({
     EmailOpenedEventType type,
@@ -157,40 +214,58 @@ class EmailOpenedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => EmailOpenedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as EmailOpenedEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as OutboundEmailEventData,
-  );
+  }) =>
+      EmailOpenedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as EmailOpenedEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as OutboundEmailEventData,
+      );
 
-  factory EmailOpenedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmailOpenedEvent(
-    type: sdkRequired<EmailOpenedEventType>(
-      json['type'] != null ? EmailOpenedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<OutboundEmailEventData>(
-      json['data'] != null ? OutboundEmailEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory EmailOpenedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EmailOpenedEvent(
+            type: sdkRequired<EmailOpenedEventType>(
+              json['type'] != null
+                  ? EmailOpenedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<OutboundEmailEventData>(
+              json['data'] != null
+                  ? OutboundEmailEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }
 
 class EmailScheduledEvent implements SdkJsonModel {
   /// The event type.
   final EmailScheduledEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
   final OutboundEmailEventData data;
 
-  const EmailScheduledEvent({required this.type, required this.createdAt, required this.data});
+  const EmailScheduledEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   EmailScheduledEvent Function({
     EmailScheduledEventType type,
@@ -202,40 +277,58 @@ class EmailScheduledEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => EmailScheduledEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as EmailScheduledEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as OutboundEmailEventData,
-  );
+  }) =>
+      EmailScheduledEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as EmailScheduledEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as OutboundEmailEventData,
+      );
 
-  factory EmailScheduledEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmailScheduledEvent(
-    type: sdkRequired<EmailScheduledEventType>(
-      json['type'] != null ? EmailScheduledEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<OutboundEmailEventData>(
-      json['data'] != null ? OutboundEmailEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory EmailScheduledEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EmailScheduledEvent(
+            type: sdkRequired<EmailScheduledEventType>(
+              json['type'] != null
+                  ? EmailScheduledEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<OutboundEmailEventData>(
+              json['data'] != null
+                  ? OutboundEmailEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }
 
 class EmailSentEvent implements SdkJsonModel {
   /// The event type.
   final EmailSentEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
   final OutboundEmailEventData data;
 
-  const EmailSentEvent({required this.type, required this.createdAt, required this.data});
+  const EmailSentEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   EmailSentEvent Function({
     EmailSentEventType type,
@@ -247,28 +340,43 @@ class EmailSentEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => EmailSentEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as EmailSentEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as OutboundEmailEventData,
-  );
+  }) =>
+      EmailSentEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as EmailSentEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as OutboundEmailEventData,
+      );
 
-  factory EmailSentEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmailSentEvent(
-    type: sdkRequired<EmailSentEventType>(
-      json['type'] != null ? EmailSentEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<OutboundEmailEventData>(
-      json['data'] != null ? OutboundEmailEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory EmailSentEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      EmailSentEvent(
+        type: sdkRequired<EmailSentEventType>(
+          json['type'] != null
+              ? EmailSentEventType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        data: sdkRequired<OutboundEmailEventData>(
+          json['data'] != null
+              ? OutboundEmailEventData.fromJson(
+                  json['data'] as Map<String, dynamic>)
+              : null,
+          'data',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }

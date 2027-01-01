@@ -45,7 +45,8 @@ Future<CreateDomainResponse> domainsCreate(ClientConfig config,
             'tracking_subdomain': SdkUtils.optional(trackingSubdomain)
           },
           operationId: 'domainsCreate',
-          fromJsonRaw: (value) => CreateDomainResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateDomainResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -69,7 +70,8 @@ Future<ListDomainsResponse> domainsList(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'domainsList',
-          fromJsonRaw: (value) => ListDomainsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListDomainsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -84,7 +86,8 @@ Future<Domain> domainsGet(ClientConfig config,
           'GET', '/domains/${SdkUtils.pathSegment('domain_id', domainId)}',
           config: config,
           operationId: 'domainsGet',
-          fromJsonRaw: (value) => Domain.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Domain.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -118,7 +121,8 @@ Future<UpdateDomainResponseSuccess> domainsUpdate(ClientConfig config,
             'tracking_subdomain': SdkUtils.optional(trackingSubdomain)
           },
           operationId: 'domainsUpdate',
-          fromJsonRaw: (value) => UpdateDomainResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => UpdateDomainResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -133,7 +137,8 @@ Future<DeleteDomainResponse> domainsRemove(ClientConfig config,
           'DELETE', '/domains/${SdkUtils.pathSegment('domain_id', domainId)}',
           config: config,
           operationId: 'domainsRemove',
-          fromJsonRaw: (value) => DeleteDomainResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeleteDomainResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -152,7 +157,8 @@ Future<VerifyDomainResponse> domainsVerify(ClientConfig config,
           '/domains/${SdkUtils.pathSegment('domain_id', domainId)}/verify',
           config: config,
           operationId: 'domainsVerify',
-          fromJsonRaw: (value) => VerifyDomainResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VerifyDomainResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -188,7 +194,8 @@ Future<DomainClaim> domainsCreateClaim(ClientConfig config,
             'tracking_subdomain': SdkUtils.optional(trackingSubdomain)
           },
           operationId: 'domainsCreateClaim',
-          fromJsonRaw: (value) => DomainClaim.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DomainClaim.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -205,7 +212,8 @@ Future<DomainClaim> domainsGetClaim(ClientConfig config,
           '/domains/${SdkUtils.pathSegment('domain_id', domainId)}/claim',
           config: config,
           operationId: 'domainsGetClaim',
-          fromJsonRaw: (value) => DomainClaim.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DomainClaim.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -225,7 +233,8 @@ Future<DomainClaim> domainsVerifyClaim(ClientConfig config,
           '/domains/${SdkUtils.pathSegment('domain_id', domainId)}/claim/verify',
           config: config,
           operationId: 'domainsVerifyClaim',
-          fromJsonRaw: (value) => DomainClaim.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DomainClaim.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

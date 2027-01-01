@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_resend/methods/segments.dart' as segments_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -27,7 +28,8 @@ void main() {
 
     test('segmentsList', () async {
       final example = MethodExample('segmentsList');
-      final actual = await segments_methods.segmentsList(config, limit: 1, after: 'after', before: 'before');
+      final actual = await segments_methods.segmentsList(config,
+          limit: 1, after: 'after', before: 'before');
       example.expectAnswer(actual);
     });
 
@@ -51,7 +53,8 @@ void main() {
 
     test('segmentsUpdate', () async {
       final example = MethodExample('segmentsUpdate');
-      final actual = await segments_methods.segmentsUpdate(config, id: 'id-1', name: 'Example Name');
+      final actual = await segments_methods.segmentsUpdate(config,
+          id: 'id-1', name: 'Example Name');
       example.expectAnswer(actual);
     });
   });

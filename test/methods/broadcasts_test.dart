@@ -3,7 +3,8 @@
 
 import 'package:octridev_resend/octridev_resend.dart';
 import 'package:octridev_resend/methods/broadcasts.dart' as broadcasts_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +12,8 @@ void main() {
   groupMethodTests('broadcasts', (config) {
     test('broadcastsCancel', () async {
       final example = MethodExample('broadcastsCancel');
-      final actual = await broadcasts_methods.broadcastsCancel(config, id: '00000000-0000-4000-8000-000000000000');
+      final actual = await broadcasts_methods.broadcastsCancel(config,
+          id: '00000000-0000-4000-8000-000000000000');
       example.expectAnswer(actual);
     });
 
@@ -37,7 +39,8 @@ void main() {
 
     test('broadcastsDuplicate', () async {
       final example = MethodExample('broadcastsDuplicate');
-      final actual = await broadcasts_methods.broadcastsDuplicate(config, id: '00000000-0000-4000-8000-000000000000');
+      final actual = await broadcasts_methods.broadcastsDuplicate(config,
+          id: '00000000-0000-4000-8000-000000000000');
       example.expectAnswer(actual);
     });
 
@@ -49,7 +52,8 @@ void main() {
 
     test('broadcastsList', () async {
       final example = MethodExample('broadcastsList');
-      final actual = await broadcasts_methods.broadcastsList(config, limit: 1, after: 'after', before: 'before');
+      final actual = await broadcasts_methods.broadcastsList(config,
+          limit: 1, after: 'after', before: 'before');
       example.expectAnswer(actual);
     });
 
@@ -67,13 +71,15 @@ void main() {
 
     test('broadcastsRemove', () async {
       final example = MethodExample('broadcastsRemove');
-      final actual = await broadcasts_methods.broadcastsRemove(config, id: 'id-1');
+      final actual =
+          await broadcasts_methods.broadcastsRemove(config, id: 'id-1');
       example.expectAnswer(actual);
     });
 
     test('broadcastsSend', () async {
       final example = MethodExample('broadcastsSend');
-      final actual = await broadcasts_methods.broadcastsSend(config, id: 'id-1', scheduledAt: '2024-01-01T00:00:00Z');
+      final actual = await broadcasts_methods.broadcastsSend(config,
+          id: 'id-1', scheduledAt: '2024-01-01T00:00:00Z');
       example.expectAnswer(actual);
     });
 

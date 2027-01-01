@@ -6,35 +6,46 @@ part of 'webhooks.dart';
 class DeleteWebhookResponse implements SdkJsonModel {
   /// The type of object.
   final String? object;
+
   /// The ID of the deleted webhook.
   final String? id;
+
   /// Indicates whether the webhook was successfully deleted.
   final bool? deleted;
 
   const DeleteWebhookResponse({this.object, this.id, this.deleted});
 
-  DeleteWebhookResponse Function({String? object, String? id, bool? deleted}) get copyWith => _copyWith;
+  DeleteWebhookResponse Function({String? object, String? id, bool? deleted})
+      get copyWith => _copyWith;
 
   DeleteWebhookResponse _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => DeleteWebhookResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-  );
+  }) =>
+      DeleteWebhookResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+      );
 
-  factory DeleteWebhookResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeleteWebhookResponse(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-    deleted: json['deleted'] as bool?,
-  ), json);
+  factory DeleteWebhookResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeleteWebhookResponse(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+            deleted: json['deleted'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-    if (deleted case final value?) 'deleted': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+        if (deleted case final value?) 'deleted': value,
+      };
 }

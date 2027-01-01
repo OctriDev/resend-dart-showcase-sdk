@@ -75,9 +75,11 @@ Future<SendEmailResponse> emailsSend(ClientConfig config,
             'tags': SdkUtils.optional(tags),
             'topic_id': SdkUtils.optional(topicId)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Idempotency-Key': idempotencyKey}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Idempotency-Key': idempotencyKey}),
           operationId: 'emailsSend',
-          fromJsonRaw: (value) => SendEmailResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SendEmailResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -101,7 +103,8 @@ Future<ListEmailsResponse> emailsList(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'emailsList',
-          fromJsonRaw: (value) => ListEmailsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListEmailsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -131,7 +134,8 @@ Future<UpdateEmailOptions> emailsUpdate(ClientConfig config,
           'PATCH', '/emails/${SdkUtils.pathSegment('email_id', emailId)}',
           config: config,
           operationId: 'emailsUpdate',
-          fromJsonRaw: (value) => UpdateEmailOptions.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UpdateEmailOptions.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -166,7 +170,8 @@ Future<ShareEmailResponse> emailsShare(ClientConfig config,
           config: config,
           body: {'expires_in': SdkUtils.optional(expiresIn)},
           operationId: 'emailsShare',
-          fromJsonRaw: (value) => ShareEmailResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ShareEmailResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -188,9 +193,11 @@ Future<CreateBatchEmailsResponse> emailsSendBatch(ClientConfig config,
   return (await sdkRequest<CreateBatchEmailsResponse>('POST', '/emails/batch',
           config: config,
           body: SdkUtils.optional(body),
-          extraHeaders: SdkUtils.serializeHeaders({'Idempotency-Key': idempotencyKey}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Idempotency-Key': idempotencyKey}),
           operationId: 'emailsSendBatch',
-          fromJsonRaw: (value) => CreateBatchEmailsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateBatchEmailsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -223,7 +230,8 @@ Future<ListAttachmentsResponse> emailsListAttachments(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'emailsListAttachments',
-          fromJsonRaw: (value) => ListAttachmentsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAttachmentsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -240,12 +248,14 @@ Future<RetrievedAttachment> emailsGetAttachment(ClientConfig config,
   sdkValidateUuid('email_id', emailId);
   sdkValidateUuid('attachment_id', attachmentId);
 
-  return (await sdkRequest<RetrievedAttachment>('GET',
+  return (await sdkRequest<RetrievedAttachment>(
+          'GET',
           '/emails/${SdkUtils.pathSegment('email_id', emailId)}/attachments'
               '/${SdkUtils.pathSegment('attachment_id', attachmentId)}',
           config: config,
           operationId: 'emailsGetAttachment',
-          fromJsonRaw: (value) => RetrievedAttachment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RetrievedAttachment.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -302,7 +312,8 @@ Future<GetEmailsMetricsResponse> getMetrics(ClientConfig config,
             'broadcast_id': SdkQueryValue(broadcastId, explode: false)
           },
           operationId: 'getMetrics',
-          fromJsonRaw: (value) => GetEmailsMetricsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetEmailsMetricsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

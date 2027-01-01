@@ -6,18 +6,25 @@ part of 'automations.dart';
 class Automation implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// The ID of the automation.
   final String? id;
+
   /// The name of the automation.
   final String? name;
+
   /// The current status of the automation.
   final AutomationStatus? status;
+
   /// The date and time the automation was created.
   final String? createdAt;
+
   /// The date and time the automation was last updated.
   final String? updatedAt;
+
   /// The steps in the active version of the automation.
   final List<AutomationStepResponse>? steps;
+
   /// The connections between steps in the active version of the automation.
   final List<AutomationConnection>? connections;
 
@@ -52,52 +59,77 @@ class Automation implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? steps = sdkOmittedValue,
     Object? connections = sdkOmittedValue,
-  }) => Automation(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as AutomationStatus?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    steps: identical(steps, sdkOmittedValue) ? this.steps : steps as List<AutomationStepResponse>?,
-    connections: identical(
-      connections,
-      sdkOmittedValue,
-    ) ? this.connections : connections as List<AutomationConnection>?,
-  );
+  }) =>
+      Automation(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as AutomationStatus?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        steps: identical(steps, sdkOmittedValue)
+            ? this.steps
+            : steps as List<AutomationStepResponse>?,
+        connections: identical(
+          connections,
+          sdkOmittedValue,
+        )
+            ? this.connections
+            : connections as List<AutomationConnection>?,
+      );
 
-  factory Automation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Automation(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    status: json['status'] != null ? AutomationStatus.fromJson(json['status'] as String) : null,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    steps: (json['steps'] as List?)?.map((e) => AutomationStepResponse.fromJson(e as Map<String, dynamic>)).toList(),
-    connections: (json['connections'] as List?)?.map(
-      (e) => AutomationConnection.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory Automation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Automation(
+        object: json['object'] as String?,
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+        status: json['status'] != null
+            ? AutomationStatus.fromJson(json['status'] as String)
+            : null,
+        createdAt: json['created_at'] as String?,
+        updatedAt: json['updated_at'] as String?,
+        steps: (json['steps'] as List?)
+            ?.map((e) =>
+                AutomationStepResponse.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        connections: (json['connections'] as List?)
+            ?.map(
+                (e) => AutomationConnection.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (steps case final value?) 'steps': value.map((item) => item.toJson()).toList(),
-    if (connections case final value?) 'connections': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (steps case final value?)
+          'steps': value.map((item) => item.toJson()).toList(),
+        if (connections case final value?)
+          'connections': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A step as returned when retrieving an automation.
 class AutomationStepResponse implements SdkJsonModel {
   /// The unique key of this step within the automation graph.
   final String? key;
+
   /// The type of automation step.
   final AutomationStepResponseType? type;
+
   /// Configuration for the step. Shape depends on `type`. For `delay` steps, config contains `{ duration: string }`
   /// with a human-readable duration (e.g. `"30 minutes"`). For `wait_for_event` steps, config contains `{ event_name:
   /// string, timeout?: string, filter_rule?: object }` where `timeout` is a human-readable duration.
@@ -115,22 +147,34 @@ class AutomationStepResponse implements SdkJsonModel {
     Object? key = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? config = sdkOmittedValue,
-  }) => AutomationStepResponse(
-    key: identical(key, sdkOmittedValue) ? this.key : key as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as AutomationStepResponseType?,
-    config: identical(config, sdkOmittedValue) ? this.config : config as Map<String, dynamic>?,
-  );
+  }) =>
+      AutomationStepResponse(
+        key: identical(key, sdkOmittedValue) ? this.key : key as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AutomationStepResponseType?,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as Map<String, dynamic>?,
+      );
 
-  factory AutomationStepResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AutomationStepResponse(
-    key: json['key'] as String?,
-    type: json['type'] != null ? AutomationStepResponseType.fromJson(json['type'] as String) : null,
-    config: json['config'] == null ? null : json['config'] as Map<String, dynamic>,
-  ), json);
+  factory AutomationStepResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AutomationStepResponse(
+            key: json['key'] as String?,
+            type: json['type'] != null
+                ? AutomationStepResponseType.fromJson(json['type'] as String)
+                : null,
+            config: json['config'] == null
+                ? null
+                : json['config'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (key case final value?) 'key': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (config case final value?) 'config': value,
-  };
+        if (key case final value?) 'key': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (config case final value?) 'config': value,
+      };
 }

@@ -6,13 +6,15 @@ part of '../resend.dart';
 class WebhooksNamespace {
   final ClientConfig _config;
   WebhooksNamespace(ClientConfig config) : _config = config;
+
   /// Creates a webhook subscription that delivers selected event types to a specified endpoint. Provide an `endpoint`
   /// URL and at least one event type in `events` to configure the subscription.
   Future<CreateWebhookResponse> create(
       {required String endpoint,
       required List<String> events,
       RequestOptions? requestOptions}) async {
-    return webhooks_methods.webhooksCreate(_config, endpoint: endpoint, events: events, requestOptions: requestOptions);
+    return webhooks_methods.webhooksCreate(_config,
+        endpoint: endpoint, events: events, requestOptions: requestOptions);
   }
 
   /// Lists webhooks configured for your account. Use the pagination cursors to retrieve results before or after a
@@ -35,7 +37,8 @@ class WebhooksNamespace {
   /// types, status, creation timestamp, and signing secret.
   Future<GetWebhookResponse> get(
       {required String webhookId, RequestOptions? requestOptions}) async {
-    return webhooks_methods.webhooksGet(_config, webhookId: webhookId, requestOptions: requestOptions);
+    return webhooks_methods.webhooksGet(_config,
+        webhookId: webhookId, requestOptions: requestOptions);
   }
 
   /// Updates the endpoint URL, subscribed event types, or status of a webhook. Supply only the fields you want to
@@ -60,7 +63,8 @@ class WebhooksNamespace {
   /// indicates whether deletion succeeded.
   Future<DeleteWebhookResponse> remove(
       {required String webhookId, RequestOptions? requestOptions}) async {
-    return webhooks_methods.webhooksRemove(_config, webhookId: webhookId, requestOptions: requestOptions);
+    return webhooks_methods.webhooksRemove(_config,
+        webhookId: webhookId, requestOptions: requestOptions);
   }
 
   /// Rotates the signing secret for a webhook and returns the new secret. Payloads delivered after rotation use the new
@@ -71,7 +75,8 @@ class WebhooksNamespace {
   /// during that window. A webhook that does not exist or was removed returns a 404 not_found.
   Future<RotateWebhookSigningSecretResponse> rotateSigningSecret(
       {required String webhookId, RequestOptions? requestOptions}) async {
-    return webhooks_methods.webhooksRotateSigningSecret(_config, webhookId: webhookId, requestOptions: requestOptions);
+    return webhooks_methods.webhooksRotateSigningSecret(_config,
+        webhookId: webhookId, requestOptions: requestOptions);
   }
 
   /// Lists events associated with a webhook. Use `after` to continue from a cursor and `limit` to control the number of
@@ -139,5 +144,4 @@ class WebhooksNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

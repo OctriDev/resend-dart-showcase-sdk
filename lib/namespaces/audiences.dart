@@ -6,16 +6,19 @@ part of '../resend.dart';
 class AudiencesNamespace {
   final ClientConfig _config;
   AudiencesNamespace(ClientConfig config) : _config = config;
+
   /// Creates an audience with the name you provide. Use the Segments endpoints instead, because this audience operation
   /// is deprecated. This operation is closing down and will be removed on a date not specified in the API definition.
   ///
   /// Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<CreateAudienceResponseSuccess> create(
       {required String name, RequestOptions? requestOptions}) async {
-    return audiences_methods.audiencesCreate(_config, name: name, requestOptions: requestOptions);
+    return audiences_methods.audiencesCreate(_config,
+        name: name, requestOptions: requestOptions);
   }
 
   /// Lists audiences with their identifiers, names, and creation timestamps. Use the Segments endpoints instead,
@@ -25,10 +28,12 @@ class AudiencesNamespace {
   /// Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<ListAudiencesResponseSuccess> list(
       {RequestOptions? requestOptions}) async {
-    return audiences_methods.audiencesList(_config, requestOptions: requestOptions);
+    return audiences_methods.audiencesList(_config,
+        requestOptions: requestOptions);
   }
 
   /// Deletes an audience selected by its ID. Use the Segments endpoints instead, because this audience operation is
@@ -37,10 +42,12 @@ class AudiencesNamespace {
   /// Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<RemoveAudienceResponseSuccess> remove(
       {required String id, RequestOptions? requestOptions}) async {
-    return audiences_methods.audiencesRemove(_config, id: id, requestOptions: requestOptions);
+    return audiences_methods.audiencesRemove(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Retrieves an audience by its ID. Use the Segments endpoints instead, because this audience operation is
@@ -49,10 +56,11 @@ class AudiencesNamespace {
   /// Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<GetAudienceResponseSuccess> get(
       {required String id, RequestOptions? requestOptions}) async {
-    return audiences_methods.audiencesGet(_config, id: id, requestOptions: requestOptions);
+    return audiences_methods.audiencesGet(_config,
+        id: id, requestOptions: requestOptions);
   }
-
 }

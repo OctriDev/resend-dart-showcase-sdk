@@ -114,5 +114,4 @@ class Resend {
     logging.enabled = enabled ?? true;
     return logging;
   }
-
 }

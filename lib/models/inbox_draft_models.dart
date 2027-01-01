@@ -6,12 +6,15 @@ part of 'inbox_draft.dart';
 class InboxDraftCreatedEvent implements SdkJsonModel {
   /// The event type.
   final InboxDraftCreatedEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
+
   /// The data of an `inbox.draft.created`, `inbox.draft.updated` or `inbox.draft.deleted` event.
   final InboxDraftEventData data;
 
-  const InboxDraftCreatedEvent({required this.type, required this.createdAt, required this.data});
+  const InboxDraftCreatedEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   InboxDraftCreatedEvent Function({
     InboxDraftCreatedEventType type,
@@ -23,41 +26,60 @@ class InboxDraftCreatedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => InboxDraftCreatedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as InboxDraftCreatedEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as InboxDraftEventData,
-  );
+  }) =>
+      InboxDraftCreatedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InboxDraftCreatedEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as InboxDraftEventData,
+      );
 
-  factory InboxDraftCreatedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InboxDraftCreatedEvent(
-    type: sdkRequired<InboxDraftCreatedEventType>(
-      json['type'] != null ? InboxDraftCreatedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<InboxDraftEventData>(
-      json['data'] != null ? InboxDraftEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory InboxDraftCreatedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InboxDraftCreatedEvent(
+            type: sdkRequired<InboxDraftCreatedEventType>(
+              json['type'] != null
+                  ? InboxDraftCreatedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<InboxDraftEventData>(
+              json['data'] != null
+                  ? InboxDraftEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }
 
 class InboxDraftDeletedEvent implements SdkJsonModel {
   /// The event type.
   final InboxDraftDeletedEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
+
   /// The data of an `inbox.draft.created`, `inbox.draft.updated` or `inbox.draft.deleted` event.
   final InboxDraftEventData data;
 
-  const InboxDraftDeletedEvent({required this.type, required this.createdAt, required this.data});
+  const InboxDraftDeletedEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   InboxDraftDeletedEvent Function({
     InboxDraftDeletedEventType type,
@@ -69,44 +91,65 @@ class InboxDraftDeletedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => InboxDraftDeletedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as InboxDraftDeletedEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as InboxDraftEventData,
-  );
+  }) =>
+      InboxDraftDeletedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InboxDraftDeletedEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as InboxDraftEventData,
+      );
 
-  factory InboxDraftDeletedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InboxDraftDeletedEvent(
-    type: sdkRequired<InboxDraftDeletedEventType>(
-      json['type'] != null ? InboxDraftDeletedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<InboxDraftEventData>(
-      json['data'] != null ? InboxDraftEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory InboxDraftDeletedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InboxDraftDeletedEvent(
+            type: sdkRequired<InboxDraftDeletedEventType>(
+              json['type'] != null
+                  ? InboxDraftDeletedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<InboxDraftEventData>(
+              json['data'] != null
+                  ? InboxDraftEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }
 
 /// The data of an `inbox.draft.created`, `inbox.draft.updated` or `inbox.draft.deleted` event.
 class InboxDraftEventData implements SdkJsonModel {
   /// What made the change.
   final InboxEventSource source;
+
   /// The ID of the inbox.
   final String inboxId;
+
   /// The ID of the thread. Only on reply drafts.
   final String? threadId;
+
   /// The ID of the draft.
   final String draftId;
+
   /// The thread as it is when the webhook is sent. Absent when the thread no longer exists. Only on reply drafts.
   final InboxThreadSummary? thread;
+
   /// The draft as it is when the webhook is sent, without `html` or `text`. Fetch the body with Retrieve Draft. Absent
   /// when the draft no longer exists.
   final InboxEventDraft? draft;
@@ -136,47 +179,76 @@ class InboxDraftEventData implements SdkJsonModel {
     Object? draftId = sdkOmittedValue,
     Object? thread = sdkOmittedValue,
     Object? draft = sdkOmittedValue,
-  }) => InboxDraftEventData(
-    source: identical(source, sdkOmittedValue) ? this.source : source as InboxEventSource,
-    inboxId: identical(inboxId, sdkOmittedValue) ? this.inboxId : inboxId as String,
-    threadId: identical(threadId, sdkOmittedValue) ? this.threadId : threadId as String?,
-    draftId: identical(draftId, sdkOmittedValue) ? this.draftId : draftId as String,
-    thread: identical(thread, sdkOmittedValue) ? this.thread : thread as InboxThreadSummary?,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as InboxEventDraft?,
-  );
+  }) =>
+      InboxDraftEventData(
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as InboxEventSource,
+        inboxId: identical(inboxId, sdkOmittedValue)
+            ? this.inboxId
+            : inboxId as String,
+        threadId: identical(threadId, sdkOmittedValue)
+            ? this.threadId
+            : threadId as String?,
+        draftId: identical(draftId, sdkOmittedValue)
+            ? this.draftId
+            : draftId as String,
+        thread: identical(thread, sdkOmittedValue)
+            ? this.thread
+            : thread as InboxThreadSummary?,
+        draft: identical(draft, sdkOmittedValue)
+            ? this.draft
+            : draft as InboxEventDraft?,
+      );
 
-  factory InboxDraftEventData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InboxDraftEventData(
-    source: sdkRequired<InboxEventSource>(
-      json['source'] != null ? InboxEventSource.fromJson(json['source'] as String) : null,
-      'source',
-    ),
-    inboxId: sdkRequired<String>(json['inbox_id'] as String?, 'inbox_id'),
-    threadId: json['thread_id'] as String?,
-    draftId: sdkRequired<String>(json['draft_id'] as String?, 'draft_id'),
-    thread: json['thread'] != null ? InboxThreadSummary.fromJson(json['thread'] as Map<String, dynamic>) : null,
-    draft: json['draft'] != null ? InboxEventDraft.fromJson(json['draft'] as Map<String, dynamic>) : null,
-  ), json);
+  factory InboxDraftEventData.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InboxDraftEventData(
+            source: sdkRequired<InboxEventSource>(
+              json['source'] != null
+                  ? InboxEventSource.fromJson(json['source'] as String)
+                  : null,
+              'source',
+            ),
+            inboxId:
+                sdkRequired<String>(json['inbox_id'] as String?, 'inbox_id'),
+            threadId: json['thread_id'] as String?,
+            draftId:
+                sdkRequired<String>(json['draft_id'] as String?, 'draft_id'),
+            thread: json['thread'] != null
+                ? InboxThreadSummary.fromJson(
+                    json['thread'] as Map<String, dynamic>)
+                : null,
+            draft: json['draft'] != null
+                ? InboxEventDraft.fromJson(
+                    json['draft'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'source': source.toJson(),
-    'inbox_id': inboxId,
-    if (threadId case final value?) 'thread_id': value,
-    'draft_id': draftId,
-    if (thread case final value?) 'thread': value.toJson(),
-    if (draft case final value?) 'draft': value.toJson(),
-  };
+        'source': source.toJson(),
+        'inbox_id': inboxId,
+        if (threadId case final value?) 'thread_id': value,
+        'draft_id': draftId,
+        if (thread case final value?) 'thread': value.toJson(),
+        if (draft case final value?) 'draft': value.toJson(),
+      };
 }
 
 class InboxDraftSentEvent implements SdkJsonModel {
   /// The event type.
   final InboxDraftSentEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
+
   /// The data of an `inbox.draft.sent` event.
   final InboxDraftSentEventData data;
 
-  const InboxDraftSentEvent({required this.type, required this.createdAt, required this.data});
+  const InboxDraftSentEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   InboxDraftSentEvent Function({
     InboxDraftSentEventType type,
@@ -188,49 +260,72 @@ class InboxDraftSentEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => InboxDraftSentEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as InboxDraftSentEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as InboxDraftSentEventData,
-  );
+  }) =>
+      InboxDraftSentEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InboxDraftSentEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as InboxDraftSentEventData,
+      );
 
-  factory InboxDraftSentEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InboxDraftSentEvent(
-    type: sdkRequired<InboxDraftSentEventType>(
-      json['type'] != null ? InboxDraftSentEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<InboxDraftSentEventData>(
-      json['data'] != null ? InboxDraftSentEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory InboxDraftSentEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InboxDraftSentEvent(
+            type: sdkRequired<InboxDraftSentEventType>(
+              json['type'] != null
+                  ? InboxDraftSentEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<InboxDraftSentEventData>(
+              json['data'] != null
+                  ? InboxDraftSentEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }
 
 /// The data of an `inbox.draft.sent` event.
 class InboxDraftSentEventData implements SdkJsonModel {
   /// What made the change.
   final InboxEventSource source;
+
   /// The ID of the inbox.
   final String inboxId;
+
   /// The ID of the thread.
   final String threadId;
+
   /// The ID of the email.
   final String emailId;
+
   /// The ID of the draft.
   final String draftId;
+
   /// The thread as it is when the webhook is sent. Absent when the thread no longer exists.
   final InboxThreadSummary? thread;
+
   /// The email as it is when the webhook is sent, without `html` or `text`. Fetch the body with Retrieve Thread Email.
   /// Only when the email is already on the thread when the webhook is sent.
   final InboxEventEmail? email;
+
   /// The draft as it is when the webhook is sent, without `html` or `text`. Fetch the body with Retrieve Draft. Absent
   /// when the draft no longer exists.
   final InboxEventDraft? draft;
@@ -266,53 +361,91 @@ class InboxDraftSentEventData implements SdkJsonModel {
     Object? thread = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? draft = sdkOmittedValue,
-  }) => InboxDraftSentEventData(
-    source: identical(source, sdkOmittedValue) ? this.source : source as InboxEventSource,
-    inboxId: identical(inboxId, sdkOmittedValue) ? this.inboxId : inboxId as String,
-    threadId: identical(threadId, sdkOmittedValue) ? this.threadId : threadId as String,
-    emailId: identical(emailId, sdkOmittedValue) ? this.emailId : emailId as String,
-    draftId: identical(draftId, sdkOmittedValue) ? this.draftId : draftId as String,
-    thread: identical(thread, sdkOmittedValue) ? this.thread : thread as InboxThreadSummary?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as InboxEventEmail?,
-    draft: identical(draft, sdkOmittedValue) ? this.draft : draft as InboxEventDraft?,
-  );
+  }) =>
+      InboxDraftSentEventData(
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as InboxEventSource,
+        inboxId: identical(inboxId, sdkOmittedValue)
+            ? this.inboxId
+            : inboxId as String,
+        threadId: identical(threadId, sdkOmittedValue)
+            ? this.threadId
+            : threadId as String,
+        emailId: identical(emailId, sdkOmittedValue)
+            ? this.emailId
+            : emailId as String,
+        draftId: identical(draftId, sdkOmittedValue)
+            ? this.draftId
+            : draftId as String,
+        thread: identical(thread, sdkOmittedValue)
+            ? this.thread
+            : thread as InboxThreadSummary?,
+        email: identical(email, sdkOmittedValue)
+            ? this.email
+            : email as InboxEventEmail?,
+        draft: identical(draft, sdkOmittedValue)
+            ? this.draft
+            : draft as InboxEventDraft?,
+      );
 
-  factory InboxDraftSentEventData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InboxDraftSentEventData(
-    source: sdkRequired<InboxEventSource>(
-      json['source'] != null ? InboxEventSource.fromJson(json['source'] as String) : null,
-      'source',
-    ),
-    inboxId: sdkRequired<String>(json['inbox_id'] as String?, 'inbox_id'),
-    threadId: sdkRequired<String>(json['thread_id'] as String?, 'thread_id'),
-    emailId: sdkRequired<String>(json['email_id'] as String?, 'email_id'),
-    draftId: sdkRequired<String>(json['draft_id'] as String?, 'draft_id'),
-    thread: json['thread'] != null ? InboxThreadSummary.fromJson(json['thread'] as Map<String, dynamic>) : null,
-    email: json['email'] != null ? InboxEventEmail.fromJson(json['email'] as Map<String, dynamic>) : null,
-    draft: json['draft'] != null ? InboxEventDraft.fromJson(json['draft'] as Map<String, dynamic>) : null,
-  ), json);
+  factory InboxDraftSentEventData.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InboxDraftSentEventData(
+            source: sdkRequired<InboxEventSource>(
+              json['source'] != null
+                  ? InboxEventSource.fromJson(json['source'] as String)
+                  : null,
+              'source',
+            ),
+            inboxId:
+                sdkRequired<String>(json['inbox_id'] as String?, 'inbox_id'),
+            threadId:
+                sdkRequired<String>(json['thread_id'] as String?, 'thread_id'),
+            emailId:
+                sdkRequired<String>(json['email_id'] as String?, 'email_id'),
+            draftId:
+                sdkRequired<String>(json['draft_id'] as String?, 'draft_id'),
+            thread: json['thread'] != null
+                ? InboxThreadSummary.fromJson(
+                    json['thread'] as Map<String, dynamic>)
+                : null,
+            email: json['email'] != null
+                ? InboxEventEmail.fromJson(
+                    json['email'] as Map<String, dynamic>)
+                : null,
+            draft: json['draft'] != null
+                ? InboxEventDraft.fromJson(
+                    json['draft'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'source': source.toJson(),
-    'inbox_id': inboxId,
-    'thread_id': threadId,
-    'email_id': emailId,
-    'draft_id': draftId,
-    if (thread case final value?) 'thread': value.toJson(),
-    if (email case final value?) 'email': value.toJson(),
-    if (draft case final value?) 'draft': value.toJson(),
-  };
+        'source': source.toJson(),
+        'inbox_id': inboxId,
+        'thread_id': threadId,
+        'email_id': emailId,
+        'draft_id': draftId,
+        if (thread case final value?) 'thread': value.toJson(),
+        if (email case final value?) 'email': value.toJson(),
+        if (draft case final value?) 'draft': value.toJson(),
+      };
 }
 
 class InboxDraftUpdatedEvent implements SdkJsonModel {
   /// The event type.
   final InboxDraftUpdatedEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
+
   /// The data of an `inbox.draft.created`, `inbox.draft.updated` or `inbox.draft.deleted` event.
   final InboxDraftEventData data;
 
-  const InboxDraftUpdatedEvent({required this.type, required this.createdAt, required this.data});
+  const InboxDraftUpdatedEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   InboxDraftUpdatedEvent Function({
     InboxDraftUpdatedEventType type,
@@ -324,28 +457,44 @@ class InboxDraftUpdatedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => InboxDraftUpdatedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as InboxDraftUpdatedEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as InboxDraftEventData,
-  );
+  }) =>
+      InboxDraftUpdatedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InboxDraftUpdatedEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as InboxDraftEventData,
+      );
 
-  factory InboxDraftUpdatedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InboxDraftUpdatedEvent(
-    type: sdkRequired<InboxDraftUpdatedEventType>(
-      json['type'] != null ? InboxDraftUpdatedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<InboxDraftEventData>(
-      json['data'] != null ? InboxDraftEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory InboxDraftUpdatedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InboxDraftUpdatedEvent(
+            type: sdkRequired<InboxDraftUpdatedEventType>(
+              json['type'] != null
+                  ? InboxDraftUpdatedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<InboxDraftEventData>(
+              json['data'] != null
+                  ? InboxDraftEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }

@@ -6,12 +6,15 @@ part of 'inboxes_remove.dart';
 class RemoveInboxDraftResponseSuccess implements SdkJsonModel {
   /// The object type.
   final String object;
+
   /// The ID of the draft.
   final String id;
+
   /// Indicates whether the draft was successfully deleted.
   final RemoveInboxDraftResponseSuccessDeleted deleted;
 
-  const RemoveInboxDraftResponseSuccess({required this.object, required this.id, required this.deleted});
+  const RemoveInboxDraftResponseSuccess(
+      {required this.object, required this.id, required this.deleted});
 
   RemoveInboxDraftResponseSuccess Function({
     String object,
@@ -23,136 +26,177 @@ class RemoveInboxDraftResponseSuccess implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => RemoveInboxDraftResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as RemoveInboxDraftResponseSuccessDeleted,
-  );
+  }) =>
+      RemoveInboxDraftResponseSuccess(
+        object:
+            identical(object, sdkOmittedValue) ? this.object : object as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as RemoveInboxDraftResponseSuccessDeleted,
+      );
 
   factory RemoveInboxDraftResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RemoveInboxDraftResponseSuccess(
-    object: sdkRequired<String>(json['object'] as String?, 'object'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    deleted: sdkRequired<RemoveInboxDraftResponseSuccessDeleted>(
-      json['deleted'] != null ? RemoveInboxDraftResponseSuccessDeleted.fromJson(json['deleted'] as bool) : null,
-      'deleted',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          RemoveInboxDraftResponseSuccess(
+            object: sdkRequired<String>(json['object'] as String?, 'object'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            deleted: sdkRequired<RemoveInboxDraftResponseSuccessDeleted>(
+              json['deleted'] != null
+                  ? RemoveInboxDraftResponseSuccessDeleted.fromJson(
+                      json['deleted'] as bool)
+                  : null,
+              'deleted',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object,
-    'id': id,
-    'deleted': deleted.toJson(),
-  };
+        'object': object,
+        'id': id,
+        'deleted': deleted.toJson(),
+      };
 }
 
 class RemoveInboxLabelResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String object;
+
   /// The ID of the removed label.
   final String id;
+
   /// Indicates whether the label was deleted.
   final bool deleted;
 
-  const RemoveInboxLabelResponseSuccess({required this.object, required this.id, required this.deleted});
+  const RemoveInboxLabelResponseSuccess(
+      {required this.object, required this.id, required this.deleted});
 
-  RemoveInboxLabelResponseSuccess Function({String object, String id, bool deleted}) get copyWith => _copyWith;
+  RemoveInboxLabelResponseSuccess Function(
+      {String object, String id, bool deleted}) get copyWith => _copyWith;
 
   RemoveInboxLabelResponseSuccess _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => RemoveInboxLabelResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-  );
+  }) =>
+      RemoveInboxLabelResponseSuccess(
+        object:
+            identical(object, sdkOmittedValue) ? this.object : object as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+      );
 
   factory RemoveInboxLabelResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RemoveInboxLabelResponseSuccess(
-    object: sdkRequired<String>(json['object'] as String?, 'object'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-  ), json);
+      sdkKeepRawJson(
+          RemoveInboxLabelResponseSuccess(
+            object: sdkRequired<String>(json['object'] as String?, 'object'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object,
-    'id': id,
-    'deleted': deleted,
-  };
+        'object': object,
+        'id': id,
+        'deleted': deleted,
+      };
 }
 
 class RemoveInboxResponseSuccess implements SdkJsonModel {
   /// The object type.
   final String object;
+
   /// The ID of the inbox.
   final String id;
+
   /// Indicates whether the inbox was successfully deleted.
   final bool deleted;
 
-  const RemoveInboxResponseSuccess({required this.object, required this.id, required this.deleted});
+  const RemoveInboxResponseSuccess(
+      {required this.object, required this.id, required this.deleted});
 
-  RemoveInboxResponseSuccess Function({String object, String id, bool deleted}) get copyWith => _copyWith;
+  RemoveInboxResponseSuccess Function({String object, String id, bool deleted})
+      get copyWith => _copyWith;
 
   RemoveInboxResponseSuccess _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => RemoveInboxResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-  );
+  }) =>
+      RemoveInboxResponseSuccess(
+        object:
+            identical(object, sdkOmittedValue) ? this.object : object as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+      );
 
-  factory RemoveInboxResponseSuccess.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RemoveInboxResponseSuccess(
-    object: sdkRequired<String>(json['object'] as String?, 'object'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-  ), json);
+  factory RemoveInboxResponseSuccess.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RemoveInboxResponseSuccess(
+            object: sdkRequired<String>(json['object'] as String?, 'object'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object,
-    'id': id,
-    'deleted': deleted,
-  };
+        'object': object,
+        'id': id,
+        'deleted': deleted,
+      };
 }
 
 class RemoveInboxThreadResponseSuccess implements SdkJsonModel {
   /// The object type.
   final String object;
+
   /// The ID of the thread.
   final String id;
+
   /// True when this call moved the thread to `trash`. False when the thread was already there.
   final bool deleted;
 
-  const RemoveInboxThreadResponseSuccess({required this.object, required this.id, required this.deleted});
+  const RemoveInboxThreadResponseSuccess(
+      {required this.object, required this.id, required this.deleted});
 
-  RemoveInboxThreadResponseSuccess Function({String object, String id, bool deleted}) get copyWith => _copyWith;
+  RemoveInboxThreadResponseSuccess Function(
+      {String object, String id, bool deleted}) get copyWith => _copyWith;
 
   RemoveInboxThreadResponseSuccess _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => RemoveInboxThreadResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool,
-  );
+  }) =>
+      RemoveInboxThreadResponseSuccess(
+        object:
+            identical(object, sdkOmittedValue) ? this.object : object as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool,
+      );
 
-  factory RemoveInboxThreadResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RemoveInboxThreadResponseSuccess(
-    object: sdkRequired<String>(json['object'] as String?, 'object'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
-  ), json);
+  factory RemoveInboxThreadResponseSuccess.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RemoveInboxThreadResponseSuccess(
+            object: sdkRequired<String>(json['object'] as String?, 'object'),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            deleted: sdkRequired<bool>(json['deleted'] as bool?, 'deleted'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object,
-    'id': id,
-    'deleted': deleted,
-  };
+        'object': object,
+        'id': id,
+        'deleted': deleted,
+      };
 }

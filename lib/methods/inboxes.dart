@@ -54,7 +54,8 @@ Future<CreateInboxResponseSuccess> inboxesCreate(ClientConfig config,
             'forwarding': SdkUtils.optional(forwarding)
           },
           operationId: 'inboxesCreate',
-          fromJsonRaw: (value) => CreateInboxResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CreateInboxResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -82,7 +83,8 @@ Future<ListInboxesResponseSuccess> inboxesList(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'inboxesList',
-          fromJsonRaw: (value) => ListInboxesResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListInboxesResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -139,7 +141,8 @@ Future<UpdateInboxResponseSuccess> inboxesUpdate(ClientConfig config,
             'from_name': SdkUtils.optional(fromName)
           },
           operationId: 'inboxesUpdate',
-          fromJsonRaw: (value) => UpdateInboxResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => UpdateInboxResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -157,7 +160,8 @@ Future<RemoveInboxResponseSuccess> inboxesRemove(ClientConfig config,
           'DELETE', '/inboxes/${SdkUtils.pathSegment('inbox_id', inboxId)}',
           config: config,
           operationId: 'inboxesRemove',
-          fromJsonRaw: (value) => RemoveInboxResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RemoveInboxResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -177,7 +181,8 @@ Future<InboxAgent> inboxesGetAgent(ClientConfig config,
           'GET', '/inboxes/${SdkUtils.pathSegment('inbox_id', inboxId)}/agent',
           config: config,
           operationId: 'inboxesGetAgent',
-          fromJsonRaw: (value) => InboxAgent.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InboxAgent.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -216,7 +221,8 @@ Future<UpdateInboxAgentResponseSuccess> inboxesUpdateAgent(ClientConfig config,
             'enabled_actions': SdkUtils.optional(enabledActions)
           },
           operationId: 'inboxesUpdateAgent',
-          fromJsonRaw: (value) => UpdateInboxAgentResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => UpdateInboxAgentResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -235,7 +241,8 @@ Future<ListInboxLabelsResponseSuccess> inboxesListLabels(ClientConfig config,
           'GET', '/inboxes/${SdkUtils.pathSegment('inbox_id', inboxId)}/labels',
           config: config,
           operationId: 'inboxesListLabels',
-          fromJsonRaw: (value) => ListInboxLabelsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListInboxLabelsResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -268,7 +275,8 @@ Future<CreateInboxLabelResponseSuccess> inboxesCreateLabel(ClientConfig config,
           config: config,
           body: {'name': name, 'color': SdkUtils.optional(color)},
           operationId: 'inboxesCreateLabel',
-          fromJsonRaw: (value) => CreateInboxLabelResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CreateInboxLabelResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -301,7 +309,8 @@ Future<UpdateInboxLabelResponseSuccess> inboxesUpdateLabel(ClientConfig config,
     sdkValidatePattern('color', color, '^#[0-9A-Fa-f]{6}\$');
   }
 
-  return (await sdkRequest<UpdateInboxLabelResponseSuccess>('PATCH',
+  return (await sdkRequest<UpdateInboxLabelResponseSuccess>(
+          'PATCH',
           '/inboxes/${SdkUtils.pathSegment('inbox_id', inboxId)}/labels'
               '/${SdkUtils.pathSegment('label_id', labelId)}',
           config: config,
@@ -310,7 +319,8 @@ Future<UpdateInboxLabelResponseSuccess> inboxesUpdateLabel(ClientConfig config,
             'color': SdkUtils.optional(color)
           },
           operationId: 'inboxesUpdateLabel',
-          fromJsonRaw: (value) => UpdateInboxLabelResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => UpdateInboxLabelResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -329,12 +339,14 @@ Future<RemoveInboxLabelResponseSuccess> inboxesRemoveLabel(ClientConfig config,
   sdkValidateUuid('inbox_id', inboxId);
   sdkValidateUuid('label_id', labelId);
 
-  return (await sdkRequest<RemoveInboxLabelResponseSuccess>('DELETE',
+  return (await sdkRequest<RemoveInboxLabelResponseSuccess>(
+          'DELETE',
           '/inboxes/${SdkUtils.pathSegment('inbox_id', inboxId)}/labels'
               '/${SdkUtils.pathSegment('label_id', labelId)}',
           config: config,
           operationId: 'inboxesRemoveLabel',
-          fromJsonRaw: (value) => RemoveInboxLabelResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RemoveInboxLabelResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -392,7 +404,8 @@ Future<ListInboxThreadsResponseSuccess> inboxesListThreads(ClientConfig config,
             'before': before
           },
           operationId: 'inboxesListThreads',
-          fromJsonRaw: (value) => ListInboxThreadsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListInboxThreadsResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -449,24 +462,24 @@ Future<ListInboxThreadsResponseSuccess> inboxesListThreads(ClientConfig config,
 /// [limit] Number of items to return.
 /// [after] Return items after this cursor.
 /// [before] Return items before this cursor.
-Future<SearchInboxThreadsResponseSuccess>
-    inboxesSearchThreads(ClientConfig config,
-        {required String inboxId,
-        String? query,
-        List<String>? from,
-        List<String>? to,
-        List<String>? cc,
-        List<String>? bcc,
-        bool? hasAttachment,
-        String? startDate,
-        String? endDate,
-        List<InboxesSearchThreadsFolder>? folders,
-        List<String>? labels,
-        bool? read,
-        int? limit,
-        String? after,
-        String? before,
-        RequestOptions? requestOptions}) async {
+Future<SearchInboxThreadsResponseSuccess> inboxesSearchThreads(
+    ClientConfig config,
+    {required String inboxId,
+    String? query,
+    List<String>? from,
+    List<String>? to,
+    List<String>? cc,
+    List<String>? bcc,
+    bool? hasAttachment,
+    String? startDate,
+    String? endDate,
+    List<InboxesSearchThreadsFolder>? folders,
+    List<String>? labels,
+    bool? read,
+    int? limit,
+    String? after,
+    String? before,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('inbox_id', inboxId);
   if (query != null) {
     validateLength('query', query, max: 256);
@@ -510,7 +523,8 @@ Future<SearchInboxThreadsResponseSuccess>
             'before': before
           },
           operationId: 'inboxesSearchThreads',
-          fromJsonRaw: (value) => SearchInboxThreadsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => SearchInboxThreadsResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -529,12 +543,14 @@ Future<InboxThreadSummary> inboxesGetThread(ClientConfig config,
   sdkValidateUuid('inbox_id', inboxId);
   sdkValidateUuid('thread_id', threadId);
 
-  return (await sdkRequest<InboxThreadSummary>('GET',
+  return (await sdkRequest<InboxThreadSummary>(
+          'GET',
           '/inboxes/${SdkUtils.pathSegment('inbox_id', inboxId)}/threads'
               '/${SdkUtils.pathSegment('thread_id', threadId)}',
           config: config,
           operationId: 'inboxesGetThread',
-          fromJsonRaw: (value) => InboxThreadSummary.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InboxThreadSummary.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -576,7 +592,8 @@ Future<InboxThreadSummary> inboxesUpdateThread(ClientConfig config,
     validateItems('remove_label_ids', removeLabelIds, min: 1, max: 10);
   }
 
-  return (await sdkRequest<InboxThreadSummary>('PATCH',
+  return (await sdkRequest<InboxThreadSummary>(
+          'PATCH',
           '/inboxes/${SdkUtils.pathSegment('inbox_id', inboxId)}/threads'
               '/${SdkUtils.pathSegment('thread_id', threadId)}',
           config: config,
@@ -587,7 +604,8 @@ Future<InboxThreadSummary> inboxesUpdateThread(ClientConfig config,
             'remove_label_ids': SdkUtils.optional(removeLabelIds)
           },
           operationId: 'inboxesUpdateThread',
-          fromJsonRaw: (value) => InboxThreadSummary.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InboxThreadSummary.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -600,20 +618,22 @@ Future<InboxThreadSummary> inboxesUpdateThread(ClientConfig config,
 ///
 /// [inboxId] The Inbox ID. An email address is not accepted.
 /// [threadId] The Thread ID.
-Future<RemoveInboxThreadResponseSuccess>
-    inboxesRemoveThread(ClientConfig config,
-        {required String inboxId,
-        required String threadId,
-        RequestOptions? requestOptions}) async {
+Future<RemoveInboxThreadResponseSuccess> inboxesRemoveThread(
+    ClientConfig config,
+    {required String inboxId,
+    required String threadId,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('inbox_id', inboxId);
   sdkValidateUuid('thread_id', threadId);
 
-  return (await sdkRequest<RemoveInboxThreadResponseSuccess>('DELETE',
+  return (await sdkRequest<RemoveInboxThreadResponseSuccess>(
+          'DELETE',
           '/inboxes/${SdkUtils.pathSegment('inbox_id', inboxId)}/threads'
               '/${SdkUtils.pathSegment('thread_id', threadId)}',
           config: config,
           operationId: 'inboxesRemoveThread',
-          fromJsonRaw: (value) => RemoveInboxThreadResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RemoveInboxThreadResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -630,27 +650,29 @@ Future<RemoveInboxThreadResponseSuccess>
 /// [limit] Number of items to return.
 /// [after] Return items after this cursor.
 /// [before] Return items before this cursor.
-Future<ListInboxThreadEmailsResponseSuccess>
-    inboxesListThreadEmails(ClientConfig config,
-        {required String inboxId,
-        required String threadId,
-        int? limit,
-        String? after,
-        String? before,
-        RequestOptions? requestOptions}) async {
+Future<ListInboxThreadEmailsResponseSuccess> inboxesListThreadEmails(
+    ClientConfig config,
+    {required String inboxId,
+    required String threadId,
+    int? limit,
+    String? after,
+    String? before,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('inbox_id', inboxId);
   sdkValidateUuid('thread_id', threadId);
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 100);
   }
 
-  return (await sdkRequest<ListInboxThreadEmailsResponseSuccess>('GET',
+  return (await sdkRequest<ListInboxThreadEmailsResponseSuccess>(
+          'GET',
           '/inboxes/${SdkUtils.pathSegment('inbox_id', inboxId)}/threads'
               '/${SdkUtils.pathSegment('thread_id', threadId)}/emails',
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'inboxesListThreadEmails',
-          fromJsonRaw: (value) => ListInboxThreadEmailsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListInboxThreadEmailsResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -671,13 +693,15 @@ Future<InboxThreadEmail> inboxesGetThreadEmail(ClientConfig config,
   sdkValidateUuid('thread_id', threadId);
   sdkValidateUuid('email_id', emailId);
 
-  return (await sdkRequest<InboxThreadEmail>('GET',
+  return (await sdkRequest<InboxThreadEmail>(
+          'GET',
           '/inboxes/${SdkUtils.pathSegment('inbox_id', inboxId)}/threads'
               '/${SdkUtils.pathSegment('thread_id', threadId)}/emails'
               '/${SdkUtils.pathSegment('email_id', emailId)}',
           config: config,
           operationId: 'inboxesGetThreadEmail',
-          fromJsonRaw: (value) => InboxThreadEmail.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InboxThreadEmail.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -740,21 +764,21 @@ Future<InboxThreadEmail> inboxesGetThreadEmail(ClientConfig config,
 ///   here. Sending one of them, in any letter case, returns a 422. Header names
 ///   cannot be empty, and names and values cannot contain line breaks or null
 ///   characters, or the request returns a 422. `null` means no custom headers.
-Future<ReplyInboxThreadEmailResponseSuccess>
-    inboxesReplyThreadEmail(ClientConfig config,
-        {required String inboxId,
-        required String threadId,
-        required String emailId,
-        String? idempotencyKey,
-        List<String>? cc,
-        List<String>? bcc,
-        String? html,
-        String? text,
-        String? subject,
-        bool? replyAll,
-        List<Attachment>? attachments,
-        Map<String, String>? headers,
-        RequestOptions? requestOptions}) async {
+Future<ReplyInboxThreadEmailResponseSuccess> inboxesReplyThreadEmail(
+    ClientConfig config,
+    {required String inboxId,
+    required String threadId,
+    required String emailId,
+    String? idempotencyKey,
+    List<String>? cc,
+    List<String>? bcc,
+    String? html,
+    String? text,
+    String? subject,
+    bool? replyAll,
+    List<Attachment>? attachments,
+    Map<String, String>? headers,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('inbox_id', inboxId);
   sdkValidateUuid('thread_id', threadId);
   sdkValidateUuid('email_id', emailId);
@@ -771,7 +795,8 @@ Future<ReplyInboxThreadEmailResponseSuccess>
     validateLength('subject', subject, min: 1, max: 2000);
   }
 
-  return (await sdkRequest<ReplyInboxThreadEmailResponseSuccess>('POST',
+  return (await sdkRequest<ReplyInboxThreadEmailResponseSuccess>(
+          'POST',
           '/inboxes/${SdkUtils.pathSegment('inbox_id', inboxId)}/threads'
               '/${SdkUtils.pathSegment('thread_id', threadId)}/emails'
               '/${SdkUtils.pathSegment('email_id', emailId)}/reply',
@@ -786,9 +811,11 @@ Future<ReplyInboxThreadEmailResponseSuccess>
             'attachments': SdkUtils.optional(attachments),
             'headers': SdkUtils.optional(headers)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Idempotency-Key': idempotencyKey}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Idempotency-Key': idempotencyKey}),
           operationId: 'inboxesReplyThreadEmail',
-          fromJsonRaw: (value) => ReplyInboxThreadEmailResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ReplyInboxThreadEmailResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -845,21 +872,21 @@ Future<ReplyInboxThreadEmailResponseSuccess>
 ///   here. Sending one of them, in any letter case, returns a 422. Header names
 ///   cannot be empty, and names and values cannot contain line breaks or null
 ///   characters, or the request returns a 422. `null` means no custom headers.
-Future<ForwardInboxThreadEmailResponseSuccess>
-    inboxesForwardThreadEmail(ClientConfig config,
-        {required String inboxId,
-        required String threadId,
-        required String emailId,
-        required List<String> to,
-        String? idempotencyKey,
-        List<String>? cc,
-        List<String>? bcc,
-        String? html,
-        String? text,
-        String? subject,
-        List<Attachment>? attachments,
-        Map<String, String>? headers,
-        RequestOptions? requestOptions}) async {
+Future<ForwardInboxThreadEmailResponseSuccess> inboxesForwardThreadEmail(
+    ClientConfig config,
+    {required String inboxId,
+    required String threadId,
+    required String emailId,
+    required List<String> to,
+    String? idempotencyKey,
+    List<String>? cc,
+    List<String>? bcc,
+    String? html,
+    String? text,
+    String? subject,
+    List<Attachment>? attachments,
+    Map<String, String>? headers,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('inbox_id', inboxId);
   sdkValidateUuid('thread_id', threadId);
   sdkValidateUuid('email_id', emailId);
@@ -877,7 +904,8 @@ Future<ForwardInboxThreadEmailResponseSuccess>
     validateLength('subject', subject, min: 1, max: 2000);
   }
 
-  return (await sdkRequest<ForwardInboxThreadEmailResponseSuccess>('POST',
+  return (await sdkRequest<ForwardInboxThreadEmailResponseSuccess>(
+          'POST',
           '/inboxes/${SdkUtils.pathSegment('inbox_id', inboxId)}/threads'
               '/${SdkUtils.pathSegment('thread_id', threadId)}/emails'
               '/${SdkUtils.pathSegment('email_id', emailId)}/forward',
@@ -892,9 +920,12 @@ Future<ForwardInboxThreadEmailResponseSuccess>
             'attachments': SdkUtils.optional(attachments),
             'headers': SdkUtils.optional(headers)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Idempotency-Key': idempotencyKey}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Idempotency-Key': idempotencyKey}),
           operationId: 'inboxesForwardThreadEmail',
-          fromJsonRaw: (value) => ForwardInboxThreadEmailResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ForwardInboxThreadEmailResponseSuccess.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -926,7 +957,8 @@ Future<ListInboxDraftsResponseSuccess> inboxesListDrafts(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'inboxesListDrafts',
-          fromJsonRaw: (value) => ListInboxDraftsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListInboxDraftsResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1029,9 +1061,11 @@ Future<CreateInboxDraftResponseSuccess> inboxesCreateDraft(ClientConfig config,
             'thread_id': SdkUtils.optional(threadId),
             'reply_to_email_id': SdkUtils.optional(replyToEmailId)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'Idempotency-Key': idempotencyKey}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Idempotency-Key': idempotencyKey}),
           operationId: 'inboxesCreateDraft',
-          fromJsonRaw: (value) => CreateInboxDraftResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CreateInboxDraftResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1048,12 +1082,14 @@ Future<InboxDraft> inboxesGetDraft(ClientConfig config,
   sdkValidateUuid('inbox_id', inboxId);
   sdkValidateUuid('draft_id', draftId);
 
-  return (await sdkRequest<InboxDraft>('GET',
+  return (await sdkRequest<InboxDraft>(
+          'GET',
           '/inboxes/${SdkUtils.pathSegment('inbox_id', inboxId)}/drafts'
               '/${SdkUtils.pathSegment('draft_id', draftId)}',
           config: config,
           operationId: 'inboxesGetDraft',
-          fromJsonRaw: (value) => InboxDraft.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InboxDraft.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1116,7 +1152,8 @@ Future<InboxDraft> inboxesUpdateDraft(ClientConfig config,
     validateLength('subject', subject, min: 1, max: 2000);
   }
 
-  return (await sdkRequest<InboxDraft>('PATCH',
+  return (await sdkRequest<InboxDraft>(
+          'PATCH',
           '/inboxes/${SdkUtils.pathSegment('inbox_id', inboxId)}/drafts'
               '/${SdkUtils.pathSegment('draft_id', draftId)}',
           config: config,
@@ -1130,7 +1167,8 @@ Future<InboxDraft> inboxesUpdateDraft(ClientConfig config,
             'attachments': SdkUtils.optional(attachments)
           },
           operationId: 'inboxesUpdateDraft',
-          fromJsonRaw: (value) => InboxDraft.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InboxDraft.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1149,12 +1187,14 @@ Future<RemoveInboxDraftResponseSuccess> inboxesRemoveDraft(ClientConfig config,
   sdkValidateUuid('inbox_id', inboxId);
   sdkValidateUuid('draft_id', draftId);
 
-  return (await sdkRequest<RemoveInboxDraftResponseSuccess>('DELETE',
+  return (await sdkRequest<RemoveInboxDraftResponseSuccess>(
+          'DELETE',
           '/inboxes/${SdkUtils.pathSegment('inbox_id', inboxId)}/drafts'
               '/${SdkUtils.pathSegment('draft_id', draftId)}',
           config: config,
           operationId: 'inboxesRemoveDraft',
-          fromJsonRaw: (value) => RemoveInboxDraftResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RemoveInboxDraftResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -1195,14 +1235,17 @@ Future<SendInboxDraftResponseSuccess> inboxesSendDraft(ClientConfig config,
     validateLength('Idempotency-Key', idempotencyKey, min: 1, max: 256);
   }
 
-  return (await sdkRequest<SendInboxDraftResponseSuccess>('POST',
+  return (await sdkRequest<SendInboxDraftResponseSuccess>(
+          'POST',
           '/inboxes/${SdkUtils.pathSegment('inbox_id', inboxId)}/drafts'
               '/${SdkUtils.pathSegment('draft_id', draftId)}/send',
           config: config,
           body: {'headers': SdkUtils.optional(headers)},
-          extraHeaders: SdkUtils.serializeHeaders({'Idempotency-Key': idempotencyKey}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'Idempotency-Key': idempotencyKey}),
           operationId: 'inboxesSendDraft',
-          fromJsonRaw: (value) => SendInboxDraftResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => SendInboxDraftResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

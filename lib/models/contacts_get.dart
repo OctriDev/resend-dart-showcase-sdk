@@ -6,18 +6,25 @@ part of 'contacts.dart';
 class GetContactResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Unique identifier for the contact.
   final String? id;
+
   /// Email address of the contact.
   final String? email;
+
   /// First name of the contact.
   final String? firstName;
+
   /// Last name of the contact.
   final String? lastName;
+
   /// Timestamp indicating when the contact was created.
   final String? createdAt;
+
   /// Indicates if the contact is unsubscribed.
   final bool? unsubscribed;
+
   /// A map of custom property keys and values.
   final Map<String, Object?>? properties;
 
@@ -52,39 +59,57 @@ class GetContactResponseSuccess implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? unsubscribed = sdkOmittedValue,
     Object? properties = sdkOmittedValue,
-  }) => GetContactResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    firstName: identical(firstName, sdkOmittedValue) ? this.firstName : firstName as String?,
-    lastName: identical(lastName, sdkOmittedValue) ? this.lastName : lastName as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    unsubscribed: identical(unsubscribed, sdkOmittedValue) ? this.unsubscribed : unsubscribed as bool?,
-    properties: identical(properties, sdkOmittedValue) ? this.properties : properties as Map<String, Object?>?,
-  );
+  }) =>
+      GetContactResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        firstName: identical(firstName, sdkOmittedValue)
+            ? this.firstName
+            : firstName as String?,
+        lastName: identical(lastName, sdkOmittedValue)
+            ? this.lastName
+            : lastName as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        unsubscribed: identical(unsubscribed, sdkOmittedValue)
+            ? this.unsubscribed
+            : unsubscribed as bool?,
+        properties: identical(properties, sdkOmittedValue)
+            ? this.properties
+            : properties as Map<String, Object?>?,
+      );
 
-  factory GetContactResponseSuccess.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetContactResponseSuccess(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-    email: json['email'] as String?,
-    firstName: json['first_name'] as String?,
-    lastName: json['last_name'] as String?,
-    createdAt: json['created_at'] as String?,
-    unsubscribed: json['unsubscribed'] as bool?,
-    properties: json['properties'] == null
-      ? null
-      : Map<String, dynamic>.from(json['properties'] as Map).map((key, value) => MapEntry(key, value)),
-  ), json);
+  factory GetContactResponseSuccess.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetContactResponseSuccess(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+            email: json['email'] as String?,
+            firstName: json['first_name'] as String?,
+            lastName: json['last_name'] as String?,
+            createdAt: json['created_at'] as String?,
+            unsubscribed: json['unsubscribed'] as bool?,
+            properties: json['properties'] == null
+                ? null
+                : Map<String, dynamic>.from(json['properties'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-    if (email case final value?) 'email': value,
-    if (firstName case final value?) 'first_name': value,
-    if (lastName case final value?) 'last_name': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (unsubscribed case final value?) 'unsubscribed': value,
-    if (properties case final value?) 'properties': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+        if (email case final value?) 'email': value,
+        if (firstName case final value?) 'first_name': value,
+        if (lastName case final value?) 'last_name': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (unsubscribed case final value?) 'unsubscribed': value,
+        if (properties case final value?) 'properties': value,
+      };
 }

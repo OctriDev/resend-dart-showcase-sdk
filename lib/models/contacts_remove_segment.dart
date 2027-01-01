@@ -6,14 +6,18 @@ part of 'contacts.dart';
 class RemoveContactFromSegmentResponseSuccess implements SdkJsonModel {
   /// The object type.
   final String? object;
+
   /// The ID of the contact.
   final String? contactId;
+
   /// The ID of the segment.
   final String? segmentId;
+
   /// Indicates whether the contact was successfully removed from the segment.
   final bool? deleted;
 
-  const RemoveContactFromSegmentResponseSuccess({this.object, this.contactId, this.segmentId, this.deleted});
+  const RemoveContactFromSegmentResponseSuccess(
+      {this.object, this.contactId, this.segmentId, this.deleted});
 
   RemoveContactFromSegmentResponseSuccess Function({
     String? object,
@@ -27,26 +31,38 @@ class RemoveContactFromSegmentResponseSuccess implements SdkJsonModel {
     Object? contactId = sdkOmittedValue,
     Object? segmentId = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => RemoveContactFromSegmentResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    contactId: identical(contactId, sdkOmittedValue) ? this.contactId : contactId as String?,
-    segmentId: identical(segmentId, sdkOmittedValue) ? this.segmentId : segmentId as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-  );
+  }) =>
+      RemoveContactFromSegmentResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        contactId: identical(contactId, sdkOmittedValue)
+            ? this.contactId
+            : contactId as String?,
+        segmentId: identical(segmentId, sdkOmittedValue)
+            ? this.segmentId
+            : segmentId as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+      );
 
-  factory RemoveContactFromSegmentResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RemoveContactFromSegmentResponseSuccess(
-    object: json['object'] as String?,
-    contactId: json['contact_id'] as String?,
-    segmentId: json['segment_id'] as String?,
-    deleted: json['deleted'] as bool?,
-  ), json);
+  factory RemoveContactFromSegmentResponseSuccess.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RemoveContactFromSegmentResponseSuccess(
+            object: json['object'] as String?,
+            contactId: json['contact_id'] as String?,
+            segmentId: json['segment_id'] as String?,
+            deleted: json['deleted'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (contactId case final value?) 'contact_id': value,
-    if (segmentId case final value?) 'segment_id': value,
-    if (deleted case final value?) 'deleted': value,
-  };
+        if (object case final value?) 'object': value,
+        if (contactId case final value?) 'contact_id': value,
+        if (segmentId case final value?) 'segment_id': value,
+        if (deleted case final value?) 'deleted': value,
+      };
 }

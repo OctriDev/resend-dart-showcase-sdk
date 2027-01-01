@@ -6,11 +6,13 @@ part of 'suppression.dart';
 class SuppressionAddedEvent implements SdkJsonModel {
   /// The event type.
   final SuppressionAddedEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
   final SuppressionEventData data;
 
-  const SuppressionAddedEvent({required this.type, required this.createdAt, required this.data});
+  const SuppressionAddedEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   SuppressionAddedEvent Function({
     SuppressionAddedEventType type,
@@ -22,42 +24,62 @@ class SuppressionAddedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => SuppressionAddedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SuppressionAddedEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as SuppressionEventData,
-  );
+  }) =>
+      SuppressionAddedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SuppressionAddedEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as SuppressionEventData,
+      );
 
-  factory SuppressionAddedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SuppressionAddedEvent(
-    type: sdkRequired<SuppressionAddedEventType>(
-      json['type'] != null ? SuppressionAddedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<SuppressionEventData>(
-      json['data'] != null ? SuppressionEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory SuppressionAddedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SuppressionAddedEvent(
+            type: sdkRequired<SuppressionAddedEventType>(
+              json['type'] != null
+                  ? SuppressionAddedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<SuppressionEventData>(
+              json['data'] != null
+                  ? SuppressionEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }
 
 class SuppressionEventData implements SdkJsonModel {
   /// Unique identifier for the suppression.
   final String id;
+
   /// Email address that is suppressed.
   final String email;
+
   /// Origin of the suppression.
   final SuppressionEventDataOrigin origin;
+
   /// Identifier of the event that caused the suppression, such as the email that bounced or complained. Null for
   /// manually added suppressions.
   final String? sourceId;
+
   /// Timestamp when the suppression was created.
   final String createdAt;
 
@@ -83,43 +105,59 @@ class SuppressionEventData implements SdkJsonModel {
     Object? origin = sdkOmittedValue,
     Object? sourceId = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => SuppressionEventData(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    origin: identical(origin, sdkOmittedValue) ? this.origin : origin as SuppressionEventDataOrigin,
-    sourceId: identical(sourceId, sdkOmittedValue) ? this.sourceId : sourceId as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-  );
+  }) =>
+      SuppressionEventData(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        origin: identical(origin, sdkOmittedValue)
+            ? this.origin
+            : origin as SuppressionEventDataOrigin,
+        sourceId: identical(sourceId, sdkOmittedValue)
+            ? this.sourceId
+            : sourceId as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+      );
 
-  factory SuppressionEventData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SuppressionEventData(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    origin: sdkRequired<SuppressionEventDataOrigin>(
-      json['origin'] != null ? SuppressionEventDataOrigin.fromJson(json['origin'] as String) : null,
-      'origin',
-    ),
-    sourceId: json['source_id'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-  ), json);
+  factory SuppressionEventData.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SuppressionEventData(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+            origin: sdkRequired<SuppressionEventDataOrigin>(
+              json['origin'] != null
+                  ? SuppressionEventDataOrigin.fromJson(
+                      json['origin'] as String)
+                  : null,
+              'origin',
+            ),
+            sourceId: json['source_id'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'email': email,
-    'origin': origin.toJson(),
-    'source_id': sourceId,
-    'created_at': createdAt,
-  };
+        'id': id,
+        'email': email,
+        'origin': origin.toJson(),
+        'source_id': sourceId,
+        'created_at': createdAt,
+      };
 }
 
 class SuppressionRemovedEvent implements SdkJsonModel {
   /// The event type.
   final SuppressionRemovedEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
   final SuppressionEventData data;
 
-  const SuppressionRemovedEvent({required this.type, required this.createdAt, required this.data});
+  const SuppressionRemovedEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   SuppressionRemovedEvent Function({
     SuppressionRemovedEventType type,
@@ -131,28 +169,44 @@ class SuppressionRemovedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => SuppressionRemovedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SuppressionRemovedEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as SuppressionEventData,
-  );
+  }) =>
+      SuppressionRemovedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SuppressionRemovedEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as SuppressionEventData,
+      );
 
-  factory SuppressionRemovedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SuppressionRemovedEvent(
-    type: sdkRequired<SuppressionRemovedEventType>(
-      json['type'] != null ? SuppressionRemovedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<SuppressionEventData>(
-      json['data'] != null ? SuppressionEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory SuppressionRemovedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SuppressionRemovedEvent(
+            type: sdkRequired<SuppressionRemovedEventType>(
+              json['type'] != null
+                  ? SuppressionRemovedEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<SuppressionEventData>(
+              json['data'] != null
+                  ? SuppressionEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }

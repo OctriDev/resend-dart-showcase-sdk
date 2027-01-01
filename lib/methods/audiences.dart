@@ -14,14 +14,16 @@ import '../types.dart';
 /// [name] The name of the audience you want to create.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<CreateAudienceResponseSuccess> audiencesCreate(ClientConfig config,
     {required String name, RequestOptions? requestOptions}) async {
   return (await sdkRequest<CreateAudienceResponseSuccess>('POST', '/audiences',
           config: config,
           body: {'name': name},
           operationId: 'audiencesCreate',
-          fromJsonRaw: (value) => CreateAudienceResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CreateAudienceResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -33,13 +35,15 @@ Future<CreateAudienceResponseSuccess> audiencesCreate(ClientConfig config,
 /// Deprecated: Use Segments instead. These endpoints still work, but will be removed in the future.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<ListAudiencesResponseSuccess> audiencesList(ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<ListAudiencesResponseSuccess>('GET', '/audiences',
           config: config,
           operationId: 'audiencesList',
-          fromJsonRaw: (value) => ListAudiencesResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListAudiencesResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -52,14 +56,16 @@ Future<ListAudiencesResponseSuccess> audiencesList(ClientConfig config,
 /// [id] The Audience ID.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<RemoveAudienceResponseSuccess> audiencesRemove(ClientConfig config,
     {required String id, RequestOptions? requestOptions}) async {
   return (await sdkRequest<RemoveAudienceResponseSuccess>(
           'DELETE', '/audiences/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'audiencesRemove',
-          fromJsonRaw: (value) => RemoveAudienceResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RemoveAudienceResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -72,14 +78,16 @@ Future<RemoveAudienceResponseSuccess> audiencesRemove(ClientConfig config,
 /// [id] The Audience ID.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<GetAudienceResponseSuccess> audiencesGet(ClientConfig config,
     {required String id, RequestOptions? requestOptions}) async {
   return (await sdkRequest<GetAudienceResponseSuccess>(
           'GET', '/audiences/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'audiencesGet',
-          fromJsonRaw: (value) => GetAudienceResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => GetAudienceResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

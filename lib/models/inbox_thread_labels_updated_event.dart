@@ -6,12 +6,15 @@ part of 'inbox_thread.dart';
 class InboxThreadLabelsUpdatedEvent implements SdkJsonModel {
   /// The event type.
   final InboxThreadLabelsUpdatedEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
+
   /// The data of an `inbox.thread.labels.updated` event. One event carries one label, in either `added` or `removed`.
   final InboxThreadLabelsUpdatedEventData data;
 
-  const InboxThreadLabelsUpdatedEvent({required this.type, required this.createdAt, required this.data});
+  const InboxThreadLabelsUpdatedEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   InboxThreadLabelsUpdatedEvent Function({
     InboxThreadLabelsUpdatedEventType type,
@@ -23,29 +26,45 @@ class InboxThreadLabelsUpdatedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => InboxThreadLabelsUpdatedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as InboxThreadLabelsUpdatedEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as InboxThreadLabelsUpdatedEventData,
-  );
+  }) =>
+      InboxThreadLabelsUpdatedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InboxThreadLabelsUpdatedEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as InboxThreadLabelsUpdatedEventData,
+      );
 
   factory InboxThreadLabelsUpdatedEvent.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InboxThreadLabelsUpdatedEvent(
-    type: sdkRequired<InboxThreadLabelsUpdatedEventType>(
-      json['type'] != null ? InboxThreadLabelsUpdatedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<InboxThreadLabelsUpdatedEventData>(
-      json['data'] != null ? InboxThreadLabelsUpdatedEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          InboxThreadLabelsUpdatedEvent(
+            type: sdkRequired<InboxThreadLabelsUpdatedEventType>(
+              json['type'] != null
+                  ? InboxThreadLabelsUpdatedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<InboxThreadLabelsUpdatedEventData>(
+              json['data'] != null
+                  ? InboxThreadLabelsUpdatedEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }

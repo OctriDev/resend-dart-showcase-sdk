@@ -6,6 +6,7 @@ part of '../resend.dart';
 class BroadcastsNamespace {
   final ClientConfig _config;
   BroadcastsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a broadcast with sender, subject, and segment details. Include `from`, `subject`, and `segment_id`;
   /// optionally provide message content, reply addresses, a topic, or sending and scheduling settings.
   Future<CreateBroadcastResponseSuccess> create(
@@ -60,14 +61,16 @@ class BroadcastsNamespace {
   /// longer need.
   Future<RemoveBroadcastResponseSuccess> remove(
       {required String id, RequestOptions? requestOptions}) async {
-    return broadcasts_methods.broadcastsRemove(_config, id: id, requestOptions: requestOptions);
+    return broadcasts_methods.broadcastsRemove(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Retrieves a single broadcast by its identifier. Use this endpoint to inspect the broadcast's audience, sender,
   /// content, and delivery status.
   Future<GetBroadcastResponseSuccess> get(
       {required String id, RequestOptions? requestOptions}) async {
-    return broadcasts_methods.broadcastsGet(_config, id: id, requestOptions: requestOptions);
+    return broadcasts_methods.broadcastsGet(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Updates the name, audience, sender, content, or topic of an existing broadcast. Supply only the fields you want to
@@ -108,7 +111,8 @@ class BroadcastsNamespace {
       {required String id,
       String? scheduledAt,
       RequestOptions? requestOptions}) async {
-    return broadcasts_methods.broadcastsSend(_config, id: id, scheduledAt: scheduledAt, requestOptions: requestOptions);
+    return broadcasts_methods.broadcastsSend(_config,
+        id: id, scheduledAt: scheduledAt, requestOptions: requestOptions);
   }
 
   /// Cancels a queued or scheduled broadcast. Cancelling a queued broadcast stops further delivery, but does not affect
@@ -118,14 +122,16 @@ class BroadcastsNamespace {
   /// sent are not affected, but no further emails will go out.
   Future<CancelBroadcastResponseSuccess> cancel(
       {required String id, RequestOptions? requestOptions}) async {
-    return broadcasts_methods.broadcastsCancel(_config, id: id, requestOptions: requestOptions);
+    return broadcasts_methods.broadcastsCancel(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Creates a new draft broadcast with the same segment, topic, sender, subject, reply-to, preview text, and content
   /// as the source. The copy is named after the source with " (copy)" appended, truncated to 70 characters.
   Future<DuplicateBroadcastResponseSuccess> duplicate(
       {required String id, RequestOptions? requestOptions}) async {
-    return broadcasts_methods.broadcastsDuplicate(_config, id: id, requestOptions: requestOptions);
+    return broadcasts_methods.broadcastsDuplicate(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Lists recipients of a broadcast filtered by recipient event type, such as opened, clicked, or bounced. Use `type`
@@ -171,5 +177,4 @@ class BroadcastsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

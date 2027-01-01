@@ -11,16 +11,22 @@ class UpdateEmailOptions implements SdkJsonModel {
 
   UpdateEmailOptions Function({String? scheduledAt}) get copyWith => _copyWith;
 
-  UpdateEmailOptions _copyWith({Object? scheduledAt = sdkOmittedValue}) => UpdateEmailOptions(
-    scheduledAt: identical(scheduledAt, sdkOmittedValue) ? this.scheduledAt : scheduledAt as String?,
-  );
+  UpdateEmailOptions _copyWith({Object? scheduledAt = sdkOmittedValue}) =>
+      UpdateEmailOptions(
+        scheduledAt: identical(scheduledAt, sdkOmittedValue)
+            ? this.scheduledAt
+            : scheduledAt as String?,
+      );
 
-  factory UpdateEmailOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateEmailOptions(
-    scheduledAt: json['scheduled_at'] as String?,
-  ), json);
+  factory UpdateEmailOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateEmailOptions(
+            scheduledAt: json['scheduled_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (scheduledAt case final value?) 'scheduled_at': value,
-  };
+        if (scheduledAt case final value?) 'scheduled_at': value,
+      };
 }

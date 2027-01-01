@@ -6,6 +6,7 @@ part of 'contacts.dart';
 class UpdateContactTopicsOptionsTopicsItem implements SdkJsonModel {
   /// The ID of the topic.
   final String? id;
+
   /// The subscription status (opt_in or opt_out).
   final UpdateContactTopicsOptionsTopicsItemSubscription? subscription;
 
@@ -19,27 +20,34 @@ class UpdateContactTopicsOptionsTopicsItem implements SdkJsonModel {
   UpdateContactTopicsOptionsTopicsItem _copyWith({
     Object? id = sdkOmittedValue,
     Object? subscription = sdkOmittedValue,
-  }) => UpdateContactTopicsOptionsTopicsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    subscription: identical(
-      subscription,
-      sdkOmittedValue,
-    ) ? this.subscription : subscription as UpdateContactTopicsOptionsTopicsItemSubscription?,
-  );
+  }) =>
+      UpdateContactTopicsOptionsTopicsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        subscription: identical(
+          subscription,
+          sdkOmittedValue,
+        )
+            ? this.subscription
+            : subscription as UpdateContactTopicsOptionsTopicsItemSubscription?,
+      );
 
-  factory UpdateContactTopicsOptionsTopicsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateContactTopicsOptionsTopicsItem(
-    id: json['id'] as String?,
-    subscription: json['subscription'] != null
-      ? UpdateContactTopicsOptionsTopicsItemSubscription.fromJson(json['subscription'] as String)
-      : null,
-  ), json);
+  factory UpdateContactTopicsOptionsTopicsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateContactTopicsOptionsTopicsItem(
+            id: json['id'] as String?,
+            subscription: json['subscription'] != null
+                ? UpdateContactTopicsOptionsTopicsItemSubscription.fromJson(
+                    json['subscription'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (subscription case final value?) 'subscription': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (subscription case final value?) 'subscription': value.toJson(),
+      };
 }
 
 class UpdateContactTopicsOptions implements SdkJsonModel {
@@ -47,34 +55,45 @@ class UpdateContactTopicsOptions implements SdkJsonModel {
 
   const UpdateContactTopicsOptions({required this.topics});
 
-  UpdateContactTopicsOptions Function({List<UpdateContactTopicsOptionsTopicsItem> topics}) get copyWith => _copyWith;
+  UpdateContactTopicsOptions Function(
+          {List<UpdateContactTopicsOptionsTopicsItem> topics})
+      get copyWith => _copyWith;
 
-  UpdateContactTopicsOptions _copyWith({Object? topics = sdkOmittedValue}) => UpdateContactTopicsOptions(
-    topics: identical(topics, sdkOmittedValue) ? this.topics : topics as List<UpdateContactTopicsOptionsTopicsItem>,
-  );
+  UpdateContactTopicsOptions _copyWith({Object? topics = sdkOmittedValue}) =>
+      UpdateContactTopicsOptions(
+        topics: identical(topics, sdkOmittedValue)
+            ? this.topics
+            : topics as List<UpdateContactTopicsOptionsTopicsItem>,
+      );
 
-  factory UpdateContactTopicsOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateContactTopicsOptions(
-    topics: sdkRequired<List<UpdateContactTopicsOptionsTopicsItem>>(
-      (json['topics'] as List?)?.map(
-        (e) => UpdateContactTopicsOptionsTopicsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'topics',
-    ),
-  ), json);
+  factory UpdateContactTopicsOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateContactTopicsOptions(
+            topics: sdkRequired<List<UpdateContactTopicsOptionsTopicsItem>>(
+              (json['topics'] as List?)
+                  ?.map((e) => UpdateContactTopicsOptionsTopicsItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'topics',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'topics': topics.map((item) => item.toJson()).toList(),
-  };
+        'topics': topics.map((item) => item.toJson()).toList(),
+      };
 }
 
 class UpdateContactTopicsResponseSuccessTopicsItem implements SdkJsonModel {
   /// The ID of the topic.
   final String? id;
+
   /// The subscription status.
   final UpdateContactTopicsResponseSuccessTopicsItemSubscription? subscription;
 
-  const UpdateContactTopicsResponseSuccessTopicsItem({this.id, this.subscription});
+  const UpdateContactTopicsResponseSuccessTopicsItem(
+      {this.id, this.subscription});
 
   UpdateContactTopicsResponseSuccessTopicsItem Function({
     String? id,
@@ -84,38 +103,49 @@ class UpdateContactTopicsResponseSuccessTopicsItem implements SdkJsonModel {
   UpdateContactTopicsResponseSuccessTopicsItem _copyWith({
     Object? id = sdkOmittedValue,
     Object? subscription = sdkOmittedValue,
-  }) => UpdateContactTopicsResponseSuccessTopicsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    subscription: identical(
-      subscription,
-      sdkOmittedValue,
-    ) ? this.subscription : subscription as UpdateContactTopicsResponseSuccessTopicsItemSubscription?,
-  );
+  }) =>
+      UpdateContactTopicsResponseSuccessTopicsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        subscription: identical(
+          subscription,
+          sdkOmittedValue,
+        )
+            ? this.subscription
+            : subscription
+                as UpdateContactTopicsResponseSuccessTopicsItemSubscription?,
+      );
 
-  factory UpdateContactTopicsResponseSuccessTopicsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateContactTopicsResponseSuccessTopicsItem(
-    id: json['id'] as String?,
-    subscription: json['subscription'] != null
-      ? UpdateContactTopicsResponseSuccessTopicsItemSubscription.fromJson(json['subscription'] as String)
-      : null,
-  ), json);
+  factory UpdateContactTopicsResponseSuccessTopicsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateContactTopicsResponseSuccessTopicsItem(
+            id: json['id'] as String?,
+            subscription: json['subscription'] != null
+                ? UpdateContactTopicsResponseSuccessTopicsItemSubscription
+                    .fromJson(json['subscription'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (subscription case final value?) 'subscription': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (subscription case final value?) 'subscription': value.toJson(),
+      };
 }
 
 class UpdateContactTopicsResponseSuccess implements SdkJsonModel {
   /// The object type.
   final String? object;
+
   /// The ID of the contact.
   final String? contactId;
+
   /// Array of updated topic subscriptions.
   final List<UpdateContactTopicsResponseSuccessTopicsItem>? topics;
 
-  const UpdateContactTopicsResponseSuccess({this.object, this.contactId, this.topics});
+  const UpdateContactTopicsResponseSuccess(
+      {this.object, this.contactId, this.topics});
 
   UpdateContactTopicsResponseSuccess Function({
     String? object,
@@ -127,28 +157,41 @@ class UpdateContactTopicsResponseSuccess implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? contactId = sdkOmittedValue,
     Object? topics = sdkOmittedValue,
-  }) => UpdateContactTopicsResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    contactId: identical(contactId, sdkOmittedValue) ? this.contactId : contactId as String?,
-    topics: identical(
-      topics,
-      sdkOmittedValue,
-    ) ? this.topics : topics as List<UpdateContactTopicsResponseSuccessTopicsItem>?,
-  );
+  }) =>
+      UpdateContactTopicsResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        contactId: identical(contactId, sdkOmittedValue)
+            ? this.contactId
+            : contactId as String?,
+        topics: identical(
+          topics,
+          sdkOmittedValue,
+        )
+            ? this.topics
+            : topics as List<UpdateContactTopicsResponseSuccessTopicsItem>?,
+      );
 
-  factory UpdateContactTopicsResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateContactTopicsResponseSuccess(
-    object: json['object'] as String?,
-    contactId: json['contact_id'] as String?,
-    topics: (json['topics'] as List?)?.map(
-      (e) => UpdateContactTopicsResponseSuccessTopicsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory UpdateContactTopicsResponseSuccess.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateContactTopicsResponseSuccess(
+            object: json['object'] as String?,
+            contactId: json['contact_id'] as String?,
+            topics: (json['topics'] as List?)
+                ?.map((e) =>
+                    UpdateContactTopicsResponseSuccessTopicsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (contactId case final value?) 'contact_id': value,
-    if (topics case final value?) 'topics': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (contactId case final value?) 'contact_id': value,
+        if (topics case final value?)
+          'topics': value.map((item) => item.toJson()).toList(),
+      };
 }

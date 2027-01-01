@@ -6,22 +6,31 @@ part of 'domains.dart';
 class Domain implements SdkJsonModel {
   /// The type of object.
   final String? object;
+
   /// The ID of the domain.
   final String? id;
+
   /// The name of the domain.
   final String? name;
+
   /// The status of the domain.
   final DomainStatus? status;
+
   /// The date and time the domain was created.
   final String? createdAt;
+
   /// The region where the domain is hosted.
   final String? region;
+
   /// Whether open tracking is enabled for this domain.
   final bool? openTracking;
+
   /// Whether click tracking is enabled for this domain.
   final bool? clickTracking;
+
   /// The subdomain used for click and open tracking.
   final String? trackingSubdomain;
+
   /// Configure the domain capabilities for sending and receiving emails. At least one capability must be enabled.
   final DomainCapabilities? capabilities;
   final List<DomainRecord>? records;
@@ -66,51 +75,78 @@ class Domain implements SdkJsonModel {
     Object? trackingSubdomain = sdkOmittedValue,
     Object? capabilities = sdkOmittedValue,
     Object? records = sdkOmittedValue,
-  }) => Domain(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as DomainStatus?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    openTracking: identical(openTracking, sdkOmittedValue) ? this.openTracking : openTracking as bool?,
-    clickTracking: identical(clickTracking, sdkOmittedValue) ? this.clickTracking : clickTracking as bool?,
-    trackingSubdomain: identical(
-      trackingSubdomain,
-      sdkOmittedValue,
-    ) ? this.trackingSubdomain : trackingSubdomain as String?,
-    capabilities: identical(capabilities, sdkOmittedValue) ? this.capabilities : capabilities as DomainCapabilities?,
-    records: identical(records, sdkOmittedValue) ? this.records : records as List<DomainRecord>?,
-  );
+  }) =>
+      Domain(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as DomainStatus?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        openTracking: identical(openTracking, sdkOmittedValue)
+            ? this.openTracking
+            : openTracking as bool?,
+        clickTracking: identical(clickTracking, sdkOmittedValue)
+            ? this.clickTracking
+            : clickTracking as bool?,
+        trackingSubdomain: identical(
+          trackingSubdomain,
+          sdkOmittedValue,
+        )
+            ? this.trackingSubdomain
+            : trackingSubdomain as String?,
+        capabilities: identical(capabilities, sdkOmittedValue)
+            ? this.capabilities
+            : capabilities as DomainCapabilities?,
+        records: identical(records, sdkOmittedValue)
+            ? this.records
+            : records as List<DomainRecord>?,
+      );
 
-  factory Domain.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Domain(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    status: json['status'] != null ? DomainStatus.fromJson(json['status'] as String) : null,
-    createdAt: json['created_at'] as String?,
-    region: json['region'] as String?,
-    openTracking: json['open_tracking'] as bool?,
-    clickTracking: json['click_tracking'] as bool?,
-    trackingSubdomain: json['tracking_subdomain'] as String?,
-    capabilities: json['capabilities'] != null ? DomainCapabilities.fromJson(
-      json['capabilities'] as Map<String, dynamic>
-    ) : null,
-    records: (json['records'] as List?)?.map((e) => DomainRecord.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory Domain.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Domain(
+        object: json['object'] as String?,
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+        status: json['status'] != null
+            ? DomainStatus.fromJson(json['status'] as String)
+            : null,
+        createdAt: json['created_at'] as String?,
+        region: json['region'] as String?,
+        openTracking: json['open_tracking'] as bool?,
+        clickTracking: json['click_tracking'] as bool?,
+        trackingSubdomain: json['tracking_subdomain'] as String?,
+        capabilities: json['capabilities'] != null
+            ? DomainCapabilities.fromJson(
+                json['capabilities'] as Map<String, dynamic>)
+            : null,
+        records: (json['records'] as List?)
+            ?.map((e) => DomainRecord.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (region case final value?) 'region': value,
-    if (openTracking case final value?) 'open_tracking': value,
-    if (clickTracking case final value?) 'click_tracking': value,
-    if (trackingSubdomain case final value?) 'tracking_subdomain': value,
-    if (capabilities case final value?) 'capabilities': value.toJson(),
-    if (records case final value?) 'records': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (region case final value?) 'region': value,
+        if (openTracking case final value?) 'open_tracking': value,
+        if (clickTracking case final value?) 'click_tracking': value,
+        if (trackingSubdomain case final value?) 'tracking_subdomain': value,
+        if (capabilities case final value?) 'capabilities': value.toJson(),
+        if (records case final value?)
+          'records': value.map((item) => item.toJson()).toList(),
+      };
 }

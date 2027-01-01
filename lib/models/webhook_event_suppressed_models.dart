@@ -6,10 +6,13 @@ part of 'webhook_event_suppressed.dart';
 class WebhookEventSuppressed implements SdkJsonModel {
   /// Array of SMTP diagnostic responses from the receiving server, one entry per recipient.
   final List<String> diagnosticCode;
+
   /// Detailed suppression message describing why the email was suppressed.
   final String message;
+
   /// Reason the address is suppressed.
   final WebhookEventSuppressedReason reason;
+
   /// Suppression type.
   final WebhookEventSuppressedType type;
 
@@ -32,34 +35,53 @@ class WebhookEventSuppressed implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? reason = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => WebhookEventSuppressed(
-    diagnosticCode: identical(diagnosticCode, sdkOmittedValue) ? this.diagnosticCode : diagnosticCode as List<String>,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as WebhookEventSuppressedReason,
-    type: identical(type, sdkOmittedValue) ? this.type : type as WebhookEventSuppressedType,
-  );
+  }) =>
+      WebhookEventSuppressed(
+        diagnosticCode: identical(diagnosticCode, sdkOmittedValue)
+            ? this.diagnosticCode
+            : diagnosticCode as List<String>,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as WebhookEventSuppressedReason,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as WebhookEventSuppressedType,
+      );
 
-  factory WebhookEventSuppressed.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookEventSuppressed(
-    diagnosticCode: sdkRequired<List<String>>(
-      (json['diagnosticCode'] as List?)?.map((e) => e as String).toList(),
-      'diagnosticCode',
-    ),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    reason: sdkRequired<WebhookEventSuppressedReason>(
-      json['reason'] != null ? WebhookEventSuppressedReason.fromJson(json['reason'] as String) : null,
-      'reason',
-    ),
-    type: sdkRequired<WebhookEventSuppressedType>(
-      json['type'] != null ? WebhookEventSuppressedType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory WebhookEventSuppressed.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookEventSuppressed(
+            diagnosticCode: sdkRequired<List<String>>(
+              (json['diagnosticCode'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'diagnosticCode',
+            ),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+            reason: sdkRequired<WebhookEventSuppressedReason>(
+              json['reason'] != null
+                  ? WebhookEventSuppressedReason.fromJson(
+                      json['reason'] as String)
+                  : null,
+              'reason',
+            ),
+            type: sdkRequired<WebhookEventSuppressedType>(
+              json['type'] != null
+                  ? WebhookEventSuppressedType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'diagnosticCode': diagnosticCode,
-    'message': message,
-    'reason': reason.toJson(),
-    'type': type.toJson(),
-  };
+        'diagnosticCode': diagnosticCode,
+        'message': message,
+        'reason': reason.toJson(),
+        'type': type.toJson(),
+      };
 }

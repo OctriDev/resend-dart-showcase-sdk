@@ -6,12 +6,15 @@ part of 'templates.dart';
 class TemplateVariableInput implements SdkJsonModel {
   /// The key of the variable.
   final String key;
+
   /// The type of the variable.
   final TemplateVariableInputType type;
+
   /// The fallback value of the variable.
   final TemplateVariableInputFallbackValue? fallbackValue;
 
-  const TemplateVariableInput({required this.key, required this.type, this.fallbackValue});
+  const TemplateVariableInput(
+      {required this.key, required this.type, this.fallbackValue});
 
   TemplateVariableInput Function({
     String key,
@@ -23,72 +26,106 @@ class TemplateVariableInput implements SdkJsonModel {
     Object? key = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? fallbackValue = sdkOmittedValue,
-  }) => TemplateVariableInput(
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as TemplateVariableInputType,
-    fallbackValue: identical(
-      fallbackValue,
-      sdkOmittedValue,
-    ) ? this.fallbackValue : fallbackValue as TemplateVariableInputFallbackValue?,
-  );
+  }) =>
+      TemplateVariableInput(
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TemplateVariableInputType,
+        fallbackValue: identical(
+          fallbackValue,
+          sdkOmittedValue,
+        )
+            ? this.fallbackValue
+            : fallbackValue as TemplateVariableInputFallbackValue?,
+      );
 
-  factory TemplateVariableInput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TemplateVariableInput(
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    type: sdkRequired<TemplateVariableInputType>(
-      json['type'] != null ? TemplateVariableInputType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fallbackValue: json['fallback_value'] != null
-      ? TemplateVariableInputFallbackValue.fromJson(json['fallback_value'])
-      : null,
-  ), json);
+  factory TemplateVariableInput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TemplateVariableInput(
+            key: sdkRequired<String>(json['key'] as String?, 'key'),
+            type: sdkRequired<TemplateVariableInputType>(
+              json['type'] != null
+                  ? TemplateVariableInputType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fallbackValue: json['fallback_value'] != null
+                ? TemplateVariableInputFallbackValue.fromJson(
+                    json['fallback_value'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key': key,
-    'type': type.toJson(),
-    if (fallbackValue case final value?) 'fallback_value': value.toJson(),
-  };
+        'key': key,
+        'type': type.toJson(),
+        if (fallbackValue case final value?) 'fallback_value': value.toJson(),
+      };
 }
 
 sealed class TemplateVariableInputFallbackValue extends SdkUnion {
   const TemplateVariableInputFallbackValue();
   factory TemplateVariableInputFallbackValue.fromJson(Object? json) {
-    if (json is String) { return TemplateVariableInputFallbackValueString(json); }
-    if (json is num) { return TemplateVariableInputFallbackValueDouble(json.toDouble()); }
-    if (json is bool) { return TemplateVariableInputFallbackValueBool(json); }
-    if (json is List) { return TemplateVariableInputFallbackValueList(json.map((item) => item).toList()); }
-    if (json is Map) { return TemplateVariableInputFallbackValueMap(Map<String, Object?>.from(json)); }
-    throw FormatException("No variant matched for TemplateVariableInputFallbackValue");
+    if (json is String) {
+      return TemplateVariableInputFallbackValueString(json);
+    }
+    if (json is num) {
+      return TemplateVariableInputFallbackValueDouble(json.toDouble());
+    }
+    if (json is bool) {
+      return TemplateVariableInputFallbackValueBool(json);
+    }
+    if (json is List) {
+      return TemplateVariableInputFallbackValueList(
+          json.map((item) => item).toList());
+    }
+    if (json is Map) {
+      return TemplateVariableInputFallbackValueMap(
+          Map<String, Object?>.from(json));
+    }
+    throw FormatException(
+        "No variant matched for TemplateVariableInputFallbackValue");
   }
 }
 
-final class TemplateVariableInputFallbackValueString extends TemplateVariableInputFallbackValue {
+final class TemplateVariableInputFallbackValueString
+    extends TemplateVariableInputFallbackValue {
   final String value;
   const TemplateVariableInputFallbackValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class TemplateVariableInputFallbackValueDouble extends TemplateVariableInputFallbackValue {
+final class TemplateVariableInputFallbackValueDouble
+    extends TemplateVariableInputFallbackValue {
   final double value;
   const TemplateVariableInputFallbackValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class TemplateVariableInputFallbackValueBool extends TemplateVariableInputFallbackValue {
+final class TemplateVariableInputFallbackValueBool
+    extends TemplateVariableInputFallbackValue {
   final bool value;
   const TemplateVariableInputFallbackValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class TemplateVariableInputFallbackValueMap extends TemplateVariableInputFallbackValue {
+final class TemplateVariableInputFallbackValueMap
+    extends TemplateVariableInputFallbackValue {
   final Map<String, Object?> value;
   const TemplateVariableInputFallbackValueMap(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class TemplateVariableInputFallbackValueList extends TemplateVariableInputFallbackValue {
+final class TemplateVariableInputFallbackValueList
+    extends TemplateVariableInputFallbackValue {
   final List<dynamic> value;
   const TemplateVariableInputFallbackValueList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

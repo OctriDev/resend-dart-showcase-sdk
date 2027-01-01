@@ -6,6 +6,7 @@ part of '../resend.dart';
 class ReceivingEmailsNamespace {
   final ClientConfig _config;
   ReceivingEmailsNamespace(ClientConfig config) : _config = config;
+
   /// Lists received emails with cursor-based pagination. Use `limit` to control the number of results and `after` or
   /// `before` to select a pagination cursor; the cursor parameters cannot be used together.
   Future<ListReceivedEmailsResponse> list(
@@ -26,7 +27,8 @@ class ReceivingEmailsNamespace {
   /// message content, headers, recipients, receipt time, and attachments.
   Future<GetReceivedEmailResponse> get(
       {required String emailId, RequestOptions? requestOptions}) async {
-    return receiving_emails_methods.get(_config, emailId: emailId, requestOptions: requestOptions);
+    return receiving_emails_methods.get(_config,
+        emailId: emailId, requestOptions: requestOptions);
   }
 
   /// Lists attachments for a received email. Use `email_id` to select the email and `after` or `before` to navigate
@@ -60,5 +62,4 @@ class ReceivingEmailsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

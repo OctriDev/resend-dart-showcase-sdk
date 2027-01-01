@@ -6,29 +6,37 @@ part of 'domains.dart';
 class VerifyDomainResponse implements SdkJsonModel {
   /// The type of object.
   final String? object;
+
   /// The ID of the domain.
   final String? id;
 
   const VerifyDomainResponse({this.object, this.id});
 
-  VerifyDomainResponse Function({String? object, String? id}) get copyWith => _copyWith;
+  VerifyDomainResponse Function({String? object, String? id}) get copyWith =>
+      _copyWith;
 
   VerifyDomainResponse _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => VerifyDomainResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  }) =>
+      VerifyDomainResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory VerifyDomainResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VerifyDomainResponse(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-  ), json);
+  factory VerifyDomainResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VerifyDomainResponse(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+      };
 }

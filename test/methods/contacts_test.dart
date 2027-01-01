@@ -5,7 +5,8 @@ import 'dart:convert';
 
 import 'package:octridev_resend/octridev_resend.dart';
 import 'package:octridev_resend/methods/contacts.dart' as contacts_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,7 +14,8 @@ void main() {
   groupMethodTests('contacts', (config) {
     test('contactsAddSegment', () async {
       final example = MethodExample('contactsAddSegment');
-      final actual = await contacts_methods.contactsAddSegment(config, contactId: 'contact-1', segmentId: 'segment-1');
+      final actual = await contacts_methods.contactsAddSegment(config,
+          contactId: 'contact-1', segmentId: 'segment-1');
       example.expectAnswer(actual);
     });
 
@@ -26,8 +28,13 @@ void main() {
         lastName: 'Wozniak',
         unsubscribed: false,
         properties: {'key': 'key'},
-        segments: [CreateContactOptionsSegmentsItem.fromJson({'id': 'id-1'})],
-        topics: [CreateContactOptionsTopicsItem.fromJson({'id': 'id-1', 'subscription': 'opt_in'})],
+        segments: [
+          CreateContactOptionsSegmentsItem.fromJson({'id': 'id-1'})
+        ],
+        topics: [
+          CreateContactOptionsTopicsItem.fromJson(
+              {'id': 'id-1', 'subscription': 'opt_in'})
+        ],
         audienceId: '78261eea-8f8b-4381-83c6-79fa7120f1cf',
       );
       example.expectAnswer(actual);
@@ -37,11 +44,13 @@ void main() {
       final example = MethodExample('contactsCreateImport');
       final actual = await contacts_methods.contactsCreateImport(
         config,
-        file: SdkUploadFile(utf8.encode(example.argument('file') as String), filename: 'mock.bin'),
+        file: SdkUploadFile(utf8.encode(example.argument('file') as String),
+            filename: 'mock.bin'),
         columnMap: example.argument('columnMap') as String,
         onConflict: CreateContactImportOptionsOnConflict.fromJson('skip'),
         segments: '[{"id":"78261eea-8f8b-4381-83c6-79fa7120f1cf"}]',
-        topics: '[{"id":"b6d24b8e-af0b-4c3c-be0c-359bbd97381e","subscription":"opt_in"}]',
+        topics:
+            '[{"id":"b6d24b8e-af0b-4c3c-be0c-359bbd97381e","subscription":"opt_in"}]',
       );
       example.expectAnswer(actual);
     });
@@ -54,13 +63,15 @@ void main() {
 
     test('contactsGetImport', () async {
       final example = MethodExample('contactsGetImport');
-      final actual = await contacts_methods.contactsGetImport(config, id: '00000000-0000-4000-8000-000000000000');
+      final actual = await contacts_methods.contactsGetImport(config,
+          id: '00000000-0000-4000-8000-000000000000');
       example.expectAnswer(actual);
     });
 
     test('contactsList', () async {
       final example = MethodExample('contactsList');
-      final actual = await contacts_methods.contactsList(config, limit: 1, after: 'after', before: 'before');
+      final actual = await contacts_methods.contactsList(config,
+          limit: 1, after: 'after', before: 'before');
       example.expectAnswer(actual);
     });
 
@@ -135,7 +146,10 @@ void main() {
       final actual = await contacts_methods.contactsUpdateTopics(
         config,
         contactId: 'contact-1',
-        topics: [UpdateContactTopicsOptionsTopicsItem.fromJson({'id': 'id-1', 'subscription': 'opt_in'})],
+        topics: [
+          UpdateContactTopicsOptionsTopicsItem.fromJson(
+              {'id': 'id-1', 'subscription': 'opt_in'})
+        ],
       );
       example.expectAnswer(actual);
     });

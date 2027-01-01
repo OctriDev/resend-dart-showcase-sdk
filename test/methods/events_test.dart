@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_resend/methods/events.dart' as events_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -10,25 +11,29 @@ void main() {
   groupMethodTests('events', (config) {
     test('eventsCreate', () async {
       final example = MethodExample('eventsCreate');
-      final actual = await events_methods.eventsCreate(config, name: 'Example Name', schema: {});
+      final actual = await events_methods
+          .eventsCreate(config, name: 'Example Name', schema: {});
       example.expectAnswer(actual);
     });
 
     test('eventsGet', () async {
       final example = MethodExample('eventsGet');
-      final actual = await events_methods.eventsGet(config, identifier: 'identifier');
+      final actual =
+          await events_methods.eventsGet(config, identifier: 'identifier');
       example.expectAnswer(actual);
     });
 
     test('eventsList', () async {
       final example = MethodExample('eventsList');
-      final actual = await events_methods.eventsList(config, limit: 1, after: 'after', before: 'before');
+      final actual = await events_methods.eventsList(config,
+          limit: 1, after: 'after', before: 'before');
       example.expectAnswer(actual);
     });
 
     test('eventsRemove', () async {
       final example = MethodExample('eventsRemove');
-      final actual = await events_methods.eventsRemove(config, identifier: 'identifier');
+      final actual =
+          await events_methods.eventsRemove(config, identifier: 'identifier');
       example.expectAnswer(actual);
     });
 
@@ -46,7 +51,8 @@ void main() {
 
     test('eventsUpdate', () async {
       final example = MethodExample('eventsUpdate');
-      final actual = await events_methods.eventsUpdate(config, identifier: 'identifier', schema: {});
+      final actual = await events_methods
+          .eventsUpdate(config, identifier: 'identifier', schema: {});
       example.expectAnswer(actual);
     });
   });

@@ -6,6 +6,7 @@ part of '../resend.dart';
 class ContactPropertiesNamespace {
   final ClientConfig _config;
   ContactPropertiesNamespace(ClientConfig config) : _config = config;
+
   /// Creates a custom property that you can use to store contact data. Supply `key` and `type`; use `fallback_value` to
   /// provide a default that matches the selected type.
   Future<CreateContactPropertyResponseSuccess> create(
@@ -42,7 +43,8 @@ class ContactPropertiesNamespace {
   /// creation timestamp.
   Future<GetContactPropertyResponseSuccess> get(
       {required String id, RequestOptions? requestOptions}) async {
-    return contact_properties_methods.contactPropertiesGet(_config, id: id, requestOptions: requestOptions);
+    return contact_properties_methods.contactPropertiesGet(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Updates the fallback value for an existing contact property. Supply a `fallback_value` that matches the property’s
@@ -62,7 +64,7 @@ class ContactPropertiesNamespace {
   /// Deletes an existing contact property. Use the property ID to select the property you want to remove.
   Future<RemoveContactPropertyResponseSuccess> remove(
       {required String id, RequestOptions? requestOptions}) async {
-    return contact_properties_methods.contactPropertiesRemove(_config, id: id, requestOptions: requestOptions);
+    return contact_properties_methods.contactPropertiesRemove(_config,
+        id: id, requestOptions: requestOptions);
   }
-
 }

@@ -6,35 +6,46 @@ part of 'automations.dart';
 class StopAutomationResponse implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// The ID of the stopped automation.
   final String? id;
+
   /// The status of the automation after stopping.
   final String? status;
 
   const StopAutomationResponse({this.object, this.id, this.status});
 
-  StopAutomationResponse Function({String? object, String? id, String? status}) get copyWith => _copyWith;
+  StopAutomationResponse Function({String? object, String? id, String? status})
+      get copyWith => _copyWith;
 
   StopAutomationResponse _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => StopAutomationResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+  }) =>
+      StopAutomationResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+      );
 
-  factory StopAutomationResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(StopAutomationResponse(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-    status: json['status'] as String?,
-  ), json);
+  factory StopAutomationResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          StopAutomationResponse(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+            status: json['status'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-    if (status case final value?) 'status': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+        if (status case final value?) 'status': value,
+      };
 }

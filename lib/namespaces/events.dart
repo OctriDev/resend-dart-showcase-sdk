@@ -6,13 +6,15 @@ part of '../resend.dart';
 class EventsNamespace {
   final ClientConfig _config;
   EventsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a new event with a name and an optional payload schema. The `name` cannot start with the reserved
   /// `resend:` prefix, and schema fields support the types `string`, `number`, `boolean`, and `date`.
   Future<CreateEventResponse> create(
       {required String name,
       Map<String, dynamic>? schema,
       RequestOptions? requestOptions}) async {
-    return events_methods.eventsCreate(_config, name: name, schema: schema, requestOptions: requestOptions);
+    return events_methods.eventsCreate(_config,
+        name: name, schema: schema, requestOptions: requestOptions);
   }
 
   /// Lists events available to your account. Use `after` or `before` to navigate results, and `limit` to control the
@@ -53,7 +55,8 @@ class EventsNamespace {
   /// payload schema, and timestamps you need.
   Future<Event> get(
       {required String identifier, RequestOptions? requestOptions}) async {
-    return events_methods.eventsGet(_config, identifier: identifier, requestOptions: requestOptions);
+    return events_methods.eventsGet(_config,
+        identifier: identifier, requestOptions: requestOptions);
   }
 
   /// Updates the payload schema for an existing event. Supply `schema` as a flat key/type map using `string`, `number`,
@@ -62,14 +65,15 @@ class EventsNamespace {
       {required String identifier,
       required Map<String, dynamic>? schema,
       RequestOptions? requestOptions}) async {
-    return events_methods.eventsUpdate(_config, identifier: identifier, schema: schema, requestOptions: requestOptions);
+    return events_methods.eventsUpdate(_config,
+        identifier: identifier, schema: schema, requestOptions: requestOptions);
   }
 
   /// Deletes an event identified by its UUID or name. Use the `identifier` path parameter to specify which event to
   /// remove; the response indicates whether the event was deleted.
   Future<RemoveEventResponse> remove(
       {required String identifier, RequestOptions? requestOptions}) async {
-    return events_methods.eventsRemove(_config, identifier: identifier, requestOptions: requestOptions);
+    return events_methods.eventsRemove(_config,
+        identifier: identifier, requestOptions: requestOptions);
   }
-
 }

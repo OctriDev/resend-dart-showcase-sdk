@@ -6,14 +6,19 @@ part of 'contact_properties.dart';
 class GetContactPropertyResponseSuccess implements SdkJsonModel {
   /// The object type.
   final String? object;
+
   /// The ID of the contact property.
   final String? id;
+
   /// The property key.
   final String? key;
+
   /// The property type.
   final String? type;
+
   /// The default value when the property is not set for a contact.
   final GetContactPropertyResponseSuccessFallbackValue? fallbackValue;
+
   /// Timestamp indicating when the contact property was created.
   final String? createdAt;
 
@@ -42,60 +47,80 @@ class GetContactPropertyResponseSuccess implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? fallbackValue = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => GetContactPropertyResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    key: identical(key, sdkOmittedValue) ? this.key : key as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    fallbackValue: identical(
-      fallbackValue,
-      sdkOmittedValue,
-    ) ? this.fallbackValue : fallbackValue as GetContactPropertyResponseSuccessFallbackValue?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      GetContactPropertyResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        key: identical(key, sdkOmittedValue) ? this.key : key as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        fallbackValue: identical(
+          fallbackValue,
+          sdkOmittedValue,
+        )
+            ? this.fallbackValue
+            : fallbackValue as GetContactPropertyResponseSuccessFallbackValue?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory GetContactPropertyResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetContactPropertyResponseSuccess(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-    key: json['key'] as String?,
-    type: json['type'] as String?,
-    fallbackValue: json['fallback_value'] != null
-      ? GetContactPropertyResponseSuccessFallbackValue.fromJson(json['fallback_value'])
-      : null,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory GetContactPropertyResponseSuccess.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetContactPropertyResponseSuccess(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+            key: json['key'] as String?,
+            type: json['type'] as String?,
+            fallbackValue: json['fallback_value'] != null
+                ? GetContactPropertyResponseSuccessFallbackValue.fromJson(
+                    json['fallback_value'])
+                : null,
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-    if (key case final value?) 'key': value,
-    if (type case final value?) 'type': value,
-    if (fallbackValue case final value?) 'fallback_value': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+        if (key case final value?) 'key': value,
+        if (type case final value?) 'type': value,
+        if (fallbackValue case final value?) 'fallback_value': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 sealed class GetContactPropertyResponseSuccessFallbackValue extends SdkUnion {
   const GetContactPropertyResponseSuccessFallbackValue();
-  factory GetContactPropertyResponseSuccessFallbackValue.fromJson(Object? json) {
-    if (json is String) { return GetContactPropertyResponseSuccessFallbackValueString(json); }
-    if (json is num) { return GetContactPropertyResponseSuccessFallbackValueDouble(json.toDouble()); }
-    throw FormatException("No variant matched for GetContactPropertyResponseSuccessFallbackValue");
+  factory GetContactPropertyResponseSuccessFallbackValue.fromJson(
+      Object? json) {
+    if (json is String) {
+      return GetContactPropertyResponseSuccessFallbackValueString(json);
+    }
+    if (json is num) {
+      return GetContactPropertyResponseSuccessFallbackValueDouble(
+          json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for GetContactPropertyResponseSuccessFallbackValue");
   }
 }
 
 final class GetContactPropertyResponseSuccessFallbackValueString
-  extends GetContactPropertyResponseSuccessFallbackValue {
+    extends GetContactPropertyResponseSuccessFallbackValue {
   final String value;
   const GetContactPropertyResponseSuccessFallbackValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class GetContactPropertyResponseSuccessFallbackValueDouble
-  extends GetContactPropertyResponseSuccessFallbackValue {
+    extends GetContactPropertyResponseSuccessFallbackValue {
   final double value;
   const GetContactPropertyResponseSuccessFallbackValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

@@ -6,10 +6,12 @@ part of 'contact_topics.dart';
 class ContactTopicsEventDataTopicsItem implements SdkJsonModel {
   /// Unique identifier for the topic.
   final String id;
+
   /// The new subscription status for this topic.
   final ContactTopicsEventDataTopicsItemSubscription subscription;
 
-  const ContactTopicsEventDataTopicsItem({required this.id, required this.subscription});
+  const ContactTopicsEventDataTopicsItem(
+      {required this.id, required this.subscription});
 
   ContactTopicsEventDataTopicsItem Function({
     String id,
@@ -19,35 +21,44 @@ class ContactTopicsEventDataTopicsItem implements SdkJsonModel {
   ContactTopicsEventDataTopicsItem _copyWith({
     Object? id = sdkOmittedValue,
     Object? subscription = sdkOmittedValue,
-  }) => ContactTopicsEventDataTopicsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    subscription: identical(
-      subscription,
-      sdkOmittedValue,
-    ) ? this.subscription : subscription as ContactTopicsEventDataTopicsItemSubscription,
-  );
+  }) =>
+      ContactTopicsEventDataTopicsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        subscription: identical(
+          subscription,
+          sdkOmittedValue,
+        )
+            ? this.subscription
+            : subscription as ContactTopicsEventDataTopicsItemSubscription,
+      );
 
-  factory ContactTopicsEventDataTopicsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ContactTopicsEventDataTopicsItem(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    subscription: sdkRequired<ContactTopicsEventDataTopicsItemSubscription>(
-      json['subscription'] != null
-        ? ContactTopicsEventDataTopicsItemSubscription.fromJson(json['subscription'] as String)
-        : null,
-      'subscription',
-    ),
-  ), json);
+  factory ContactTopicsEventDataTopicsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContactTopicsEventDataTopicsItem(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            subscription:
+                sdkRequired<ContactTopicsEventDataTopicsItemSubscription>(
+              json['subscription'] != null
+                  ? ContactTopicsEventDataTopicsItemSubscription.fromJson(
+                      json['subscription'] as String)
+                  : null,
+              'subscription',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'subscription': subscription.toJson(),
-  };
+        'id': id,
+        'subscription': subscription.toJson(),
+      };
 }
 
 class ContactTopicsEventData implements SdkJsonModel {
   /// Contact's email address.
   final String email;
+
   /// Topics whose subscription changed in this update.
   final List<ContactTopicsEventDataTopicsItem> topics;
 
@@ -61,36 +72,45 @@ class ContactTopicsEventData implements SdkJsonModel {
   ContactTopicsEventData _copyWith({
     Object? email = sdkOmittedValue,
     Object? topics = sdkOmittedValue,
-  }) => ContactTopicsEventData(
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    topics: identical(topics, sdkOmittedValue) ? this.topics : topics as List<ContactTopicsEventDataTopicsItem>,
-  );
+  }) =>
+      ContactTopicsEventData(
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        topics: identical(topics, sdkOmittedValue)
+            ? this.topics
+            : topics as List<ContactTopicsEventDataTopicsItem>,
+      );
 
-  factory ContactTopicsEventData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactTopicsEventData(
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    topics: sdkRequired<List<ContactTopicsEventDataTopicsItem>>(
-      (json['topics'] as List?)?.map(
-        (e) => ContactTopicsEventDataTopicsItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'topics',
-    ),
-  ), json);
+  factory ContactTopicsEventData.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContactTopicsEventData(
+            email: sdkRequired<String>(json['email'] as String?, 'email'),
+            topics: sdkRequired<List<ContactTopicsEventDataTopicsItem>>(
+              (json['topics'] as List?)
+                  ?.map((e) => ContactTopicsEventDataTopicsItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'topics',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'email': email,
-    'topics': topics.map((item) => item.toJson()).toList(),
-  };
+        'email': email,
+        'topics': topics.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ContactTopicsUpdatedEvent implements SdkJsonModel {
   /// The event type.
   final ContactTopicsUpdatedEventType type;
+
   /// Timestamp when the event was emitted.
   final String createdAt;
   final ContactTopicsEventData data;
 
-  const ContactTopicsUpdatedEvent({required this.type, required this.createdAt, required this.data});
+  const ContactTopicsUpdatedEvent(
+      {required this.type, required this.createdAt, required this.data});
 
   ContactTopicsUpdatedEvent Function({
     ContactTopicsUpdatedEventType type,
@@ -102,28 +122,45 @@ class ContactTopicsUpdatedEvent implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ContactTopicsUpdatedEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ContactTopicsUpdatedEventType,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as ContactTopicsEventData,
-  );
+  }) =>
+      ContactTopicsUpdatedEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ContactTopicsUpdatedEventType,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as ContactTopicsEventData,
+      );
 
-  factory ContactTopicsUpdatedEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ContactTopicsUpdatedEvent(
-    type: sdkRequired<ContactTopicsUpdatedEventType>(
-      json['type'] != null ? ContactTopicsUpdatedEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    data: sdkRequired<ContactTopicsEventData>(
-      json['data'] != null ? ContactTopicsEventData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory ContactTopicsUpdatedEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ContactTopicsUpdatedEvent(
+            type: sdkRequired<ContactTopicsUpdatedEventType>(
+              json['type'] != null
+                  ? ContactTopicsUpdatedEventType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            data: sdkRequired<ContactTopicsEventData>(
+              json['data'] != null
+                  ? ContactTopicsEventData.fromJson(
+                      json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'created_at': createdAt,
-    'data': data.toJson(),
-  };
+        'type': type.toJson(),
+        'created_at': createdAt,
+        'data': data.toJson(),
+      };
 }

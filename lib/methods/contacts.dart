@@ -42,7 +42,8 @@ Future<CreateContactResponseSuccess> contactsCreate(ClientConfig config,
             'audience_id': SdkUtils.optional(audienceId)
           },
           operationId: 'contactsCreate',
-          fromJsonRaw: (value) => CreateContactResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CreateContactResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -66,7 +67,8 @@ Future<ListContactsResponseSuccess> contactsList(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'contactsList',
-          fromJsonRaw: (value) => ListContactsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListContactsResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -83,14 +85,14 @@ Future<ListContactsResponseSuccess> contactsList(ClientConfig config,
 /// [segments] JSON-encoded array of segments to add imported contacts to.
 /// [topics] JSON-encoded array of topic subscriptions to apply to imported
 ///   contacts. Each `subscription` must be `opt_in` or `opt_out`.
-Future<CreateContactImportResponseSuccess>
-    contactsCreateImport(ClientConfig config,
-        {required SdkUploadFile file,
-        String? columnMap,
-        CreateContactImportOptionsOnConflict? onConflict,
-        String? segments,
-        String? topics,
-        RequestOptions? requestOptions}) async {
+Future<CreateContactImportResponseSuccess> contactsCreateImport(
+    ClientConfig config,
+    {required SdkUploadFile file,
+    String? columnMap,
+    CreateContactImportOptionsOnConflict? onConflict,
+    String? segments,
+    String? topics,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<CreateContactImportResponseSuccess>(
           'POST', '/contacts/imports',
           config: config,
@@ -103,7 +105,8 @@ Future<CreateContactImportResponseSuccess>
           },
           contentType: 'multipart/form-data',
           operationId: 'contactsCreateImport',
-          fromJsonRaw: (value) => CreateContactImportResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CreateContactImportResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -115,13 +118,13 @@ Future<CreateContactImportResponseSuccess>
 /// [limit] Number of items to return.
 /// [after] Return items after this cursor.
 /// [before] Return items before this cursor.
-Future<ListContactImportsResponseSuccess>
-    contactsListImports(ClientConfig config,
-        {ContactsListImportsStatus? status,
-        int? limit,
-        String? after,
-        String? before,
-        RequestOptions? requestOptions}) async {
+Future<ListContactImportsResponseSuccess> contactsListImports(
+    ClientConfig config,
+    {ContactsListImportsStatus? status,
+    int? limit,
+    String? after,
+    String? before,
+    RequestOptions? requestOptions}) async {
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 100);
   }
@@ -136,7 +139,8 @@ Future<ListContactImportsResponseSuccess>
             'before': before
           },
           operationId: 'contactsListImports',
-          fromJsonRaw: (value) => ListContactImportsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListContactImportsResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -153,7 +157,8 @@ Future<GetContactImportResponseSuccess> contactsGetImport(ClientConfig config,
           'GET', '/contacts/imports/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'contactsGetImport',
-          fromJsonRaw: (value) => GetContactImportResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => GetContactImportResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -168,7 +173,8 @@ Future<GetContactResponseSuccess> contactsGet(ClientConfig config,
           'GET', '/contacts/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'contactsGet',
-          fromJsonRaw: (value) => GetContactResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetContactResponseSuccess.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -202,7 +208,8 @@ Future<UpdateContactResponseSuccess> contactsUpdate(ClientConfig config,
             'properties': SdkUtils.optional(properties)
           },
           operationId: 'contactsUpdate',
-          fromJsonRaw: (value) => UpdateContactResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => UpdateContactResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -217,7 +224,8 @@ Future<RemoveContactResponseSuccess> contactsRemove(ClientConfig config,
           'DELETE', '/contacts/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'contactsRemove',
-          fromJsonRaw: (value) => RemoveContactResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RemoveContactResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -229,13 +237,13 @@ Future<RemoveContactResponseSuccess> contactsRemove(ClientConfig config,
 /// [limit] Number of items to return.
 /// [after] Return items after this cursor.
 /// [before] Return items before this cursor.
-Future<ListContactSegmentsResponseSuccess>
-    contactsListSegments(ClientConfig config,
-        {required String contactId,
-        int? limit,
-        String? after,
-        String? before,
-        RequestOptions? requestOptions}) async {
+Future<ListContactSegmentsResponseSuccess> contactsListSegments(
+    ClientConfig config,
+    {required String contactId,
+    int? limit,
+    String? after,
+    String? before,
+    RequestOptions? requestOptions}) async {
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 100);
   }
@@ -245,7 +253,8 @@ Future<ListContactSegmentsResponseSuccess>
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'contactsListSegments',
-          fromJsonRaw: (value) => ListContactSegmentsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListContactSegmentsResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -255,17 +264,19 @@ Future<ListContactSegmentsResponseSuccess>
 ///
 /// [contactId] The Contact ID or email address.
 /// [segmentId] The Segment ID.
-Future<AddContactToSegmentResponseSuccess>
-    contactsAddSegment(ClientConfig config,
-        {required String contactId,
-        required String segmentId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AddContactToSegmentResponseSuccess>('POST',
+Future<AddContactToSegmentResponseSuccess> contactsAddSegment(
+    ClientConfig config,
+    {required String contactId,
+    required String segmentId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<AddContactToSegmentResponseSuccess>(
+          'POST',
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}/segments'
               '/${SdkUtils.pathSegment('segment_id', segmentId)}',
           config: config,
           operationId: 'contactsAddSegment',
-          fromJsonRaw: (value) => AddContactToSegmentResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AddContactToSegmentResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -275,17 +286,20 @@ Future<AddContactToSegmentResponseSuccess>
 ///
 /// [contactId] The Contact ID or email address.
 /// [segmentId] The Segment ID.
-Future<RemoveContactFromSegmentResponseSuccess>
-    contactsRemoveSegment(ClientConfig config,
-        {required String contactId,
-        required String segmentId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RemoveContactFromSegmentResponseSuccess>('DELETE',
+Future<RemoveContactFromSegmentResponseSuccess> contactsRemoveSegment(
+    ClientConfig config,
+    {required String contactId,
+    required String segmentId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<RemoveContactFromSegmentResponseSuccess>(
+          'DELETE',
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}/segments'
               '/${SdkUtils.pathSegment('segment_id', segmentId)}',
           config: config,
           operationId: 'contactsRemoveSegment',
-          fromJsonRaw: (value) => RemoveContactFromSegmentResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RemoveContactFromSegmentResponseSuccess.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -312,7 +326,8 @@ Future<GetContactTopicsResponseSuccess> contactsListTopics(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'contactsListTopics',
-          fromJsonRaw: (value) => GetContactTopicsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => GetContactTopicsResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -321,17 +336,18 @@ Future<GetContactTopicsResponseSuccess> contactsListTopics(ClientConfig config,
 /// subscription status.
 ///
 /// [contactId] The Contact ID or email address.
-Future<UpdateContactTopicsResponseSuccess>
-    contactsUpdateTopics(ClientConfig config,
-        {required String contactId,
-        required List<UpdateContactTopicsOptionsTopicsItem> topics,
-        RequestOptions? requestOptions}) async {
+Future<UpdateContactTopicsResponseSuccess> contactsUpdateTopics(
+    ClientConfig config,
+    {required String contactId,
+    required List<UpdateContactTopicsOptionsTopicsItem> topics,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<UpdateContactTopicsResponseSuccess>('PATCH',
           '/contacts/${SdkUtils.pathSegment('contact_id', contactId)}/topics',
           config: config,
           body: {'topics': topics},
           operationId: 'contactsUpdateTopics',
-          fromJsonRaw: (value) => UpdateContactTopicsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => UpdateContactTopicsResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

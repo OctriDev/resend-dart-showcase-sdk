@@ -6,6 +6,7 @@ part of '../resend.dart';
 class InboxesNamespace {
   final ClientConfig _config;
   InboxesNamespace(ClientConfig config) : _config = config;
+
   /// Creates an inbox that sends and receives email at an address on one of the team's domains. Supply `email_address`
   /// and choose whether to enable `forwarding`; the domain's verification requirements depend on that setting.
   ///
@@ -56,7 +57,8 @@ class InboxesNamespace {
   /// or a UUID to look up the inbox by ID.
   Future<Inbox> get(
       {required String inboxId, RequestOptions? requestOptions}) async {
-    return inboxes_methods.inboxesGet(_config, inboxId: inboxId, requestOptions: requestOptions);
+    return inboxes_methods.inboxesGet(_config,
+        inboxId: inboxId, requestOptions: requestOptions);
   }
 
   /// Updates an inbox's internal name or the sender name recipients see. Provide at least one of `name` or `from_name`;
@@ -83,7 +85,8 @@ class InboxesNamespace {
   /// Removes the inbox. An inbox that does not exist or was already removed returns a 404 not_found.
   Future<RemoveInboxResponseSuccess> remove(
       {required String inboxId, RequestOptions? requestOptions}) async {
-    return inboxes_methods.inboxesRemove(_config, inboxId: inboxId, requestOptions: requestOptions);
+    return inboxes_methods.inboxesRemove(_config,
+        inboxId: inboxId, requestOptions: requestOptions);
   }
 
   /// Retrieves the agent settings for an inbox. An inbox without a configured agent has null `instructions` and `tone`
@@ -93,7 +96,8 @@ class InboxesNamespace {
   /// `instructions` and `tone` are null and `enabled_actions` is an empty array.
   Future<InboxAgent> getAgent(
       {required String inboxId, RequestOptions? requestOptions}) async {
-    return inboxes_methods.inboxesGetAgent(_config, inboxId: inboxId, requestOptions: requestOptions);
+    return inboxes_methods.inboxesGetAgent(_config,
+        inboxId: inboxId, requestOptions: requestOptions);
   }
 
   /// Updates the agent settings for an inbox, creating an agent if one is not configured. Provide at least one of
@@ -123,7 +127,8 @@ class InboxesNamespace {
   /// Returns every label on the inbox, oldest first. The list is not paginated.
   Future<ListInboxLabelsResponseSuccess> listLabels(
       {required String inboxId, RequestOptions? requestOptions}) async {
-    return inboxes_methods.inboxesListLabels(_config, inboxId: inboxId, requestOptions: requestOptions);
+    return inboxes_methods.inboxesListLabels(_config,
+        inboxId: inboxId, requestOptions: requestOptions);
   }
 
   /// Creates a named, colored label on an inbox. Supply a `name` between 1 and 64 characters; names are unique per
@@ -522,7 +527,8 @@ class InboxesNamespace {
       {required String inboxId,
       required String draftId,
       RequestOptions? requestOptions}) async {
-    return inboxes_methods.inboxesGetDraft(_config, inboxId: inboxId, draftId: draftId, requestOptions: requestOptions);
+    return inboxes_methods.inboxesGetDraft(_config,
+        inboxId: inboxId, draftId: draftId, requestOptions: requestOptions);
   }
 
   /// Updates the content of an unsent draft in an inbox. Send only the fields you want to change; sending `attachments`
@@ -599,5 +605,4 @@ class InboxesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

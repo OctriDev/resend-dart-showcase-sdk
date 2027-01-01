@@ -6,16 +6,25 @@ part of 'shared.dart';
 class Attachment implements SdkJsonModel {
   /// Content of an attached file.
   final List<int>? content;
+
   /// Name of attached file.
   final String? filename;
+
   /// Path where the attachment file is hosted
   final String? path;
+
   /// Optional content type for the attachment, if not set it will be derived from the filename property
   final String? contentType;
+
   /// Content ID for embedding inline images using cid references (e.g., cid:image001).
   final String? contentId;
 
-  const Attachment({this.content, this.filename, this.path, this.contentType, this.contentId});
+  const Attachment(
+      {this.content,
+      this.filename,
+      this.path,
+      this.contentType,
+      this.contentId});
 
   Attachment Function({
     List<int>? content,
@@ -31,47 +40,67 @@ class Attachment implements SdkJsonModel {
     Object? path = sdkOmittedValue,
     Object? contentType = sdkOmittedValue,
     Object? contentId = sdkOmittedValue,
-  }) => Attachment(
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<int>?,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String?,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String?,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String?,
-    contentId: identical(contentId, sdkOmittedValue) ? this.contentId : contentId as String?,
-  );
+  }) =>
+      Attachment(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<int>?,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String?,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String?,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String?,
+        contentId: identical(contentId, sdkOmittedValue)
+            ? this.contentId
+            : contentId as String?,
+      );
 
-  factory Attachment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Attachment(
-    content: json['content'] != null ? base64Decode(json['content'] as String) : null,
-    filename: json['filename'] as String?,
-    path: json['path'] as String?,
-    contentType: json['content_type'] as String?,
-    contentId: json['content_id'] as String?,
-  ), json);
+  factory Attachment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Attachment(
+        content: json['content'] != null
+            ? base64Decode(json['content'] as String)
+            : null,
+        filename: json['filename'] as String?,
+        path: json['path'] as String?,
+        contentType: json['content_type'] as String?,
+        contentId: json['content_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (content case final value?) 'content': base64Encode(value),
-    if (filename case final value?) 'filename': value,
-    if (path case final value?) 'path': value,
-    if (contentType case final value?) 'content_type': value,
-    if (contentId case final value?) 'content_id': value,
-  };
+        if (content case final value?) 'content': base64Encode(value),
+        if (filename case final value?) 'filename': value,
+        if (path case final value?) 'path': value,
+        if (contentType case final value?) 'content_type': value,
+        if (contentId case final value?) 'content_id': value,
+      };
 }
 
 class ListAttachmentsResponseDataItem implements SdkJsonModel {
   /// The ID of the attachment.
   final String? id;
+
   /// The filename of the attachment.
   final String? filename;
+
   /// The MIME type of the attachment.
   final String? contentType;
+
   /// The content ID for inline attachments.
   final String? contentId;
+
   /// How the attachment should be displayed.
   final ListAttachmentsResponseDataItemContentDisposition? contentDisposition;
+
   /// Signed URL to download the attachment content.
   final String? downloadUrl;
+
   /// Timestamp when the download URL expires.
   final String? expiresAt;
+
   /// Size of the attachment in bytes.
   final int? size;
 
@@ -106,52 +135,72 @@ class ListAttachmentsResponseDataItem implements SdkJsonModel {
     Object? downloadUrl = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
     Object? size = sdkOmittedValue,
-  }) => ListAttachmentsResponseDataItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String?,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String?,
-    contentId: identical(contentId, sdkOmittedValue) ? this.contentId : contentId as String?,
-    contentDisposition: identical(
-      contentDisposition,
-      sdkOmittedValue,
-    ) ? this.contentDisposition : contentDisposition as ListAttachmentsResponseDataItemContentDisposition?,
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int?,
-  );
+  }) =>
+      ListAttachmentsResponseDataItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String?,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String?,
+        contentId: identical(contentId, sdkOmittedValue)
+            ? this.contentId
+            : contentId as String?,
+        contentDisposition: identical(
+          contentDisposition,
+          sdkOmittedValue,
+        )
+            ? this.contentDisposition
+            : contentDisposition
+                as ListAttachmentsResponseDataItemContentDisposition?,
+        downloadUrl: identical(downloadUrl, sdkOmittedValue)
+            ? this.downloadUrl
+            : downloadUrl as String?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int?,
+      );
 
   factory ListAttachmentsResponseDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListAttachmentsResponseDataItem(
-    id: json['id'] as String?,
-    filename: json['filename'] as String?,
-    contentType: json['content_type'] as String?,
-    contentId: json['content_id'] as String?,
-    contentDisposition: json['content_disposition'] != null
-      ? ListAttachmentsResponseDataItemContentDisposition.fromJson(json['content_disposition'] as String)
-      : null,
-    downloadUrl: json['download_url'] as String?,
-    expiresAt: json['expires_at'] as String?,
-    size: (json['size'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          ListAttachmentsResponseDataItem(
+            id: json['id'] as String?,
+            filename: json['filename'] as String?,
+            contentType: json['content_type'] as String?,
+            contentId: json['content_id'] as String?,
+            contentDisposition: json['content_disposition'] != null
+                ? ListAttachmentsResponseDataItemContentDisposition.fromJson(
+                    json['content_disposition'] as String)
+                : null,
+            downloadUrl: json['download_url'] as String?,
+            expiresAt: json['expires_at'] as String?,
+            size: (json['size'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (filename case final value?) 'filename': value,
-    if (contentType case final value?) 'content_type': value,
-    if (contentId case final value?) 'content_id': value,
-    if (contentDisposition case final value?) 'content_disposition': value.toJson(),
-    if (downloadUrl case final value?) 'download_url': value,
-    if (expiresAt case final value?) 'expires_at': value,
-    if (size case final value?) 'size': value,
-  };
+        if (id case final value?) 'id': value,
+        if (filename case final value?) 'filename': value,
+        if (contentType case final value?) 'content_type': value,
+        if (contentId case final value?) 'content_id': value,
+        if (contentDisposition case final value?)
+          'content_disposition': value.toJson(),
+        if (downloadUrl case final value?) 'download_url': value,
+        if (expiresAt case final value?) 'expires_at': value,
+        if (size case final value?) 'size': value,
+      };
 }
 
 class ListAttachmentsResponse implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
+
   /// Array containing attachment information.
   final List<ListAttachmentsResponseDataItem>? data;
 
@@ -167,39 +216,56 @@ class ListAttachmentsResponse implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListAttachmentsResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ListAttachmentsResponseDataItem>?,
-  );
+  }) =>
+      ListAttachmentsResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ListAttachmentsResponseDataItem>?,
+      );
 
-  factory ListAttachmentsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListAttachmentsResponse(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map(
-      (e) => ListAttachmentsResponseDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListAttachmentsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAttachmentsResponse(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map((e) => ListAttachmentsResponseDataItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListContactsResponseSuccessDataItem implements SdkJsonModel {
   /// Unique identifier for the contact.
   final String? id;
+
   /// Email address of the contact.
   final String? email;
+
   /// First name of the contact.
   final String? firstName;
+
   /// Last name of the contact.
   final String? lastName;
+
   /// Timestamp indicating when the contact was created.
   final String? createdAt;
+
   /// Indicates if the contact is unsubscribed.
   final bool? unsubscribed;
 
@@ -228,41 +294,56 @@ class ListContactsResponseSuccessDataItem implements SdkJsonModel {
     Object? lastName = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? unsubscribed = sdkOmittedValue,
-  }) => ListContactsResponseSuccessDataItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    firstName: identical(firstName, sdkOmittedValue) ? this.firstName : firstName as String?,
-    lastName: identical(lastName, sdkOmittedValue) ? this.lastName : lastName as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    unsubscribed: identical(unsubscribed, sdkOmittedValue) ? this.unsubscribed : unsubscribed as bool?,
-  );
+  }) =>
+      ListContactsResponseSuccessDataItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        firstName: identical(firstName, sdkOmittedValue)
+            ? this.firstName
+            : firstName as String?,
+        lastName: identical(lastName, sdkOmittedValue)
+            ? this.lastName
+            : lastName as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        unsubscribed: identical(unsubscribed, sdkOmittedValue)
+            ? this.unsubscribed
+            : unsubscribed as bool?,
+      );
 
-  factory ListContactsResponseSuccessDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListContactsResponseSuccessDataItem(
-    id: json['id'] as String?,
-    email: json['email'] as String?,
-    firstName: json['first_name'] as String?,
-    lastName: json['last_name'] as String?,
-    createdAt: json['created_at'] as String?,
-    unsubscribed: json['unsubscribed'] as bool?,
-  ), json);
+  factory ListContactsResponseSuccessDataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListContactsResponseSuccessDataItem(
+            id: json['id'] as String?,
+            email: json['email'] as String?,
+            firstName: json['first_name'] as String?,
+            lastName: json['last_name'] as String?,
+            createdAt: json['created_at'] as String?,
+            unsubscribed: json['unsubscribed'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (email case final value?) 'email': value,
-    if (firstName case final value?) 'first_name': value,
-    if (lastName case final value?) 'last_name': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (unsubscribed case final value?) 'unsubscribed': value,
-  };
+        if (id case final value?) 'id': value,
+        if (email case final value?) 'email': value,
+        if (firstName case final value?) 'first_name': value,
+        if (lastName case final value?) 'last_name': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (unsubscribed case final value?) 'unsubscribed': value,
+      };
 }
 
 class ListContactsResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
+
   /// Array containing contact information.
   final List<ListContactsResponseSuccessDataItem>? data;
 
@@ -278,45 +359,65 @@ class ListContactsResponseSuccess implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListContactsResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ListContactsResponseSuccessDataItem>?,
-  );
+  }) =>
+      ListContactsResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ListContactsResponseSuccessDataItem>?,
+      );
 
-  factory ListContactsResponseSuccess.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListContactsResponseSuccess(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map(
-      (e) => ListContactsResponseSuccessDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListContactsResponseSuccess.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListContactsResponseSuccess(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map((e) => ListContactsResponseSuccessDataItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class RetrievedAttachment implements SdkJsonModel {
   /// The type of object.
   final String? object;
+
   /// The ID of the attachment.
   final String? id;
+
   /// The filename of the attachment.
   final String? filename;
+
   /// The MIME type of the attachment.
   final String? contentType;
+
   /// The content ID for inline attachments.
   final String? contentId;
+
   /// How the attachment should be displayed.
   final RetrievedAttachmentContentDisposition? contentDisposition;
+
   /// Signed URL to download the attachment content.
   final String? downloadUrl;
+
   /// Timestamp when the download URL expires.
   final String? expiresAt;
+
   /// Size of the attachment in bytes.
   final int? size;
 
@@ -354,45 +455,65 @@ class RetrievedAttachment implements SdkJsonModel {
     Object? downloadUrl = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
     Object? size = sdkOmittedValue,
-  }) => RetrievedAttachment(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String?,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String?,
-    contentId: identical(contentId, sdkOmittedValue) ? this.contentId : contentId as String?,
-    contentDisposition: identical(
-      contentDisposition,
-      sdkOmittedValue,
-    ) ? this.contentDisposition : contentDisposition as RetrievedAttachmentContentDisposition?,
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int?,
-  );
+  }) =>
+      RetrievedAttachment(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String?,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String?,
+        contentId: identical(contentId, sdkOmittedValue)
+            ? this.contentId
+            : contentId as String?,
+        contentDisposition: identical(
+          contentDisposition,
+          sdkOmittedValue,
+        )
+            ? this.contentDisposition
+            : contentDisposition as RetrievedAttachmentContentDisposition?,
+        downloadUrl: identical(downloadUrl, sdkOmittedValue)
+            ? this.downloadUrl
+            : downloadUrl as String?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int?,
+      );
 
-  factory RetrievedAttachment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RetrievedAttachment(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-    filename: json['filename'] as String?,
-    contentType: json['content_type'] as String?,
-    contentId: json['content_id'] as String?,
-    contentDisposition: json['content_disposition'] != null
-      ? RetrievedAttachmentContentDisposition.fromJson(json['content_disposition'] as String)
-      : null,
-    downloadUrl: json['download_url'] as String?,
-    expiresAt: json['expires_at'] as String?,
-    size: (json['size'] as num?)?.toInt(),
-  ), json);
+  factory RetrievedAttachment.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RetrievedAttachment(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+            filename: json['filename'] as String?,
+            contentType: json['content_type'] as String?,
+            contentId: json['content_id'] as String?,
+            contentDisposition: json['content_disposition'] != null
+                ? RetrievedAttachmentContentDisposition.fromJson(
+                    json['content_disposition'] as String)
+                : null,
+            downloadUrl: json['download_url'] as String?,
+            expiresAt: json['expires_at'] as String?,
+            size: (json['size'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-    if (filename case final value?) 'filename': value,
-    if (contentType case final value?) 'content_type': value,
-    if (contentId case final value?) 'content_id': value,
-    if (contentDisposition case final value?) 'content_disposition': value.toJson(),
-    if (downloadUrl case final value?) 'download_url': value,
-    if (expiresAt case final value?) 'expires_at': value,
-    if (size case final value?) 'size': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+        if (filename case final value?) 'filename': value,
+        if (contentType case final value?) 'content_type': value,
+        if (contentId case final value?) 'content_id': value,
+        if (contentDisposition case final value?)
+          'content_disposition': value.toJson(),
+        if (downloadUrl case final value?) 'download_url': value,
+        if (expiresAt case final value?) 'expires_at': value,
+        if (size case final value?) 'size': value,
+      };
 }

@@ -7,12 +7,16 @@ part of 'inbox_thread.dart';
 class InboxThreadUnassignedEventData implements SdkJsonModel {
   /// The email of the member the thread was assigned to.
   final String? previousAssigneeEmail;
+
   /// What made the change.
   final InboxEventSource source;
+
   /// The ID of the inbox.
   final String inboxId;
+
   /// The ID of the thread.
   final String threadId;
+
   /// The thread as it is when the webhook is sent. Absent when the thread no longer exists.
   final InboxThreadSummary? thread;
 
@@ -38,35 +42,55 @@ class InboxThreadUnassignedEventData implements SdkJsonModel {
     Object? inboxId = sdkOmittedValue,
     Object? threadId = sdkOmittedValue,
     Object? thread = sdkOmittedValue,
-  }) => InboxThreadUnassignedEventData(
-    previousAssigneeEmail: identical(
-      previousAssigneeEmail,
-      sdkOmittedValue,
-    ) ? this.previousAssigneeEmail : previousAssigneeEmail as String?,
-    source: identical(source, sdkOmittedValue) ? this.source : source as InboxEventSource,
-    inboxId: identical(inboxId, sdkOmittedValue) ? this.inboxId : inboxId as String,
-    threadId: identical(threadId, sdkOmittedValue) ? this.threadId : threadId as String,
-    thread: identical(thread, sdkOmittedValue) ? this.thread : thread as InboxThreadSummary?,
-  );
+  }) =>
+      InboxThreadUnassignedEventData(
+        previousAssigneeEmail: identical(
+          previousAssigneeEmail,
+          sdkOmittedValue,
+        )
+            ? this.previousAssigneeEmail
+            : previousAssigneeEmail as String?,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as InboxEventSource,
+        inboxId: identical(inboxId, sdkOmittedValue)
+            ? this.inboxId
+            : inboxId as String,
+        threadId: identical(threadId, sdkOmittedValue)
+            ? this.threadId
+            : threadId as String,
+        thread: identical(thread, sdkOmittedValue)
+            ? this.thread
+            : thread as InboxThreadSummary?,
+      );
 
   factory InboxThreadUnassignedEventData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InboxThreadUnassignedEventData(
-    previousAssigneeEmail: json['previous_assignee_email'] as String?,
-    source: sdkRequired<InboxEventSource>(
-      json['source'] != null ? InboxEventSource.fromJson(json['source'] as String) : null,
-      'source',
-    ),
-    inboxId: sdkRequired<String>(json['inbox_id'] as String?, 'inbox_id'),
-    threadId: sdkRequired<String>(json['thread_id'] as String?, 'thread_id'),
-    thread: json['thread'] != null ? InboxThreadSummary.fromJson(json['thread'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          InboxThreadUnassignedEventData(
+            previousAssigneeEmail: json['previous_assignee_email'] as String?,
+            source: sdkRequired<InboxEventSource>(
+              json['source'] != null
+                  ? InboxEventSource.fromJson(json['source'] as String)
+                  : null,
+              'source',
+            ),
+            inboxId:
+                sdkRequired<String>(json['inbox_id'] as String?, 'inbox_id'),
+            threadId:
+                sdkRequired<String>(json['thread_id'] as String?, 'thread_id'),
+            thread: json['thread'] != null
+                ? InboxThreadSummary.fromJson(
+                    json['thread'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'previous_assignee_email': previousAssigneeEmail,
-    'source': source.toJson(),
-    'inbox_id': inboxId,
-    'thread_id': threadId,
-    if (thread case final value?) 'thread': value.toJson(),
-  };
+        'previous_assignee_email': previousAssigneeEmail,
+        'source': source.toJson(),
+        'inbox_id': inboxId,
+        'thread_id': threadId,
+        if (thread case final value?) 'thread': value.toJson(),
+      };
 }

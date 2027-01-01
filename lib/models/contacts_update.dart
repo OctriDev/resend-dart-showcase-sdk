@@ -6,16 +6,25 @@ part of 'contacts.dart';
 class UpdateContactOptions implements SdkJsonModel {
   /// Email address of the contact.
   final String? email;
+
   /// First name of the contact.
   final String? firstName;
+
   /// Last name of the contact.
   final String? lastName;
+
   /// The Contact's global subscription status. If set to true, the contact will be unsubscribed from all Broadcasts.
   final bool? unsubscribed;
+
   /// A map of custom property keys and values to update.
   final Map<String, dynamic>? properties;
 
-  const UpdateContactOptions({this.email, this.firstName, this.lastName, this.unsubscribed, this.properties});
+  const UpdateContactOptions(
+      {this.email,
+      this.firstName,
+      this.lastName,
+      this.unsubscribed,
+      this.properties});
 
   UpdateContactOptions Function({
     String? email,
@@ -31,59 +40,81 @@ class UpdateContactOptions implements SdkJsonModel {
     Object? lastName = sdkOmittedValue,
     Object? unsubscribed = sdkOmittedValue,
     Object? properties = sdkOmittedValue,
-  }) => UpdateContactOptions(
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    firstName: identical(firstName, sdkOmittedValue) ? this.firstName : firstName as String?,
-    lastName: identical(lastName, sdkOmittedValue) ? this.lastName : lastName as String?,
-    unsubscribed: identical(unsubscribed, sdkOmittedValue) ? this.unsubscribed : unsubscribed as bool?,
-    properties: identical(properties, sdkOmittedValue) ? this.properties : properties as Map<String, dynamic>?,
-  );
+  }) =>
+      UpdateContactOptions(
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        firstName: identical(firstName, sdkOmittedValue)
+            ? this.firstName
+            : firstName as String?,
+        lastName: identical(lastName, sdkOmittedValue)
+            ? this.lastName
+            : lastName as String?,
+        unsubscribed: identical(unsubscribed, sdkOmittedValue)
+            ? this.unsubscribed
+            : unsubscribed as bool?,
+        properties: identical(properties, sdkOmittedValue)
+            ? this.properties
+            : properties as Map<String, dynamic>?,
+      );
 
-  factory UpdateContactOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateContactOptions(
-    email: json['email'] as String?,
-    firstName: json['first_name'] as String?,
-    lastName: json['last_name'] as String?,
-    unsubscribed: json['unsubscribed'] as bool?,
-    properties: json['properties'] == null ? null : json['properties'] as Map<String, dynamic>,
-  ), json);
+  factory UpdateContactOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateContactOptions(
+            email: json['email'] as String?,
+            firstName: json['first_name'] as String?,
+            lastName: json['last_name'] as String?,
+            unsubscribed: json['unsubscribed'] as bool?,
+            properties: json['properties'] == null
+                ? null
+                : json['properties'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (email case final value?) 'email': value,
-    if (firstName case final value?) 'first_name': value,
-    if (lastName case final value?) 'last_name': value,
-    if (unsubscribed case final value?) 'unsubscribed': value,
-    if (properties case final value?) 'properties': value,
-  };
+        if (email case final value?) 'email': value,
+        if (firstName case final value?) 'first_name': value,
+        if (lastName case final value?) 'last_name': value,
+        if (unsubscribed case final value?) 'unsubscribed': value,
+        if (properties case final value?) 'properties': value,
+      };
 }
 
 class UpdateContactResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Unique identifier for the updated contact.
   final String? id;
 
   const UpdateContactResponseSuccess({this.object, this.id});
 
-  UpdateContactResponseSuccess Function({String? object, String? id}) get copyWith => _copyWith;
+  UpdateContactResponseSuccess Function({String? object, String? id})
+      get copyWith => _copyWith;
 
   UpdateContactResponseSuccess _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => UpdateContactResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  }) =>
+      UpdateContactResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
   factory UpdateContactResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UpdateContactResponseSuccess(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          UpdateContactResponseSuccess(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+      };
 }

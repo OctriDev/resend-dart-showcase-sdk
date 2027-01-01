@@ -7,48 +7,62 @@ class OutboundEmailEventDataHeadersItem implements SdkJsonModel {
   final String name;
   final String value;
 
-  const OutboundEmailEventDataHeadersItem({required this.name, required this.value});
+  const OutboundEmailEventDataHeadersItem(
+      {required this.name, required this.value});
 
-  OutboundEmailEventDataHeadersItem Function({String name, String value}) get copyWith => _copyWith;
+  OutboundEmailEventDataHeadersItem Function({String name, String value})
+      get copyWith => _copyWith;
 
   OutboundEmailEventDataHeadersItem _copyWith({
     Object? name = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => OutboundEmailEventDataHeadersItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-  );
+  }) =>
+      OutboundEmailEventDataHeadersItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+      );
 
-  factory OutboundEmailEventDataHeadersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OutboundEmailEventDataHeadersItem(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-  ), json);
+  factory OutboundEmailEventDataHeadersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OutboundEmailEventDataHeadersItem(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'value': value,
-  };
+        'name': name,
+        'value': value,
+      };
 }
 
 class OutboundEmailEventData implements SdkJsonModel {
   /// Unique identifier for the email.
   final String emailId;
+
   /// Timestamp when the email was created.
   final String createdAt;
+
   /// Sender email address and name in the format `Name &lt;email@domain.com&gt;`.
   final String from;
+
   /// Array of impacted recipient email addresses.
   final List<String> to;
+
   /// Email subject line.
   final String subject;
+
   /// Unique identifier for the broadcast campaign, if applicable.
   final String? broadcastId;
+
   /// Unique identifier for the template used, if applicable.
   final String? templateId;
+
   /// Tag key-value pairs associated with the email.
   final Map<String, String>? tags;
+
   /// Custom headers included with the email (omitted when no custom headers are set).
   final List<OutboundEmailEventDataHeadersItem>? headers;
 
@@ -86,44 +100,68 @@ class OutboundEmailEventData implements SdkJsonModel {
     Object? templateId = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
     Object? headers = sdkOmittedValue,
-  }) => OutboundEmailEventData(
-    emailId: identical(emailId, sdkOmittedValue) ? this.emailId : emailId as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    from: identical(from, sdkOmittedValue) ? this.from : from as String,
-    to: identical(to, sdkOmittedValue) ? this.to : to as List<String>,
-    subject: identical(subject, sdkOmittedValue) ? this.subject : subject as String,
-    broadcastId: identical(broadcastId, sdkOmittedValue) ? this.broadcastId : broadcastId as String?,
-    templateId: identical(templateId, sdkOmittedValue) ? this.templateId : templateId as String?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as Map<String, String>?,
-    headers: identical(headers, sdkOmittedValue) ? this.headers : headers as List<OutboundEmailEventDataHeadersItem>?,
-  );
+  }) =>
+      OutboundEmailEventData(
+        emailId: identical(emailId, sdkOmittedValue)
+            ? this.emailId
+            : emailId as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        from: identical(from, sdkOmittedValue) ? this.from : from as String,
+        to: identical(to, sdkOmittedValue) ? this.to : to as List<String>,
+        subject: identical(subject, sdkOmittedValue)
+            ? this.subject
+            : subject as String,
+        broadcastId: identical(broadcastId, sdkOmittedValue)
+            ? this.broadcastId
+            : broadcastId as String?,
+        templateId: identical(templateId, sdkOmittedValue)
+            ? this.templateId
+            : templateId as String?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as Map<String, String>?,
+        headers: identical(headers, sdkOmittedValue)
+            ? this.headers
+            : headers as List<OutboundEmailEventDataHeadersItem>?,
+      );
 
-  factory OutboundEmailEventData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OutboundEmailEventData(
-    emailId: sdkRequired<String>(json['email_id'] as String?, 'email_id'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    from: sdkRequired<String>(json['from'] as String?, 'from'),
-    to: sdkRequired<List<String>>((json['to'] as List?)?.map((e) => e as String).toList(), 'to'),
-    subject: sdkRequired<String>(json['subject'] as String?, 'subject'),
-    broadcastId: json['broadcast_id'] as String?,
-    templateId: json['template_id'] as String?,
-    tags: json['tags'] == null ? null : Map<String, dynamic>.from(json['tags'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    headers: (json['headers'] as List?)?.map(
-      (e) => OutboundEmailEventDataHeadersItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory OutboundEmailEventData.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OutboundEmailEventData(
+            emailId:
+                sdkRequired<String>(json['email_id'] as String?, 'email_id'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            from: sdkRequired<String>(json['from'] as String?, 'from'),
+            to: sdkRequired<List<String>>(
+                (json['to'] as List?)?.map((e) => e as String).toList(), 'to'),
+            subject: sdkRequired<String>(json['subject'] as String?, 'subject'),
+            broadcastId: json['broadcast_id'] as String?,
+            templateId: json['template_id'] as String?,
+            tags: json['tags'] == null
+                ? null
+                : Map<String, dynamic>.from(json['tags'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            headers: (json['headers'] as List?)
+                ?.map((e) => OutboundEmailEventDataHeadersItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'email_id': emailId,
-    'created_at': createdAt,
-    'from': from,
-    'to': to,
-    'subject': subject,
-    if (broadcastId case final value?) 'broadcast_id': value,
-    if (templateId case final value?) 'template_id': value,
-    if (tags case final value?) 'tags': value,
-    if (headers case final value?) 'headers': value.map((item) => item.toJson()).toList(),
-  };
+        'email_id': emailId,
+        'created_at': createdAt,
+        'from': from,
+        'to': to,
+        'subject': subject,
+        if (broadcastId case final value?) 'broadcast_id': value,
+        if (templateId case final value?) 'template_id': value,
+        if (tags case final value?) 'tags': value,
+        if (headers case final value?)
+          'headers': value.map((item) => item.toJson()).toList(),
+      };
 }

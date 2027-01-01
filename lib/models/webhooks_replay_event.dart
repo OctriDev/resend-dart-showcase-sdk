@@ -6,29 +6,37 @@ part of 'webhooks.dart';
 class ReplayWebhookEventResponse implements SdkJsonModel {
   /// The type of object.
   final String? object;
+
   /// The ID of the replayed webhook event.
   final String? id;
 
   const ReplayWebhookEventResponse({this.object, this.id});
 
-  ReplayWebhookEventResponse Function({String? object, String? id}) get copyWith => _copyWith;
+  ReplayWebhookEventResponse Function({String? object, String? id})
+      get copyWith => _copyWith;
 
   ReplayWebhookEventResponse _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => ReplayWebhookEventResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  }) =>
+      ReplayWebhookEventResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory ReplayWebhookEventResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReplayWebhookEventResponse(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-  ), json);
+  factory ReplayWebhookEventResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReplayWebhookEventResponse(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+      };
 }

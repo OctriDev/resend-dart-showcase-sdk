@@ -26,7 +26,8 @@ Future<ListOAuthGrantsResponse> listGrants(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'listGrants',
-          fromJsonRaw: (value) => ListOAuthGrantsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListOAuthGrantsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -37,12 +38,14 @@ Future<ListOAuthGrantsResponse> listGrants(ClientConfig config,
 /// [oauthGrantId] The OAuth grant ID.
 Future<RevokeOAuthGrantResponse> revokeOauthGrant(ClientConfig config,
     {required String oauthGrantId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RevokeOAuthGrantResponse>('DELETE',
+  return (await sdkRequest<RevokeOAuthGrantResponse>(
+          'DELETE',
           '/oauth/grants'
               '/${SdkUtils.pathSegment('oauth_grant_id', oauthGrantId)}',
           config: config,
           operationId: 'revokeOauthGrant',
-          fromJsonRaw: (value) => RevokeOAuthGrantResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RevokeOAuthGrantResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

@@ -6,12 +6,16 @@ part of 'domains.dart';
 class UpdateDomainOptions implements SdkJsonModel {
   /// Track the open rate of each email.
   final bool? openTracking;
+
   /// Track clicks within the body of each HTML email.
   final bool? clickTracking;
+
   /// enforced | opportunistic.
   final UpdateDomainOptionsTls? tls;
+
   /// Configure the domain capabilities for sending and receiving emails. At least one capability must be enabled.
   final DomainCapabilities? capabilities;
+
   /// The subdomain to use for click and open tracking.
   final String? trackingSubdomain;
 
@@ -37,63 +41,88 @@ class UpdateDomainOptions implements SdkJsonModel {
     Object? tls = sdkOmittedValue,
     Object? capabilities = sdkOmittedValue,
     Object? trackingSubdomain = sdkOmittedValue,
-  }) => UpdateDomainOptions(
-    openTracking: identical(openTracking, sdkOmittedValue) ? this.openTracking : openTracking as bool?,
-    clickTracking: identical(clickTracking, sdkOmittedValue) ? this.clickTracking : clickTracking as bool?,
-    tls: identical(tls, sdkOmittedValue) ? this.tls : tls as UpdateDomainOptionsTls?,
-    capabilities: identical(capabilities, sdkOmittedValue) ? this.capabilities : capabilities as DomainCapabilities?,
-    trackingSubdomain: identical(
-      trackingSubdomain,
-      sdkOmittedValue,
-    ) ? this.trackingSubdomain : trackingSubdomain as String?,
-  );
+  }) =>
+      UpdateDomainOptions(
+        openTracking: identical(openTracking, sdkOmittedValue)
+            ? this.openTracking
+            : openTracking as bool?,
+        clickTracking: identical(clickTracking, sdkOmittedValue)
+            ? this.clickTracking
+            : clickTracking as bool?,
+        tls: identical(tls, sdkOmittedValue)
+            ? this.tls
+            : tls as UpdateDomainOptionsTls?,
+        capabilities: identical(capabilities, sdkOmittedValue)
+            ? this.capabilities
+            : capabilities as DomainCapabilities?,
+        trackingSubdomain: identical(
+          trackingSubdomain,
+          sdkOmittedValue,
+        )
+            ? this.trackingSubdomain
+            : trackingSubdomain as String?,
+      );
 
-  factory UpdateDomainOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateDomainOptions(
-    openTracking: json['open_tracking'] as bool?,
-    clickTracking: json['click_tracking'] as bool?,
-    tls: json['tls'] != null ? UpdateDomainOptionsTls.fromJson(json['tls'] as String) : null,
-    capabilities: json['capabilities'] != null ? DomainCapabilities.fromJson(
-      json['capabilities'] as Map<String, dynamic>
-    ) : null,
-    trackingSubdomain: json['tracking_subdomain'] as String?,
-  ), json);
+  factory UpdateDomainOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateDomainOptions(
+            openTracking: json['open_tracking'] as bool?,
+            clickTracking: json['click_tracking'] as bool?,
+            tls: json['tls'] != null
+                ? UpdateDomainOptionsTls.fromJson(json['tls'] as String)
+                : null,
+            capabilities: json['capabilities'] != null
+                ? DomainCapabilities.fromJson(
+                    json['capabilities'] as Map<String, dynamic>)
+                : null,
+            trackingSubdomain: json['tracking_subdomain'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (openTracking case final value?) 'open_tracking': value,
-    if (clickTracking case final value?) 'click_tracking': value,
-    if (tls case final value?) 'tls': value.toJson(),
-    if (capabilities case final value?) 'capabilities': value.toJson(),
-    if (trackingSubdomain case final value?) 'tracking_subdomain': value,
-  };
+        if (openTracking case final value?) 'open_tracking': value,
+        if (clickTracking case final value?) 'click_tracking': value,
+        if (tls case final value?) 'tls': value.toJson(),
+        if (capabilities case final value?) 'capabilities': value.toJson(),
+        if (trackingSubdomain case final value?) 'tracking_subdomain': value,
+      };
 }
 
 class UpdateDomainResponseSuccess implements SdkJsonModel {
   /// The ID of the updated domain.
   final String? id;
+
   /// The object type representing the updated domain.
   final String? object;
 
   const UpdateDomainResponseSuccess({this.id, this.object});
 
-  UpdateDomainResponseSuccess Function({String? id, String? object}) get copyWith => _copyWith;
+  UpdateDomainResponseSuccess Function({String? id, String? object})
+      get copyWith => _copyWith;
 
   UpdateDomainResponseSuccess _copyWith({
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
-  }) => UpdateDomainResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-  );
+  }) =>
+      UpdateDomainResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+      );
 
-  factory UpdateDomainResponseSuccess.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateDomainResponseSuccess(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-  ), json);
+  factory UpdateDomainResponseSuccess.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateDomainResponseSuccess(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+      };
 }

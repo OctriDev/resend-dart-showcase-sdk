@@ -9,21 +9,26 @@ class CreateBatchEmailsResponseDataItem implements SdkJsonModel {
 
   const CreateBatchEmailsResponseDataItem({this.id});
 
-  CreateBatchEmailsResponseDataItem Function({String? id}) get copyWith => _copyWith;
+  CreateBatchEmailsResponseDataItem Function({String? id}) get copyWith =>
+      _copyWith;
 
-  CreateBatchEmailsResponseDataItem _copyWith({Object? id = sdkOmittedValue}) => CreateBatchEmailsResponseDataItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  CreateBatchEmailsResponseDataItem _copyWith({Object? id = sdkOmittedValue}) =>
+      CreateBatchEmailsResponseDataItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory CreateBatchEmailsResponseDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateBatchEmailsResponseDataItem(
-    id: json['id'] as String?,
-  ), json);
+  factory CreateBatchEmailsResponseDataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateBatchEmailsResponseDataItem(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }
 
 class CreateBatchEmailsResponse implements SdkJsonModel {
@@ -31,20 +36,30 @@ class CreateBatchEmailsResponse implements SdkJsonModel {
 
   const CreateBatchEmailsResponse({this.data});
 
-  CreateBatchEmailsResponse Function({List<CreateBatchEmailsResponseDataItem>? data}) get copyWith => _copyWith;
+  CreateBatchEmailsResponse Function(
+          {List<CreateBatchEmailsResponseDataItem>? data})
+      get copyWith => _copyWith;
 
-  CreateBatchEmailsResponse _copyWith({Object? data = sdkOmittedValue}) => CreateBatchEmailsResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<CreateBatchEmailsResponseDataItem>?,
-  );
+  CreateBatchEmailsResponse _copyWith({Object? data = sdkOmittedValue}) =>
+      CreateBatchEmailsResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<CreateBatchEmailsResponseDataItem>?,
+      );
 
-  factory CreateBatchEmailsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateBatchEmailsResponse(
-    data: (json['data'] as List?)?.map(
-      (e) => CreateBatchEmailsResponseDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory CreateBatchEmailsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateBatchEmailsResponse(
+            data: (json['data'] as List?)
+                ?.map((e) => CreateBatchEmailsResponseDataItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -6,13 +6,16 @@ part of 'contact_properties.dart';
 class CreateContactPropertyOptions implements SdkJsonModel {
   /// The property key. Max length is 50 characters. Only alphanumeric characters and underscores are allowed.
   final String key;
+
   /// The property type.
   final CreateContactPropertyOptionsType type;
+
   /// The default value to use when the property is not set for a contact. Must match the type specified in the type
   /// field.
   final CreateContactPropertyOptionsFallbackValue? fallbackValue;
 
-  const CreateContactPropertyOptions({required this.key, required this.type, this.fallbackValue});
+  const CreateContactPropertyOptions(
+      {required this.key, required this.type, this.fallbackValue});
 
   CreateContactPropertyOptions Function({
     String key,
@@ -24,83 +27,111 @@ class CreateContactPropertyOptions implements SdkJsonModel {
     Object? key = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? fallbackValue = sdkOmittedValue,
-  }) => CreateContactPropertyOptions(
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateContactPropertyOptionsType,
-    fallbackValue: identical(
-      fallbackValue,
-      sdkOmittedValue,
-    ) ? this.fallbackValue : fallbackValue as CreateContactPropertyOptionsFallbackValue?,
-  );
+  }) =>
+      CreateContactPropertyOptions(
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateContactPropertyOptionsType,
+        fallbackValue: identical(
+          fallbackValue,
+          sdkOmittedValue,
+        )
+            ? this.fallbackValue
+            : fallbackValue as CreateContactPropertyOptionsFallbackValue?,
+      );
 
   factory CreateContactPropertyOptions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateContactPropertyOptions(
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    type: sdkRequired<CreateContactPropertyOptionsType>(
-      json['type'] != null ? CreateContactPropertyOptionsType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    fallbackValue: json['fallback_value'] != null
-      ? CreateContactPropertyOptionsFallbackValue.fromJson(json['fallback_value'])
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          CreateContactPropertyOptions(
+            key: sdkRequired<String>(json['key'] as String?, 'key'),
+            type: sdkRequired<CreateContactPropertyOptionsType>(
+              json['type'] != null
+                  ? CreateContactPropertyOptionsType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            fallbackValue: json['fallback_value'] != null
+                ? CreateContactPropertyOptionsFallbackValue.fromJson(
+                    json['fallback_value'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key': key,
-    'type': type.toJson(),
-    if (fallbackValue case final value?) 'fallback_value': value.toJson(),
-  };
+        'key': key,
+        'type': type.toJson(),
+        if (fallbackValue case final value?) 'fallback_value': value.toJson(),
+      };
 }
 
 sealed class CreateContactPropertyOptionsFallbackValue extends SdkUnion {
   const CreateContactPropertyOptionsFallbackValue();
   factory CreateContactPropertyOptionsFallbackValue.fromJson(Object? json) {
-    if (json is String) { return CreateContactPropertyOptionsFallbackValueString(json); }
-    if (json is num) { return CreateContactPropertyOptionsFallbackValueDouble(json.toDouble()); }
-    throw FormatException("No variant matched for CreateContactPropertyOptionsFallbackValue");
+    if (json is String) {
+      return CreateContactPropertyOptionsFallbackValueString(json);
+    }
+    if (json is num) {
+      return CreateContactPropertyOptionsFallbackValueDouble(json.toDouble());
+    }
+    throw FormatException(
+        "No variant matched for CreateContactPropertyOptionsFallbackValue");
   }
 }
 
-final class CreateContactPropertyOptionsFallbackValueString extends CreateContactPropertyOptionsFallbackValue {
+final class CreateContactPropertyOptionsFallbackValueString
+    extends CreateContactPropertyOptionsFallbackValue {
   final String value;
   const CreateContactPropertyOptionsFallbackValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class CreateContactPropertyOptionsFallbackValueDouble extends CreateContactPropertyOptionsFallbackValue {
+final class CreateContactPropertyOptionsFallbackValueDouble
+    extends CreateContactPropertyOptionsFallbackValue {
   final double value;
   const CreateContactPropertyOptionsFallbackValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class CreateContactPropertyResponseSuccess implements SdkJsonModel {
   /// The ID of the contact property.
   final String? id;
+
   /// The object type of the response.
   final String? object;
 
   const CreateContactPropertyResponseSuccess({this.id, this.object});
 
-  CreateContactPropertyResponseSuccess Function({String? id, String? object}) get copyWith => _copyWith;
+  CreateContactPropertyResponseSuccess Function({String? id, String? object})
+      get copyWith => _copyWith;
 
   CreateContactPropertyResponseSuccess _copyWith({
     Object? id = sdkOmittedValue,
     Object? object = sdkOmittedValue,
-  }) => CreateContactPropertyResponseSuccess(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-  );
+  }) =>
+      CreateContactPropertyResponseSuccess(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+      );
 
-  factory CreateContactPropertyResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateContactPropertyResponseSuccess(
-    id: json['id'] as String?,
-    object: json['object'] as String?,
-  ), json);
+  factory CreateContactPropertyResponseSuccess.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateContactPropertyResponseSuccess(
+            id: json['id'] as String?,
+            object: json['object'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (object case final value?) 'object': value,
-  };
+        if (id case final value?) 'id': value,
+        if (object case final value?) 'object': value,
+      };
 }

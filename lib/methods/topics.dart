@@ -37,7 +37,8 @@ Future<CreateTopicResponseSuccess> topicsCreate(ClientConfig config,
             'visibility': SdkUtils.optional(visibility)
           },
           operationId: 'topicsCreate',
-          fromJsonRaw: (value) => CreateTopicResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => CreateTopicResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -61,7 +62,8 @@ Future<ListTopicsResponseSuccess> topicsList(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'topicsList',
-          fromJsonRaw: (value) => ListTopicsResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListTopicsResponseSuccess.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -76,7 +78,8 @@ Future<GetTopicResponseSuccess> topicsGet(ClientConfig config,
           'GET', '/topics/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'topicsGet',
-          fromJsonRaw: (value) => GetTopicResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetTopicResponseSuccess.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -110,7 +113,8 @@ Future<UpdateTopicResponseSuccess> topicsUpdate(ClientConfig config,
             'visibility': SdkUtils.optional(visibility)
           },
           operationId: 'topicsUpdate',
-          fromJsonRaw: (value) => UpdateTopicResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => UpdateTopicResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }
@@ -124,7 +128,8 @@ Future<RemoveTopicResponseSuccess> topicsRemove(ClientConfig config,
           'DELETE', '/topics/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'topicsRemove',
-          fromJsonRaw: (value) => RemoveTopicResponseSuccess.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RemoveTopicResponseSuccess.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

@@ -6,14 +6,20 @@ part of 'receiving_emails.dart';
 class GetReceivedEmailResponseAttachmentsItem implements SdkJsonModel {
   /// The ID of the attachment.
   final String? id;
+
   /// The filename of the attachment.
   final String? filename;
+
   /// The MIME type of the attachment.
   final String? contentType;
+
   /// The content ID for inline attachments.
   final String? contentId;
+
   /// How the attachment should be displayed.
-  final GetReceivedEmailResponseAttachmentsItemContentDisposition? contentDisposition;
+  final GetReceivedEmailResponseAttachmentsItemContentDisposition?
+      contentDisposition;
+
   /// Size of the attachment in bytes.
   final int? size;
 
@@ -31,7 +37,8 @@ class GetReceivedEmailResponseAttachmentsItem implements SdkJsonModel {
     String? filename,
     String? contentType,
     String? contentId,
-    GetReceivedEmailResponseAttachmentsItemContentDisposition? contentDisposition,
+    GetReceivedEmailResponseAttachmentsItemContentDisposition?
+        contentDisposition,
     int? size,
   }) get copyWith => _copyWith;
 
@@ -42,71 +49,100 @@ class GetReceivedEmailResponseAttachmentsItem implements SdkJsonModel {
     Object? contentId = sdkOmittedValue,
     Object? contentDisposition = sdkOmittedValue,
     Object? size = sdkOmittedValue,
-  }) => GetReceivedEmailResponseAttachmentsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String?,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String?,
-    contentId: identical(contentId, sdkOmittedValue) ? this.contentId : contentId as String?,
-    contentDisposition: identical(
-      contentDisposition,
-      sdkOmittedValue,
-    ) ? this.contentDisposition : contentDisposition as GetReceivedEmailResponseAttachmentsItemContentDisposition?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int?,
-  );
+  }) =>
+      GetReceivedEmailResponseAttachmentsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String?,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String?,
+        contentId: identical(contentId, sdkOmittedValue)
+            ? this.contentId
+            : contentId as String?,
+        contentDisposition: identical(
+          contentDisposition,
+          sdkOmittedValue,
+        )
+            ? this.contentDisposition
+            : contentDisposition
+                as GetReceivedEmailResponseAttachmentsItemContentDisposition?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int?,
+      );
 
-  factory GetReceivedEmailResponseAttachmentsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetReceivedEmailResponseAttachmentsItem(
-    id: json['id'] as String?,
-    filename: json['filename'] as String?,
-    contentType: json['content_type'] as String?,
-    contentId: json['content_id'] as String?,
-    contentDisposition: json['content_disposition'] != null
-      ? GetReceivedEmailResponseAttachmentsItemContentDisposition.fromJson(json['content_disposition'] as String)
-      : null,
-    size: (json['size'] as num?)?.toInt(),
-  ), json);
+  factory GetReceivedEmailResponseAttachmentsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetReceivedEmailResponseAttachmentsItem(
+            id: json['id'] as String?,
+            filename: json['filename'] as String?,
+            contentType: json['content_type'] as String?,
+            contentId: json['content_id'] as String?,
+            contentDisposition: json['content_disposition'] != null
+                ? GetReceivedEmailResponseAttachmentsItemContentDisposition
+                    .fromJson(json['content_disposition'] as String)
+                : null,
+            size: (json['size'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (filename case final value?) 'filename': value,
-    if (contentType case final value?) 'content_type': value,
-    if (contentId case final value?) 'content_id': value,
-    if (contentDisposition case final value?) 'content_disposition': value.toJson(),
-    if (size case final value?) 'size': value,
-  };
+        if (id case final value?) 'id': value,
+        if (filename case final value?) 'filename': value,
+        if (contentType case final value?) 'content_type': value,
+        if (contentId case final value?) 'content_id': value,
+        if (contentDisposition case final value?)
+          'content_disposition': value.toJson(),
+        if (size case final value?) 'size': value,
+      };
 }
 
 class GetReceivedEmailResponse implements SdkJsonModel {
   /// The type of object.
   final String? object;
+
   /// The ID of the received email.
   final String? id;
+
   /// The recipient email addresses.
   final List<String>? to;
+
   /// The sender email address.
   final String? from;
+
   /// The email subject.
   final String? subject;
+
   /// The unique message ID from the email headers.
   final String? messageId;
+
   /// The BCC recipients.
   final List<String>? bcc;
+
   /// The CC recipients.
   final List<String>? cc;
+
   /// The reply-to addresses.
   final List<String>? replyTo;
+
   /// The recipient addresses the email was forwarded for, taken from the `for` clause of the message's `Received`
   /// headers.
   final List<String>? receivedFor;
+
   /// The HTML content of the email.
   final String? html;
+
   /// The plain text content of the email.
   final String? text;
+
   /// The email headers.
   final Map<String, dynamic>? headers;
+
   /// Timestamp when the email was received.
   final String? createdAt;
+
   /// Array of attachments.
   final List<GetReceivedEmailResponseAttachmentsItem>? attachments;
 
@@ -162,78 +198,112 @@ class GetReceivedEmailResponse implements SdkJsonModel {
     Object? headers = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? attachments = sdkOmittedValue,
-  }) => GetReceivedEmailResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    to: identical(to, sdkOmittedValue) ? this.to : to as List<String>?,
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-    subject: identical(subject, sdkOmittedValue) ? this.subject : subject as String?,
-    messageId: identical(messageId, sdkOmittedValue) ? this.messageId : messageId as String?,
-    bcc: identical(bcc, sdkOmittedValue) ? this.bcc : bcc as List<String>?,
-    cc: identical(cc, sdkOmittedValue) ? this.cc : cc as List<String>?,
-    replyTo: identical(replyTo, sdkOmittedValue) ? this.replyTo : replyTo as List<String>?,
-    receivedFor: identical(receivedFor, sdkOmittedValue) ? this.receivedFor : receivedFor as List<String>?,
-    html: identical(html, sdkOmittedValue) ? this.html : html as String?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    headers: identical(headers, sdkOmittedValue) ? this.headers : headers as Map<String, dynamic>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    attachments: identical(
-      attachments,
-      sdkOmittedValue,
-    ) ? this.attachments : attachments as List<GetReceivedEmailResponseAttachmentsItem>?,
-  );
+  }) =>
+      GetReceivedEmailResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        to: identical(to, sdkOmittedValue) ? this.to : to as List<String>?,
+        from: identical(from, sdkOmittedValue) ? this.from : from as String?,
+        subject: identical(subject, sdkOmittedValue)
+            ? this.subject
+            : subject as String?,
+        messageId: identical(messageId, sdkOmittedValue)
+            ? this.messageId
+            : messageId as String?,
+        bcc: identical(bcc, sdkOmittedValue) ? this.bcc : bcc as List<String>?,
+        cc: identical(cc, sdkOmittedValue) ? this.cc : cc as List<String>?,
+        replyTo: identical(replyTo, sdkOmittedValue)
+            ? this.replyTo
+            : replyTo as List<String>?,
+        receivedFor: identical(receivedFor, sdkOmittedValue)
+            ? this.receivedFor
+            : receivedFor as List<String>?,
+        html: identical(html, sdkOmittedValue) ? this.html : html as String?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        headers: identical(headers, sdkOmittedValue)
+            ? this.headers
+            : headers as Map<String, dynamic>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        attachments: identical(
+          attachments,
+          sdkOmittedValue,
+        )
+            ? this.attachments
+            : attachments as List<GetReceivedEmailResponseAttachmentsItem>?,
+      );
 
-  factory GetReceivedEmailResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetReceivedEmailResponse(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-    to: (json['to'] as List?)?.map((e) => e as String).toList(),
-    from: json['from'] as String?,
-    subject: json['subject'] as String?,
-    messageId: json['message_id'] as String?,
-    bcc: (json['bcc'] as List?)?.map((e) => e as String).toList(),
-    cc: (json['cc'] as List?)?.map((e) => e as String).toList(),
-    replyTo: (json['reply_to'] as List?)?.map((e) => e as String).toList(),
-    receivedFor: (json['received_for'] as List?)?.map((e) => e as String).toList(),
-    html: json['html'] as String?,
-    text: json['text'] as String?,
-    headers: json['headers'] == null ? null : json['headers'] as Map<String, dynamic>,
-    createdAt: json['created_at'] as String?,
-    attachments: (json['attachments'] as List?)?.map(
-      (e) => GetReceivedEmailResponseAttachmentsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory GetReceivedEmailResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetReceivedEmailResponse(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+            to: (json['to'] as List?)?.map((e) => e as String).toList(),
+            from: json['from'] as String?,
+            subject: json['subject'] as String?,
+            messageId: json['message_id'] as String?,
+            bcc: (json['bcc'] as List?)?.map((e) => e as String).toList(),
+            cc: (json['cc'] as List?)?.map((e) => e as String).toList(),
+            replyTo:
+                (json['reply_to'] as List?)?.map((e) => e as String).toList(),
+            receivedFor: (json['received_for'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            html: json['html'] as String?,
+            text: json['text'] as String?,
+            headers: json['headers'] == null
+                ? null
+                : json['headers'] as Map<String, dynamic>,
+            createdAt: json['created_at'] as String?,
+            attachments: (json['attachments'] as List?)
+                ?.map((e) => GetReceivedEmailResponseAttachmentsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-    if (to case final value?) 'to': value,
-    if (from case final value?) 'from': value,
-    if (subject case final value?) 'subject': value,
-    if (messageId case final value?) 'message_id': value,
-    if (bcc case final value?) 'bcc': value,
-    if (cc case final value?) 'cc': value,
-    if (replyTo case final value?) 'reply_to': value,
-    if (receivedFor case final value?) 'received_for': value,
-    if (html case final value?) 'html': value,
-    if (text case final value?) 'text': value,
-    if (headers case final value?) 'headers': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (attachments case final value?) 'attachments': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+        if (to case final value?) 'to': value,
+        if (from case final value?) 'from': value,
+        if (subject case final value?) 'subject': value,
+        if (messageId case final value?) 'message_id': value,
+        if (bcc case final value?) 'bcc': value,
+        if (cc case final value?) 'cc': value,
+        if (replyTo case final value?) 'reply_to': value,
+        if (receivedFor case final value?) 'received_for': value,
+        if (html case final value?) 'html': value,
+        if (text case final value?) 'text': value,
+        if (headers case final value?) 'headers': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (attachments case final value?)
+          'attachments': value.map((item) => item.toJson()).toList(),
+      };
 }
 
-class ListReceivedEmailsResponseDataItemAttachmentsItem implements SdkJsonModel {
+class ListReceivedEmailsResponseDataItemAttachmentsItem
+    implements SdkJsonModel {
   /// The ID of the attachment.
   final String? id;
+
   /// The filename of the attachment.
   final String? filename;
+
   /// The MIME type of the attachment.
   final String? contentType;
+
   /// The content ID for inline attachments.
   final String? contentId;
+
   /// How the attachment should be displayed.
-  final ListReceivedEmailsResponseDataItemAttachmentsItemContentDisposition? contentDisposition;
+  final ListReceivedEmailsResponseDataItemAttachmentsItemContentDisposition?
+      contentDisposition;
+
   /// Size of the attachment in bytes.
   final int? size;
 
@@ -251,7 +321,8 @@ class ListReceivedEmailsResponseDataItemAttachmentsItem implements SdkJsonModel 
     String? filename,
     String? contentType,
     String? contentId,
-    ListReceivedEmailsResponseDataItemAttachmentsItemContentDisposition? contentDisposition,
+    ListReceivedEmailsResponseDataItemAttachmentsItemContentDisposition?
+        contentDisposition,
     int? size,
   }) get copyWith => _copyWith;
 
@@ -262,62 +333,84 @@ class ListReceivedEmailsResponseDataItemAttachmentsItem implements SdkJsonModel 
     Object? contentId = sdkOmittedValue,
     Object? contentDisposition = sdkOmittedValue,
     Object? size = sdkOmittedValue,
-  }) => ListReceivedEmailsResponseDataItemAttachmentsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    filename: identical(filename, sdkOmittedValue) ? this.filename : filename as String?,
-    contentType: identical(contentType, sdkOmittedValue) ? this.contentType : contentType as String?,
-    contentId: identical(contentId, sdkOmittedValue) ? this.contentId : contentId as String?,
-    contentDisposition: identical(
-      contentDisposition,
-      sdkOmittedValue,
-    )
-      ? this.contentDisposition
-      : contentDisposition as ListReceivedEmailsResponseDataItemAttachmentsItemContentDisposition?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int?,
-  );
+  }) =>
+      ListReceivedEmailsResponseDataItemAttachmentsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        filename: identical(filename, sdkOmittedValue)
+            ? this.filename
+            : filename as String?,
+        contentType: identical(contentType, sdkOmittedValue)
+            ? this.contentType
+            : contentType as String?,
+        contentId: identical(contentId, sdkOmittedValue)
+            ? this.contentId
+            : contentId as String?,
+        contentDisposition: identical(
+          contentDisposition,
+          sdkOmittedValue,
+        )
+            ? this.contentDisposition
+            : contentDisposition
+                as ListReceivedEmailsResponseDataItemAttachmentsItemContentDisposition?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int?,
+      );
 
-  factory ListReceivedEmailsResponseDataItemAttachmentsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListReceivedEmailsResponseDataItemAttachmentsItem(
-    id: json['id'] as String?,
-    filename: json['filename'] as String?,
-    contentType: json['content_type'] as String?,
-    contentId: json['content_id'] as String?,
-    contentDisposition: json['content_disposition'] != null
-      ? ListReceivedEmailsResponseDataItemAttachmentsItemContentDisposition.fromJson(json['content_disposition'] as String)
-      : null,
-    size: (json['size'] as num?)?.toInt(),
-  ), json);
+  factory ListReceivedEmailsResponseDataItemAttachmentsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListReceivedEmailsResponseDataItemAttachmentsItem(
+            id: json['id'] as String?,
+            filename: json['filename'] as String?,
+            contentType: json['content_type'] as String?,
+            contentId: json['content_id'] as String?,
+            contentDisposition: json['content_disposition'] != null
+                ? ListReceivedEmailsResponseDataItemAttachmentsItemContentDisposition
+                    .fromJson(json['content_disposition'] as String)
+                : null,
+            size: (json['size'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (filename case final value?) 'filename': value,
-    if (contentType case final value?) 'content_type': value,
-    if (contentId case final value?) 'content_id': value,
-    if (contentDisposition case final value?) 'content_disposition': value.toJson(),
-    if (size case final value?) 'size': value,
-  };
+        if (id case final value?) 'id': value,
+        if (filename case final value?) 'filename': value,
+        if (contentType case final value?) 'content_type': value,
+        if (contentId case final value?) 'content_id': value,
+        if (contentDisposition case final value?)
+          'content_disposition': value.toJson(),
+        if (size case final value?) 'size': value,
+      };
 }
 
 class ListReceivedEmailsResponseDataItem implements SdkJsonModel {
   /// The ID of the received email.
   final String? id;
+
   /// The recipient email addresses.
   final List<String>? to;
+
   /// The sender email address.
   final String? from;
+
   /// The email subject.
   final String? subject;
+
   /// The unique message ID from the email headers.
   final String? messageId;
+
   /// The BCC recipients.
   final List<String>? bcc;
+
   /// The CC recipients.
   final List<String>? cc;
+
   /// The reply-to addresses.
   final List<String>? replyTo;
+
   /// Timestamp when the email was received.
   final String? createdAt;
+
   /// Array of attachments for this email.
   final List<ListReceivedEmailsResponseDataItemAttachmentsItem>? attachments;
 
@@ -358,58 +451,79 @@ class ListReceivedEmailsResponseDataItem implements SdkJsonModel {
     Object? replyTo = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? attachments = sdkOmittedValue,
-  }) => ListReceivedEmailsResponseDataItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    to: identical(to, sdkOmittedValue) ? this.to : to as List<String>?,
-    from: identical(from, sdkOmittedValue) ? this.from : from as String?,
-    subject: identical(subject, sdkOmittedValue) ? this.subject : subject as String?,
-    messageId: identical(messageId, sdkOmittedValue) ? this.messageId : messageId as String?,
-    bcc: identical(bcc, sdkOmittedValue) ? this.bcc : bcc as List<String>?,
-    cc: identical(cc, sdkOmittedValue) ? this.cc : cc as List<String>?,
-    replyTo: identical(replyTo, sdkOmittedValue) ? this.replyTo : replyTo as List<String>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    attachments: identical(
-      attachments,
-      sdkOmittedValue,
-    ) ? this.attachments : attachments as List<ListReceivedEmailsResponseDataItemAttachmentsItem>?,
-  );
+  }) =>
+      ListReceivedEmailsResponseDataItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        to: identical(to, sdkOmittedValue) ? this.to : to as List<String>?,
+        from: identical(from, sdkOmittedValue) ? this.from : from as String?,
+        subject: identical(subject, sdkOmittedValue)
+            ? this.subject
+            : subject as String?,
+        messageId: identical(messageId, sdkOmittedValue)
+            ? this.messageId
+            : messageId as String?,
+        bcc: identical(bcc, sdkOmittedValue) ? this.bcc : bcc as List<String>?,
+        cc: identical(cc, sdkOmittedValue) ? this.cc : cc as List<String>?,
+        replyTo: identical(replyTo, sdkOmittedValue)
+            ? this.replyTo
+            : replyTo as List<String>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        attachments: identical(
+          attachments,
+          sdkOmittedValue,
+        )
+            ? this.attachments
+            : attachments
+                as List<ListReceivedEmailsResponseDataItemAttachmentsItem>?,
+      );
 
-  factory ListReceivedEmailsResponseDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListReceivedEmailsResponseDataItem(
-    id: json['id'] as String?,
-    to: (json['to'] as List?)?.map((e) => e as String).toList(),
-    from: json['from'] as String?,
-    subject: json['subject'] as String?,
-    messageId: json['message_id'] as String?,
-    bcc: (json['bcc'] as List?)?.map((e) => e as String).toList(),
-    cc: (json['cc'] as List?)?.map((e) => e as String).toList(),
-    replyTo: (json['reply_to'] as List?)?.map((e) => e as String).toList(),
-    createdAt: json['created_at'] as String?,
-    attachments: (json['attachments'] as List?)?.map(
-      (e) => ListReceivedEmailsResponseDataItemAttachmentsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListReceivedEmailsResponseDataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListReceivedEmailsResponseDataItem(
+            id: json['id'] as String?,
+            to: (json['to'] as List?)?.map((e) => e as String).toList(),
+            from: json['from'] as String?,
+            subject: json['subject'] as String?,
+            messageId: json['message_id'] as String?,
+            bcc: (json['bcc'] as List?)?.map((e) => e as String).toList(),
+            cc: (json['cc'] as List?)?.map((e) => e as String).toList(),
+            replyTo:
+                (json['reply_to'] as List?)?.map((e) => e as String).toList(),
+            createdAt: json['created_at'] as String?,
+            attachments: (json['attachments'] as List?)
+                ?.map((e) =>
+                    ListReceivedEmailsResponseDataItemAttachmentsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (to case final value?) 'to': value,
-    if (from case final value?) 'from': value,
-    if (subject case final value?) 'subject': value,
-    if (messageId case final value?) 'message_id': value,
-    if (bcc case final value?) 'bcc': value,
-    if (cc case final value?) 'cc': value,
-    if (replyTo case final value?) 'reply_to': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (attachments case final value?) 'attachments': value.map((item) => item.toJson()).toList(),
-  };
+        if (id case final value?) 'id': value,
+        if (to case final value?) 'to': value,
+        if (from case final value?) 'from': value,
+        if (subject case final value?) 'subject': value,
+        if (messageId case final value?) 'message_id': value,
+        if (bcc case final value?) 'bcc': value,
+        if (cc case final value?) 'cc': value,
+        if (replyTo case final value?) 'reply_to': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (attachments case final value?)
+          'attachments': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListReceivedEmailsResponse implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
+
   /// Array containing received email information.
   final List<ListReceivedEmailsResponseDataItem>? data;
 
@@ -425,24 +539,36 @@ class ListReceivedEmailsResponse implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListReceivedEmailsResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ListReceivedEmailsResponseDataItem>?,
-  );
+  }) =>
+      ListReceivedEmailsResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ListReceivedEmailsResponseDataItem>?,
+      );
 
-  factory ListReceivedEmailsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListReceivedEmailsResponse(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map(
-      (e) => ListReceivedEmailsResponseDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListReceivedEmailsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListReceivedEmailsResponse(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map((e) => ListReceivedEmailsResponseDataItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

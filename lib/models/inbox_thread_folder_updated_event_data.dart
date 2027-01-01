@@ -7,14 +7,19 @@ part of 'inbox_thread.dart';
 class InboxThreadFolderUpdatedEventData implements SdkJsonModel {
   /// The folder the thread was in.
   final InboxThreadFolderUpdatedEventDataFrom from;
+
   /// The folder the thread moved to.
   final InboxThreadFolderUpdatedEventDataTo to;
+
   /// What made the change.
   final InboxEventSource source;
+
   /// The ID of the inbox.
   final String inboxId;
+
   /// The ID of the thread.
   final String threadId;
+
   /// The thread as it is when the webhook is sent. Absent when the thread no longer exists.
   final InboxThreadSummary? thread;
 
@@ -43,41 +48,70 @@ class InboxThreadFolderUpdatedEventData implements SdkJsonModel {
     Object? inboxId = sdkOmittedValue,
     Object? threadId = sdkOmittedValue,
     Object? thread = sdkOmittedValue,
-  }) => InboxThreadFolderUpdatedEventData(
-    from: identical(from, sdkOmittedValue) ? this.from : from as InboxThreadFolderUpdatedEventDataFrom,
-    to: identical(to, sdkOmittedValue) ? this.to : to as InboxThreadFolderUpdatedEventDataTo,
-    source: identical(source, sdkOmittedValue) ? this.source : source as InboxEventSource,
-    inboxId: identical(inboxId, sdkOmittedValue) ? this.inboxId : inboxId as String,
-    threadId: identical(threadId, sdkOmittedValue) ? this.threadId : threadId as String,
-    thread: identical(thread, sdkOmittedValue) ? this.thread : thread as InboxThreadSummary?,
-  );
+  }) =>
+      InboxThreadFolderUpdatedEventData(
+        from: identical(from, sdkOmittedValue)
+            ? this.from
+            : from as InboxThreadFolderUpdatedEventDataFrom,
+        to: identical(to, sdkOmittedValue)
+            ? this.to
+            : to as InboxThreadFolderUpdatedEventDataTo,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as InboxEventSource,
+        inboxId: identical(inboxId, sdkOmittedValue)
+            ? this.inboxId
+            : inboxId as String,
+        threadId: identical(threadId, sdkOmittedValue)
+            ? this.threadId
+            : threadId as String,
+        thread: identical(thread, sdkOmittedValue)
+            ? this.thread
+            : thread as InboxThreadSummary?,
+      );
 
-  factory InboxThreadFolderUpdatedEventData.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InboxThreadFolderUpdatedEventData(
-    from: sdkRequired<InboxThreadFolderUpdatedEventDataFrom>(
-      json['from'] != null ? InboxThreadFolderUpdatedEventDataFrom.fromJson(json['from'] as String) : null,
-      'from',
-    ),
-    to: sdkRequired<InboxThreadFolderUpdatedEventDataTo>(
-      json['to'] != null ? InboxThreadFolderUpdatedEventDataTo.fromJson(json['to'] as String) : null,
-      'to',
-    ),
-    source: sdkRequired<InboxEventSource>(
-      json['source'] != null ? InboxEventSource.fromJson(json['source'] as String) : null,
-      'source',
-    ),
-    inboxId: sdkRequired<String>(json['inbox_id'] as String?, 'inbox_id'),
-    threadId: sdkRequired<String>(json['thread_id'] as String?, 'thread_id'),
-    thread: json['thread'] != null ? InboxThreadSummary.fromJson(json['thread'] as Map<String, dynamic>) : null,
-  ), json);
+  factory InboxThreadFolderUpdatedEventData.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InboxThreadFolderUpdatedEventData(
+            from: sdkRequired<InboxThreadFolderUpdatedEventDataFrom>(
+              json['from'] != null
+                  ? InboxThreadFolderUpdatedEventDataFrom.fromJson(
+                      json['from'] as String)
+                  : null,
+              'from',
+            ),
+            to: sdkRequired<InboxThreadFolderUpdatedEventDataTo>(
+              json['to'] != null
+                  ? InboxThreadFolderUpdatedEventDataTo.fromJson(
+                      json['to'] as String)
+                  : null,
+              'to',
+            ),
+            source: sdkRequired<InboxEventSource>(
+              json['source'] != null
+                  ? InboxEventSource.fromJson(json['source'] as String)
+                  : null,
+              'source',
+            ),
+            inboxId:
+                sdkRequired<String>(json['inbox_id'] as String?, 'inbox_id'),
+            threadId:
+                sdkRequired<String>(json['thread_id'] as String?, 'thread_id'),
+            thread: json['thread'] != null
+                ? InboxThreadSummary.fromJson(
+                    json['thread'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'from': from.toJson(),
-    'to': to.toJson(),
-    'source': source.toJson(),
-    'inbox_id': inboxId,
-    'thread_id': threadId,
-    if (thread case final value?) 'thread': value.toJson(),
-  };
+        'from': from.toJson(),
+        'to': to.toJson(),
+        'source': source.toJson(),
+        'inbox_id': inboxId,
+        'thread_id': threadId,
+        if (thread case final value?) 'thread': value.toJson(),
+      };
 }

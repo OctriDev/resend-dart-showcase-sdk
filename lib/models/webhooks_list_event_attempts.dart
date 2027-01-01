@@ -6,14 +6,18 @@ part of 'webhooks.dart';
 class ListWebhookEventAttemptsResponseDataItem implements SdkJsonModel {
   /// The ID of the webhook event attempt.
   final String? id;
+
   /// The HTTP status code returned by the webhook endpoint.
   final int? httpStatusCode;
+
   /// The response body returned by the webhook endpoint.
   final String? response;
+
   /// Timestamp indicating when the attempt was sent.
   final String? sentAt;
 
-  const ListWebhookEventAttemptsResponseDataItem({this.id, this.httpStatusCode, this.response, this.sentAt});
+  const ListWebhookEventAttemptsResponseDataItem(
+      {this.id, this.httpStatusCode, this.response, this.sentAt});
 
   ListWebhookEventAttemptsResponseDataItem Function({
     String? id,
@@ -27,39 +31,52 @@ class ListWebhookEventAttemptsResponseDataItem implements SdkJsonModel {
     Object? httpStatusCode = sdkOmittedValue,
     Object? response = sdkOmittedValue,
     Object? sentAt = sdkOmittedValue,
-  }) => ListWebhookEventAttemptsResponseDataItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    httpStatusCode: identical(httpStatusCode, sdkOmittedValue) ? this.httpStatusCode : httpStatusCode as int?,
-    response: identical(response, sdkOmittedValue) ? this.response : response as String?,
-    sentAt: identical(sentAt, sdkOmittedValue) ? this.sentAt : sentAt as String?,
-  );
+  }) =>
+      ListWebhookEventAttemptsResponseDataItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        httpStatusCode: identical(httpStatusCode, sdkOmittedValue)
+            ? this.httpStatusCode
+            : httpStatusCode as int?,
+        response: identical(response, sdkOmittedValue)
+            ? this.response
+            : response as String?,
+        sentAt: identical(sentAt, sdkOmittedValue)
+            ? this.sentAt
+            : sentAt as String?,
+      );
 
-  factory ListWebhookEventAttemptsResponseDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListWebhookEventAttemptsResponseDataItem(
-    id: json['id'] as String?,
-    httpStatusCode: (json['http_status_code'] as num?)?.toInt(),
-    response: json['response'] as String?,
-    sentAt: json['sent_at'] as String?,
-  ), json);
+  factory ListWebhookEventAttemptsResponseDataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListWebhookEventAttemptsResponseDataItem(
+            id: json['id'] as String?,
+            httpStatusCode: (json['http_status_code'] as num?)?.toInt(),
+            response: json['response'] as String?,
+            sentAt: json['sent_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (httpStatusCode case final value?) 'http_status_code': value,
-    if (response case final value?) 'response': value,
-    if (sentAt case final value?) 'sent_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (httpStatusCode case final value?) 'http_status_code': value,
+        if (response case final value?) 'response': value,
+        if (sentAt case final value?) 'sent_at': value,
+      };
 }
 
 class ListWebhookEventAttemptsResponse implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
+
   /// Array containing webhook event attempt information.
   final List<ListWebhookEventAttemptsResponseDataItem>? data;
 
-  const ListWebhookEventAttemptsResponse({this.object, this.hasMore, this.data});
+  const ListWebhookEventAttemptsResponse(
+      {this.object, this.hasMore, this.data});
 
   ListWebhookEventAttemptsResponse Function({
     String? object,
@@ -71,25 +88,37 @@ class ListWebhookEventAttemptsResponse implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListWebhookEventAttemptsResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ListWebhookEventAttemptsResponseDataItem>?,
-  );
+  }) =>
+      ListWebhookEventAttemptsResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ListWebhookEventAttemptsResponseDataItem>?,
+      );
 
-  factory ListWebhookEventAttemptsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListWebhookEventAttemptsResponse(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map(
-      (e) => ListWebhookEventAttemptsResponseDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ListWebhookEventAttemptsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListWebhookEventAttemptsResponse(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map((e) => ListWebhookEventAttemptsResponseDataItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -26,7 +26,8 @@ Future<ListLogsResponse> logsList(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after, 'before': before},
           operationId: 'logsList',
-          fromJsonRaw: (value) => ListLogsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListLogsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions))
       .data;
 }

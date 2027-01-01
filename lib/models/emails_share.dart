@@ -12,52 +12,67 @@ class ShareEmailOptions implements SdkJsonModel {
 
   ShareEmailOptions Function({String? expiresIn}) get copyWith => _copyWith;
 
-  ShareEmailOptions _copyWith({Object? expiresIn = sdkOmittedValue}) => ShareEmailOptions(
-    expiresIn: identical(expiresIn, sdkOmittedValue) ? this.expiresIn : expiresIn as String?,
-  );
+  ShareEmailOptions _copyWith({Object? expiresIn = sdkOmittedValue}) =>
+      ShareEmailOptions(
+        expiresIn: identical(expiresIn, sdkOmittedValue)
+            ? this.expiresIn
+            : expiresIn as String?,
+      );
 
-  factory ShareEmailOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ShareEmailOptions(
-    expiresIn: json['expires_in'] as String?,
-  ), json);
+  factory ShareEmailOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ShareEmailOptions(
+            expiresIn: json['expires_in'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (expiresIn case final value?) 'expires_in': value,
-  };
+        if (expiresIn case final value?) 'expires_in': value,
+      };
 }
 
 class ShareEmailResponse implements SdkJsonModel {
   /// The type of object.
   final String? object;
+
   /// The ID of the email.
   final String? id;
+
   /// The shareable link, valid until it expires.
   final String? url;
 
   const ShareEmailResponse({this.object, this.id, this.url});
 
-  ShareEmailResponse Function({String? object, String? id, String? url}) get copyWith => _copyWith;
+  ShareEmailResponse Function({String? object, String? id, String? url})
+      get copyWith => _copyWith;
 
   ShareEmailResponse _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? url = sdkOmittedValue,
-  }) => ShareEmailResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  }) =>
+      ShareEmailResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory ShareEmailResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ShareEmailResponse(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-    url: json['url'] as String?,
-  ), json);
+  factory ShareEmailResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ShareEmailResponse(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-    if (url case final value?) 'url': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+        if (url case final value?) 'url': value,
+      };
 }

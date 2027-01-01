@@ -8,14 +8,19 @@ part of 'emails.dart';
 class EmailMetricsDataRow implements SdkJsonModel {
   /// Present when `period` is in `dimensions`.
   final String? period;
+
   /// Present when `domain` is in `dimensions`.
   final String? domainId;
+
   /// Present when `domain` is in `dimensions`.
   final String? domainName;
+
   /// Present when `email` is in `dimensions`.
   final String? emailId;
+
   /// Present when `broadcast` is in `dimensions`.
   final String? broadcastId;
+
   /// Present when `broadcast` is in `dimensions`.
   final String? broadcastName;
   final Map<String, dynamic> additionalProperties;
@@ -27,8 +32,7 @@ class EmailMetricsDataRow implements SdkJsonModel {
     this.emailId,
     this.broadcastId,
     this.broadcastName,
-    this.additionalProperties = const <String,
-    dynamic>{},
+    this.additionalProperties = const <String, dynamic>{},
   });
 
   EmailMetricsDataRow Function({
@@ -47,62 +51,84 @@ class EmailMetricsDataRow implements SdkJsonModel {
     Object? emailId = sdkOmittedValue,
     Object? broadcastId = sdkOmittedValue,
     Object? broadcastName = sdkOmittedValue,
-  }) => EmailMetricsDataRow(
-    period: identical(period, sdkOmittedValue) ? this.period : period as String?,
-    domainId: identical(domainId, sdkOmittedValue) ? this.domainId : domainId as String?,
-    domainName: identical(domainName, sdkOmittedValue) ? this.domainName : domainName as String?,
-    emailId: identical(emailId, sdkOmittedValue) ? this.emailId : emailId as String?,
-    broadcastId: identical(broadcastId, sdkOmittedValue) ? this.broadcastId : broadcastId as String?,
-    broadcastName: identical(broadcastName, sdkOmittedValue) ? this.broadcastName : broadcastName as String?,
-    additionalProperties: additionalProperties,
-  );
+  }) =>
+      EmailMetricsDataRow(
+        period: identical(period, sdkOmittedValue)
+            ? this.period
+            : period as String?,
+        domainId: identical(domainId, sdkOmittedValue)
+            ? this.domainId
+            : domainId as String?,
+        domainName: identical(domainName, sdkOmittedValue)
+            ? this.domainName
+            : domainName as String?,
+        emailId: identical(emailId, sdkOmittedValue)
+            ? this.emailId
+            : emailId as String?,
+        broadcastId: identical(broadcastId, sdkOmittedValue)
+            ? this.broadcastId
+            : broadcastId as String?,
+        broadcastName: identical(broadcastName, sdkOmittedValue)
+            ? this.broadcastName
+            : broadcastName as String?,
+        additionalProperties: additionalProperties,
+      );
 
-  factory EmailMetricsDataRow.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmailMetricsDataRow(
-    period: json['period'] as String?,
-    domainId: json['domain_id'] as String?,
-    domainName: json['domain_name'] as String?,
-    emailId: json['email_id'] as String?,
-    broadcastId: json['broadcast_id'] as String?,
-    broadcastName: json['broadcast_name'] as String?,
-    additionalProperties: Map.of(json)..removeWhere(
-      (key, _) => const <String>{
-        'period',
-        'domain_id',
-        'domain_name',
-        'email_id',
-        'broadcast_id',
-        'broadcast_name',
-      }.contains(key)
-    ),
-  ), json);
+  factory EmailMetricsDataRow.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EmailMetricsDataRow(
+            period: json['period'] as String?,
+            domainId: json['domain_id'] as String?,
+            domainName: json['domain_name'] as String?,
+            emailId: json['email_id'] as String?,
+            broadcastId: json['broadcast_id'] as String?,
+            broadcastName: json['broadcast_name'] as String?,
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{
+                    'period',
+                    'domain_id',
+                    'domain_name',
+                    'email_id',
+                    'broadcast_id',
+                    'broadcast_name',
+                  }.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-    if (period case final value?) 'period': value,
-    if (domainId case final value?) 'domain_id': value,
-    if (domainName case final value?) 'domain_name': value,
-    if (emailId case final value?) 'email_id': value,
-    if (broadcastId case final value?) 'broadcast_id': value,
-    if (broadcastName case final value?) 'broadcast_name': value,
-  };
+        ...additionalProperties,
+        if (period case final value?) 'period': value,
+        if (domainId case final value?) 'domain_id': value,
+        if (domainName case final value?) 'domain_name': value,
+        if (emailId case final value?) 'email_id': value,
+        if (broadcastId case final value?) 'broadcast_id': value,
+        if (broadcastName case final value?) 'broadcast_name': value,
+      };
 }
 
 class GetEmailsMetricsResponse implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// The start of the requested date range, as an ISO 8601 datetime.
   final String? startDate;
+
   /// The end of the requested date range, as an ISO 8601 datetime.
   final String? endDate;
+
   /// The metrics included in the response.
   final List<String>? metrics;
+
   /// The dimensions the response is broken down by.
   final List<GetEmailsMetricsResponseDimensionsItem>? dimensions;
+
   /// The bucket size used when `period` is in `dimensions`.
   final GetEmailsMetricsResponseGranularity? granularity;
+
   /// The requested metrics, totaled over the whole date range.
   final Map<String, double>? totals;
+
   /// One row per unique combination of the requested `dimensions`. Omitted when `dimensions` is empty.
   final List<EmailMetricsDataRow>? data;
 
@@ -137,60 +163,89 @@ class GetEmailsMetricsResponse implements SdkJsonModel {
     Object? granularity = sdkOmittedValue,
     Object? totals = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => GetEmailsMetricsResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    startDate: identical(startDate, sdkOmittedValue) ? this.startDate : startDate as String?,
-    endDate: identical(endDate, sdkOmittedValue) ? this.endDate : endDate as String?,
-    metrics: identical(metrics, sdkOmittedValue) ? this.metrics : metrics as List<String>?,
-    dimensions: identical(
-      dimensions,
-      sdkOmittedValue,
-    ) ? this.dimensions : dimensions as List<GetEmailsMetricsResponseDimensionsItem>?,
-    granularity: identical(
-      granularity,
-      sdkOmittedValue,
-    ) ? this.granularity : granularity as GetEmailsMetricsResponseGranularity?,
-    totals: identical(totals, sdkOmittedValue) ? this.totals : totals as Map<String, double>?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<EmailMetricsDataRow>?,
-  );
+  }) =>
+      GetEmailsMetricsResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        startDate: identical(startDate, sdkOmittedValue)
+            ? this.startDate
+            : startDate as String?,
+        endDate: identical(endDate, sdkOmittedValue)
+            ? this.endDate
+            : endDate as String?,
+        metrics: identical(metrics, sdkOmittedValue)
+            ? this.metrics
+            : metrics as List<String>?,
+        dimensions: identical(
+          dimensions,
+          sdkOmittedValue,
+        )
+            ? this.dimensions
+            : dimensions as List<GetEmailsMetricsResponseDimensionsItem>?,
+        granularity: identical(
+          granularity,
+          sdkOmittedValue,
+        )
+            ? this.granularity
+            : granularity as GetEmailsMetricsResponseGranularity?,
+        totals: identical(totals, sdkOmittedValue)
+            ? this.totals
+            : totals as Map<String, double>?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<EmailMetricsDataRow>?,
+      );
 
-  factory GetEmailsMetricsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetEmailsMetricsResponse(
-    object: json['object'] as String?,
-    startDate: json['start_date'] as String?,
-    endDate: json['end_date'] as String?,
-    metrics: (json['metrics'] as List?)?.map((e) => e as String).toList(),
-    dimensions: (json['dimensions'] as List?)?.map(
-      (e) => GetEmailsMetricsResponseDimensionsItem.fromJson(e as String)
-    ).toList(),
-    granularity: json['granularity'] != null
-      ? GetEmailsMetricsResponseGranularity.fromJson(json['granularity'] as String)
-      : null,
-    totals: json['totals'] == null ? null : Map<String, dynamic>.from(json['totals'] as Map).map(
-      (key, value) => MapEntry(key, (value as num).toDouble())
-    ),
-    data: (json['data'] as List?)?.map((e) => EmailMetricsDataRow.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory GetEmailsMetricsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetEmailsMetricsResponse(
+            object: json['object'] as String?,
+            startDate: json['start_date'] as String?,
+            endDate: json['end_date'] as String?,
+            metrics:
+                (json['metrics'] as List?)?.map((e) => e as String).toList(),
+            dimensions: (json['dimensions'] as List?)
+                ?.map((e) => GetEmailsMetricsResponseDimensionsItem.fromJson(
+                    e as String))
+                .toList(),
+            granularity: json['granularity'] != null
+                ? GetEmailsMetricsResponseGranularity.fromJson(
+                    json['granularity'] as String)
+                : null,
+            totals: json['totals'] == null
+                ? null
+                : Map<String, dynamic>.from(json['totals'] as Map).map(
+                    (key, value) => MapEntry(key, (value as num).toDouble())),
+            data: (json['data'] as List?)
+                ?.map((e) =>
+                    EmailMetricsDataRow.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (startDate case final value?) 'start_date': value,
-    if (endDate case final value?) 'end_date': value,
-    if (metrics case final value?) 'metrics': value,
-    if (dimensions case final value?) 'dimensions': value.map((item) => item.toJson()).toList(),
-    if (granularity case final value?) 'granularity': value.toJson(),
-    if (totals case final value?) 'totals': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (startDate case final value?) 'start_date': value,
+        if (endDate case final value?) 'end_date': value,
+        if (metrics case final value?) 'metrics': value,
+        if (dimensions case final value?)
+          'dimensions': value.map((item) => item.toJson()).toList(),
+        if (granularity case final value?) 'granularity': value.toJson(),
+        if (totals case final value?) 'totals': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 final class GetMetricsDimension {
-
   final String value;
 
   const GetMetricsDimension._(this.value);
 
-  factory GetMetricsDimension.fromJson(String value) => GetMetricsDimension._(value);
+  factory GetMetricsDimension.fromJson(String value) =>
+      GetMetricsDimension._(value);
 
   static const period = GetMetricsDimension._('period');
   static const domain = GetMetricsDimension._('domain');
@@ -199,21 +254,24 @@ final class GetMetricsDimension {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GetMetricsDimension && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GetMetricsDimension && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class GetMetricsGranularity {
-
   final String value;
 
   const GetMetricsGranularity._(this.value);
 
-  factory GetMetricsGranularity.fromJson(String value) => GetMetricsGranularity._(value);
+  factory GetMetricsGranularity.fromJson(String value) =>
+      GetMetricsGranularity._(value);
 
   static const hourly = GetMetricsGranularity._('hourly');
   static const daily = GetMetricsGranularity._('daily');
@@ -222,16 +280,18 @@ final class GetMetricsGranularity {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GetMetricsGranularity && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GetMetricsGranularity && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class GetMetricsMetric {
-
   final String value;
 
   const GetMetricsMetric._(this.value);
@@ -263,10 +323,13 @@ final class GetMetricsMetric {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GetMetricsMetric && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GetMetricsMetric && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

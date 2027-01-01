@@ -6,6 +6,7 @@ part of '../resend.dart';
 class ContactsNamespace {
   final ClientConfig _config;
   ContactsNamespace(ClientConfig config) : _config = config;
+
   /// Creates a contact with an email address and optional profile, subscription, and grouping details. Include `email`;
   /// you can also set custom `properties`, add `segments`, or configure `topics`.
   Future<CreateContactResponseSuccess> create(
@@ -90,14 +91,16 @@ class ContactsNamespace {
   /// processing counts.
   Future<GetContactImportResponseSuccess> getImport(
       {required String id, RequestOptions? requestOptions}) async {
-    return contacts_methods.contactsGetImport(_config, id: id, requestOptions: requestOptions);
+    return contacts_methods.contactsGetImport(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Retrieves a contact by its ID or email address. Use this operation to inspect the contact's profile, subscription
   /// status, and custom properties.
   Future<GetContactResponseSuccess> get(
       {required String id, RequestOptions? requestOptions}) async {
-    return contacts_methods.contactsGet(_config, id: id, requestOptions: requestOptions);
+    return contacts_methods.contactsGet(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Updates a contact identified by its ID or email address. Include only the profile, subscription, or custom
@@ -126,7 +129,8 @@ class ContactsNamespace {
   /// contacts resource.
   Future<RemoveContactResponseSuccess> remove(
       {required String id, RequestOptions? requestOptions}) async {
-    return contacts_methods.contactsRemove(_config, id: id, requestOptions: requestOptions);
+    return contacts_methods.contactsRemove(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Lists the segments associated with a contact. Use `contact_id` to select the contact and `after` or `before` to
@@ -206,5 +210,4 @@ class ContactsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_resend/methods/oauth.dart' as oauth_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -10,13 +11,15 @@ void main() {
   groupMethodTests('oauth', (config) {
     test('listGrants', () async {
       final example = MethodExample('listGrants');
-      final actual = await oauth_methods.listGrants(config, limit: 1, after: 'after', before: 'before');
+      final actual = await oauth_methods.listGrants(config,
+          limit: 1, after: 'after', before: 'before');
       example.expectAnswer(actual);
     });
 
     test('revokeOauthGrant', () async {
       final example = MethodExample('revokeOauthGrant');
-      final actual = await oauth_methods.revokeOauthGrant(config, oauthGrantId: 'oauth_grant-1');
+      final actual = await oauth_methods.revokeOauthGrant(config,
+          oauthGrantId: 'oauth_grant-1');
       example.expectAnswer(actual);
     });
   });

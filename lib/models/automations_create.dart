@@ -6,14 +6,21 @@ part of 'automations.dart';
 class CreateAutomationRequest implements SdkJsonModel {
   /// The name of the automation.
   final String name;
+
   /// The initial status of the automation. Defaults to `disabled`.
   final CreateAutomationRequestStatus? status;
+
   /// The steps that compose the automation workflow. Must include at least one `trigger` step.
   final List<AutomationStep> steps;
+
   /// The connections between steps in the automation graph.
   final List<AutomationConnection> connections;
 
-  const CreateAutomationRequest({required this.name, this.status, required this.steps, required this.connections});
+  const CreateAutomationRequest(
+      {required this.name,
+      this.status,
+      required this.steps,
+      required this.connections});
 
   CreateAutomationRequest Function({
     String name,
@@ -27,61 +34,88 @@ class CreateAutomationRequest implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? steps = sdkOmittedValue,
     Object? connections = sdkOmittedValue,
-  }) => CreateAutomationRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as CreateAutomationRequestStatus?,
-    steps: identical(steps, sdkOmittedValue) ? this.steps : steps as List<AutomationStep>,
-    connections: identical(connections, sdkOmittedValue) ? this.connections : connections as List<AutomationConnection>,
-  );
+  }) =>
+      CreateAutomationRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as CreateAutomationRequestStatus?,
+        steps: identical(steps, sdkOmittedValue)
+            ? this.steps
+            : steps as List<AutomationStep>,
+        connections: identical(connections, sdkOmittedValue)
+            ? this.connections
+            : connections as List<AutomationConnection>,
+      );
 
-  factory CreateAutomationRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateAutomationRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    status: json['status'] != null ? CreateAutomationRequestStatus.fromJson(json['status'] as String) : null,
-    steps: sdkRequired<List<AutomationStep>>(
-      (json['steps'] as List?)?.map((e) => AutomationStep.fromJson(e as Map<String, dynamic>)).toList(),
-      'steps',
-    ),
-    connections: sdkRequired<List<AutomationConnection>>(
-      (json['connections'] as List?)?.map((e) => AutomationConnection.fromJson(e as Map<String, dynamic>)).toList(),
-      'connections',
-    ),
-  ), json);
+  factory CreateAutomationRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateAutomationRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            status: json['status'] != null
+                ? CreateAutomationRequestStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            steps: sdkRequired<List<AutomationStep>>(
+              (json['steps'] as List?)
+                  ?.map(
+                      (e) => AutomationStep.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'steps',
+            ),
+            connections: sdkRequired<List<AutomationConnection>>(
+              (json['connections'] as List?)
+                  ?.map((e) =>
+                      AutomationConnection.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'connections',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (status case final value?) 'status': value.toJson(),
-    'steps': steps.map((item) => item.toJson()).toList(),
-    'connections': connections.map((item) => item.toJson()).toList(),
-  };
+        'name': name,
+        if (status case final value?) 'status': value.toJson(),
+        'steps': steps.map((item) => item.toJson()).toList(),
+        'connections': connections.map((item) => item.toJson()).toList(),
+      };
 }
 
 class CreateAutomationResponse implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// The ID of the created automation.
   final String? id;
 
   const CreateAutomationResponse({this.object, this.id});
 
-  CreateAutomationResponse Function({String? object, String? id}) get copyWith => _copyWith;
+  CreateAutomationResponse Function({String? object, String? id})
+      get copyWith => _copyWith;
 
   CreateAutomationResponse _copyWith({
     Object? object = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => CreateAutomationResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  }) =>
+      CreateAutomationResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory CreateAutomationResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateAutomationResponse(
-    object: json['object'] as String?,
-    id: json['id'] as String?,
-  ), json);
+  factory CreateAutomationResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateAutomationResponse(
+            object: json['object'] as String?,
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (id case final value?) 'id': value,
-  };
+        if (object case final value?) 'object': value,
+        if (id case final value?) 'id': value,
+      };
 }

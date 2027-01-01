@@ -6,6 +6,7 @@ part of '../resend.dart';
 class EmailsNamespace {
   final ClientConfig _config;
   EmailsNamespace(ClientConfig config) : _config = config;
+
   /// Sends an email to one or more recipients. Supply `from`, `to`, and `subject`; use either message content in `html`
   /// or `text`, or a published `template`. A successful response includes the sent email's identifier.
   Future<SendEmailResponse> send(
@@ -66,21 +67,24 @@ class EmailsNamespace {
   /// delivery event you want to inspect.
   Future<Email> get(
       {required String emailId, RequestOptions? requestOptions}) async {
-    return emails_methods.emailsGet(_config, emailId: emailId, requestOptions: requestOptions);
+    return emails_methods.emailsGet(_config,
+        emailId: emailId, requestOptions: requestOptions);
   }
 
   /// Updates the scheduled send time for a single email. Use `email_id` to identify the email whose schedule you want
   /// to change; the response contains its scheduled time.
   Future<UpdateEmailOptions> update(
       {required String emailId, RequestOptions? requestOptions}) async {
-    return emails_methods.emailsUpdate(_config, emailId: emailId, requestOptions: requestOptions);
+    return emails_methods.emailsUpdate(_config,
+        emailId: emailId, requestOptions: requestOptions);
   }
 
   /// Cancels the scheduled send of an email. Use `email_id` to identify the email whose scheduled delivery you want to
   /// cancel; the response includes the email's current details and latest event.
   Future<Email> cancel(
       {required String emailId, RequestOptions? requestOptions}) async {
-    return emails_methods.emailsCancel(_config, emailId: emailId, requestOptions: requestOptions);
+    return emails_methods.emailsCancel(_config,
+        emailId: emailId, requestOptions: requestOptions);
   }
 
   /// Creates a shareable link for a sent or received email. Use `email_id` to select the email and optionally set
@@ -89,7 +93,8 @@ class EmailsNamespace {
       {required String emailId,
       String? expiresIn,
       RequestOptions? requestOptions}) async {
-    return emails_methods.emailsShare(_config, emailId: emailId, expiresIn: expiresIn, requestOptions: requestOptions);
+    return emails_methods.emailsShare(_config,
+        emailId: emailId, expiresIn: expiresIn, requestOptions: requestOptions);
   }
 
   /// Submits a batch of email messages for sending, with up to 100 emails in the batch. Each message requires `from`,
@@ -165,5 +170,4 @@ class EmailsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

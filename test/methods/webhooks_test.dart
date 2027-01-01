@@ -3,7 +3,8 @@
 
 import 'package:octridev_resend/octridev_resend.dart';
 import 'package:octridev_resend/methods/webhooks.dart' as webhooks_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,14 +15,20 @@ void main() {
       final actual = await webhooks_methods.webhooksCreate(
         config,
         endpoint: 'https://webhook.example.com/handler',
-        events: ['email.sent', 'email.delivered', 'email.bounced', 'email.suppressed'],
+        events: [
+          'email.sent',
+          'email.delivered',
+          'email.bounced',
+          'email.suppressed'
+        ],
       );
       example.expectAnswer(actual);
     });
 
     test('webhooksGet', () async {
       final example = MethodExample('webhooksGet');
-      final actual = await webhooks_methods.webhooksGet(config, webhookId: '00000000-0000-4000-8000-000000000000');
+      final actual = await webhooks_methods.webhooksGet(config,
+          webhookId: '00000000-0000-4000-8000-000000000000');
       example.expectAnswer(actual);
     });
 
@@ -71,7 +78,8 @@ void main() {
 
     test('webhooksRemove', () async {
       final example = MethodExample('webhooksRemove');
-      final actual = await webhooks_methods.webhooksRemove(config, webhookId: '00000000-0000-4000-8000-000000000000');
+      final actual = await webhooks_methods.webhooksRemove(config,
+          webhookId: '00000000-0000-4000-8000-000000000000');
       example.expectAnswer(actual);
     });
 

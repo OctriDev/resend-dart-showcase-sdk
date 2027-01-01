@@ -11,16 +11,20 @@ class SendEmailResponse implements SdkJsonModel {
 
   SendEmailResponse Function({String? id}) get copyWith => _copyWith;
 
-  SendEmailResponse _copyWith({Object? id = sdkOmittedValue}) => SendEmailResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  SendEmailResponse _copyWith({Object? id = sdkOmittedValue}) =>
+      SendEmailResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory SendEmailResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SendEmailResponse(
-    id: json['id'] as String?,
-  ), json);
+  factory SendEmailResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SendEmailResponse(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }

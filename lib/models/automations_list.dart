@@ -6,16 +6,21 @@ part of 'automations.dart';
 class AutomationListItem implements SdkJsonModel {
   /// The ID of the automation.
   final String? id;
+
   /// The name of the automation.
   final String? name;
+
   /// The current status of the automation.
   final AutomationListItemStatus? status;
+
   /// The date and time the automation was created.
   final String? createdAt;
+
   /// The date and time the automation was last updated.
   final String? updatedAt;
 
-  const AutomationListItem({this.id, this.name, this.status, this.createdAt, this.updatedAt});
+  const AutomationListItem(
+      {this.id, this.name, this.status, this.createdAt, this.updatedAt});
 
   AutomationListItem Function({
     String? id,
@@ -31,58 +36,75 @@ class AutomationListItem implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => AutomationListItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as AutomationListItemStatus?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      AutomationListItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as AutomationListItemStatus?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory AutomationListItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AutomationListItem(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    status: json['status'] != null ? AutomationListItemStatus.fromJson(json['status'] as String) : null,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory AutomationListItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AutomationListItem(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            status: json['status'] != null
+                ? AutomationListItemStatus.fromJson(json['status'] as String)
+                : null,
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 final class AutomationsListStatus {
-
   final String value;
 
   const AutomationsListStatus._(this.value);
 
-  factory AutomationsListStatus.fromJson(String value) => AutomationsListStatus._(value);
+  factory AutomationsListStatus.fromJson(String value) =>
+      AutomationsListStatus._(value);
 
   static const enabled = AutomationsListStatus._('enabled');
   static const disabled = AutomationsListStatus._('disabled');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AutomationsListStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AutomationsListStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class ListAutomationsResponse implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
+
   /// Array of automations.
   final List<AutomationListItem>? data;
 
@@ -98,22 +120,36 @@ class ListAutomationsResponse implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListAutomationsResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<AutomationListItem>?,
-  );
+  }) =>
+      ListAutomationsResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<AutomationListItem>?,
+      );
 
-  factory ListAutomationsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListAutomationsResponse(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map((e) => AutomationListItem.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ListAutomationsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAutomationsResponse(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map((e) =>
+                    AutomationListItem.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }

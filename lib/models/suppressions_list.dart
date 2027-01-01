@@ -6,16 +6,21 @@ part of 'suppressions.dart';
 class ListSuppressionsResponseSuccessDataItem implements SdkJsonModel {
   /// Unique identifier for the suppression.
   final String? id;
+
   /// Email address that is suppressed.
   final String? email;
+
   /// Origin of the suppression.
   final ListSuppressionsResponseSuccessDataItemOrigin? origin;
+
   /// Identifier of the event that caused the suppression, such as the email that bounced or complained.
   final String? sourceId;
+
   /// Timestamp indicating when the suppression was created.
   final String? createdAt;
 
-  const ListSuppressionsResponseSuccessDataItem({this.id, this.email, this.origin, this.sourceId, this.createdAt});
+  const ListSuppressionsResponseSuccessDataItem(
+      {this.id, this.email, this.origin, this.sourceId, this.createdAt});
 
   ListSuppressionsResponseSuccessDataItem Function({
     String? id,
@@ -31,40 +36,54 @@ class ListSuppressionsResponseSuccessDataItem implements SdkJsonModel {
     Object? origin = sdkOmittedValue,
     Object? sourceId = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => ListSuppressionsResponseSuccessDataItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    origin: identical(origin, sdkOmittedValue) ? this.origin : origin as ListSuppressionsResponseSuccessDataItemOrigin?,
-    sourceId: identical(sourceId, sdkOmittedValue) ? this.sourceId : sourceId as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      ListSuppressionsResponseSuccessDataItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        origin: identical(origin, sdkOmittedValue)
+            ? this.origin
+            : origin as ListSuppressionsResponseSuccessDataItemOrigin?,
+        sourceId: identical(sourceId, sdkOmittedValue)
+            ? this.sourceId
+            : sourceId as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory ListSuppressionsResponseSuccessDataItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListSuppressionsResponseSuccessDataItem(
-    id: json['id'] as String?,
-    email: json['email'] as String?,
-    origin: json['origin'] != null
-      ? ListSuppressionsResponseSuccessDataItemOrigin.fromJson(json['origin'] as String)
-      : null,
-    sourceId: json['source_id'] as String?,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory ListSuppressionsResponseSuccessDataItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListSuppressionsResponseSuccessDataItem(
+            id: json['id'] as String?,
+            email: json['email'] as String?,
+            origin: json['origin'] != null
+                ? ListSuppressionsResponseSuccessDataItemOrigin.fromJson(
+                    json['origin'] as String)
+                : null,
+            sourceId: json['source_id'] as String?,
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (email case final value?) 'email': value,
-    if (origin case final value?) 'origin': value.toJson(),
-    if (sourceId case final value?) 'source_id': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (email case final value?) 'email': value,
+        if (origin case final value?) 'origin': value.toJson(),
+        if (sourceId case final value?) 'source_id': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 class ListSuppressionsResponseSuccess implements SdkJsonModel {
   /// Type of the response object.
   final String? object;
+
   /// Indicates if there are more results available.
   final bool? hasMore;
+
   /// Array containing suppression information.
   final List<ListSuppressionsResponseSuccessDataItem>? data;
 
@@ -80,36 +99,47 @@ class ListSuppressionsResponseSuccess implements SdkJsonModel {
     Object? object = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => ListSuppressionsResponseSuccess(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ListSuppressionsResponseSuccessDataItem>?,
-  );
+  }) =>
+      ListSuppressionsResponseSuccess(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ListSuppressionsResponseSuccessDataItem>?,
+      );
 
   factory ListSuppressionsResponseSuccess.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListSuppressionsResponseSuccess(
-    object: json['object'] as String?,
-    hasMore: json['has_more'] as bool?,
-    data: (json['data'] as List?)?.map(
-      (e) => ListSuppressionsResponseSuccessDataItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ListSuppressionsResponseSuccess(
+            object: json['object'] as String?,
+            hasMore: json['has_more'] as bool?,
+            data: (json['data'] as List?)
+                ?.map((e) => ListSuppressionsResponseSuccessDataItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (object case final value?) 'object': value,
-    if (hasMore case final value?) 'has_more': value,
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-  };
+        if (object case final value?) 'object': value,
+        if (hasMore case final value?) 'has_more': value,
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 final class SuppressionsListOrigin {
-
   final String value;
 
   const SuppressionsListOrigin._(this.value);
 
-  factory SuppressionsListOrigin.fromJson(String value) => SuppressionsListOrigin._(value);
+  factory SuppressionsListOrigin.fromJson(String value) =>
+      SuppressionsListOrigin._(value);
 
   static const bounce = SuppressionsListOrigin._('bounce');
   static const complaint = SuppressionsListOrigin._('complaint');
@@ -117,10 +147,13 @@ final class SuppressionsListOrigin {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SuppressionsListOrigin && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SuppressionsListOrigin && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

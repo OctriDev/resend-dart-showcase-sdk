@@ -6,32 +6,46 @@ part of 'inboxes_inbox.dart';
 class InboxDraft implements SdkJsonModel {
   /// The object type.
   final String object;
+
   /// The ID of the draft.
   final String id;
+
   /// `reply` when the draft replies to an email in an existing thread. `standalone` when the draft starts a new thread.
   final InboxDraftType type;
+
   /// The recipients. `null` or empty when no recipients are set.
   final List<String>? to;
+
   /// The CC recipients.
   final List<String> cc;
+
   /// The BCC recipients.
   final List<String> bcc;
+
   /// The subject.
   final String? subject;
+
   /// The HTML body.
   final String? html;
+
   /// The plain text body. A reply draft created without a body has an empty string.
   final String? text;
+
   /// The Thread ID when the draft is a reply. `null` otherwise.
   final String? threadId;
+
   /// The Email ID the draft replies to. `null` otherwise.
   final String? replyToEmailId;
+
   /// The ID of the outbound email queued when the draft was sent. `null` until the draft is sent.
   final String? emailId;
+
   /// Timestamp when the draft was created.
   final String createdAt;
+
   /// Timestamp when the draft was last saved.
   final String updatedAt;
+
   /// The files stored on the draft.
   final List<InboxDraftAttachment> attachments;
 
@@ -87,64 +101,93 @@ class InboxDraft implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? attachments = sdkOmittedValue,
-  }) => InboxDraft(
-    object: identical(object, sdkOmittedValue) ? this.object : object as String,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as InboxDraftType,
-    to: identical(to, sdkOmittedValue) ? this.to : to as List<String>?,
-    cc: identical(cc, sdkOmittedValue) ? this.cc : cc as List<String>,
-    bcc: identical(bcc, sdkOmittedValue) ? this.bcc : bcc as List<String>,
-    subject: identical(subject, sdkOmittedValue) ? this.subject : subject as String?,
-    html: identical(html, sdkOmittedValue) ? this.html : html as String?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    threadId: identical(threadId, sdkOmittedValue) ? this.threadId : threadId as String?,
-    replyToEmailId: identical(replyToEmailId, sdkOmittedValue) ? this.replyToEmailId : replyToEmailId as String?,
-    emailId: identical(emailId, sdkOmittedValue) ? this.emailId : emailId as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    attachments: identical(attachments, sdkOmittedValue) ? this.attachments : attachments as List<InboxDraftAttachment>,
-  );
+  }) =>
+      InboxDraft(
+        object:
+            identical(object, sdkOmittedValue) ? this.object : object as String,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as InboxDraftType,
+        to: identical(to, sdkOmittedValue) ? this.to : to as List<String>?,
+        cc: identical(cc, sdkOmittedValue) ? this.cc : cc as List<String>,
+        bcc: identical(bcc, sdkOmittedValue) ? this.bcc : bcc as List<String>,
+        subject: identical(subject, sdkOmittedValue)
+            ? this.subject
+            : subject as String?,
+        html: identical(html, sdkOmittedValue) ? this.html : html as String?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        threadId: identical(threadId, sdkOmittedValue)
+            ? this.threadId
+            : threadId as String?,
+        replyToEmailId: identical(replyToEmailId, sdkOmittedValue)
+            ? this.replyToEmailId
+            : replyToEmailId as String?,
+        emailId: identical(emailId, sdkOmittedValue)
+            ? this.emailId
+            : emailId as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        attachments: identical(attachments, sdkOmittedValue)
+            ? this.attachments
+            : attachments as List<InboxDraftAttachment>,
+      );
 
-  factory InboxDraft.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InboxDraft(
-    object: sdkRequired<String>(json['object'] as String?, 'object'),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<InboxDraftType>(
-      json['type'] != null ? InboxDraftType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    to: (json['to'] as List?)?.map((e) => e as String).toList(),
-    cc: sdkRequired<List<String>>((json['cc'] as List?)?.map((e) => e as String).toList(), 'cc'),
-    bcc: sdkRequired<List<String>>((json['bcc'] as List?)?.map((e) => e as String).toList(), 'bcc'),
-    subject: json['subject'] as String?,
-    html: json['html'] as String?,
-    text: json['text'] as String?,
-    threadId: json['thread_id'] as String?,
-    replyToEmailId: json['reply_to_email_id'] as String?,
-    emailId: json['email_id'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    attachments: sdkRequired<List<InboxDraftAttachment>>(
-      (json['attachments'] as List?)?.map((e) => InboxDraftAttachment.fromJson(e as Map<String, dynamic>)).toList(),
-      'attachments',
-    ),
-  ), json);
+  factory InboxDraft.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      InboxDraft(
+        object: sdkRequired<String>(json['object'] as String?, 'object'),
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        type: sdkRequired<InboxDraftType>(
+          json['type'] != null
+              ? InboxDraftType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        to: (json['to'] as List?)?.map((e) => e as String).toList(),
+        cc: sdkRequired<List<String>>(
+            (json['cc'] as List?)?.map((e) => e as String).toList(), 'cc'),
+        bcc: sdkRequired<List<String>>(
+            (json['bcc'] as List?)?.map((e) => e as String).toList(), 'bcc'),
+        subject: json['subject'] as String?,
+        html: json['html'] as String?,
+        text: json['text'] as String?,
+        threadId: json['thread_id'] as String?,
+        replyToEmailId: json['reply_to_email_id'] as String?,
+        emailId: json['email_id'] as String?,
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        attachments: sdkRequired<List<InboxDraftAttachment>>(
+          (json['attachments'] as List?)
+              ?.map((e) =>
+                  InboxDraftAttachment.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'attachments',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object,
-    'id': id,
-    'type': type.toJson(),
-    'to': to,
-    'cc': cc,
-    'bcc': bcc,
-    'subject': subject,
-    'html': html,
-    'text': text,
-    'thread_id': threadId,
-    'reply_to_email_id': replyToEmailId,
-    'email_id': emailId,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'attachments': attachments.map((item) => item.toJson()).toList(),
-  };
+        'object': object,
+        'id': id,
+        'type': type.toJson(),
+        'to': to,
+        'cc': cc,
+        'bcc': bcc,
+        'subject': subject,
+        'html': html,
+        'text': text,
+        'thread_id': threadId,
+        'reply_to_email_id': replyToEmailId,
+        'email_id': emailId,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'attachments': attachments.map((item) => item.toJson()).toList(),
+      };
 }
